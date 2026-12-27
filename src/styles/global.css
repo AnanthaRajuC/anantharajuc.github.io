@@ -42,7 +42,13 @@ body {
   color: var(--text);
   font: 1.125rem/1.65 var(--serif);
   overflow-wrap: break-word;
+  /* On short pages the footer stays at the bottom of the window. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
+main { flex: 1 0 auto; }
 
 a { color: inherit; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 0.18em; }
 a:hover { color: var(--accent); text-decoration-color: currentColor; }
@@ -381,6 +387,7 @@ html:has(.search[open]) { overflow: hidden; }
 /* Projects: one box each, in a centred column */
 .projects-page { max-width: 64rem; margin-inline: auto; }
 .project { margin-bottom: 1.5rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--rule); border-radius: 12px; }
+.project:last-child { margin-bottom: 0; }
 .project.lead { border-top: 3px solid var(--accent); }
 .project > header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
 .project h2 { margin: 0; font-size: 1.5rem; }
