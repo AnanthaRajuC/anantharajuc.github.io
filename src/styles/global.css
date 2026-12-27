@@ -319,11 +319,6 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .prose tbody tr:last-child td:not(.gist *) { border-bottom: 0; }
 .prose .gist { font-size: 0.875rem; color: #24221f; }
 
-.post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); line-height: 1.4; }
-.post-nav a { text-decoration: none; }
-.post-nav span { display: block; color: var(--muted); font: 0.8125rem var(--sans); }
-.post-nav .newer { grid-column: 2; text-align: right; }
-
 /* Contents: a collapsible box on small screens, a sidebar on wide ones */
 .prose :is(h1, h2, h3, h4, h5, h6) { scroll-margin-top: calc(var(--header) + 1rem); }
 .content { min-width: 0; }

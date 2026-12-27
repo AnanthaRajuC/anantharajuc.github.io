@@ -13,15 +13,15 @@ export async function getStaticPaths() {
   const own = ['about', 'contact', 'projects'];
   const pages = await getCollection('pages', ({ id }) => !own.includes(id));
   return [
-    ...posts.map((post, i) => ({
+    ...posts.map((post) => ({
       params: { slug: post.id },
-      props: { entry: post, newer: posts[i - 1], older: posts[i + 1], related: relatedPosts(post, posts) },
+      props: { entry: post, related: relatedPosts(post, posts) },
     })),
     ...pages.map((page) => ({ params: { slug: page.id }, props: { entry: page } })),
   ];
 }
 
-const { entry, newer, older, related = [] } = Astro.props;
+const { entry, related = [] } = Astro.props;
 const { Content, headings } = await render(entry);
 // A contents list is only useful when there is somewhere to jump to.
 const toc = entry.collection === 'posts' && headings.length > 1;
@@ -91,12 +91,6 @@ const jsonLd = post && {
           ))}
         </ul>
       </section>
-    )}
-    {(newer || older) && (
-      <nav class="post-nav" aria-label="More posts">
-        {older && <a class="older" href={`/${older.id}/`}><span>Older</span>{older.data.title}</a>}
-        {newer && <a class="newer" href={`/${newer.id}/`}><span>Newer</span>{newer.data.title}</a>}
-      </nav>
     )}
   </div>
 </Base>
