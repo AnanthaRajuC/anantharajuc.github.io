@@ -1,15 +1,83 @@
 ---
+import { getEntry } from 'astro:content';
+import gatewayIcon from 'lucide-static/icons/database-zap.svg?raw';
+import pipelineIcon from 'lucide-static/icons/workflow.svg?raw';
+import cropIcon from 'lucide-static/icons/sprout.svg?raw';
+import checkIcon from 'lucide-static/icons/check.svg?raw';
+import outIcon from 'lucide-static/icons/arrow-up-right.svg?raw';
+import { siSpringboot } from 'simple-icons';
 import Base from '../layouts/Base.astro';
-import ProjectCards from '../components/ProjectCards.astro';
-import { getProjects, SITE } from '../lib/site';
+import { getTags, SITE, topicLink } from '../lib/site';
 
-const { description, projects } = await getProjects();
+// Everything on this page is written in src/content/pages/projects.md.
+const { description, projects = [] } = (await getEntry('pages', 'projects'))!.data;
+const tags = new Set((await getTags()).map((tag) => tag.slug));
+
+const icons: Record<string, string> = {
+  gateway: gatewayIcon,
+  pipeline: pipelineIcon,
+  crop: cropIcon,
+  spring: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="${siSpringboot.path}"/></svg>`,
+};
+// Buttons: the first link of each project stands out.
+const external = (url: string) => url.startsWith('http');
 ---
 
 <Base title="Projects" description={description}>
-  <header class="page-header">
-    <h1>Projects</h1>
-    <p>Open-source tools and experiments. More on <a href={SITE.links[0][1]}>GitHub</a>.</p>
-  </header>
-  <ProjectCards projects={projects} detailed />
+  <div class="projects-page">
+    <header class="page-header">
+      <h1>Projects</h1>
+      <p>Open-source tools and experiments. More on <a href={SITE.links[0][1]}>GitHub</a>.</p>
+    </header>
+
+    {projects.map((project, i) => (
+      <article class:list={['project', { lead: i === 0, plain: !project.points }]}>
+        <header>
+          {project.icon && <span class="project-icon" aria-hidden="true" set:html={icons[project.icon]} />}
+          <div>
+            {project.kind && <p class="kind">{project.kind}</p>}
+            <h2>{project.name}</h2>
+          </div>
+          {project.stats && <p class="stats">{project.stats}</p>}
+        </header>
+
+        {project.flow && (
+          <ol class="flow" aria-label="How it flows">
+            {project.flow.map((step) => <li>{step}</li>)}
+          </ol>
+        )}
+
+        <div class="body">
+          <div class="about">
+            <p>{project.text}</p>
+            {project.install && <p class="install"><code>{project.install}</code></p>}
+            {project.stack && (
+              <ul class="chips" aria-label="Built with">
+                {project.stack.map((item) => (
+                  <li>{topicLink(item, tags) ? <a href={topicLink(item, tags)}>{item}</a> : <span>{item}</span>}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+          {project.points && (
+            <ul class="points">
+              {project.points.map((point) => <li><Fragment set:html={checkIcon} /><span>{point}</span></li>)}
+            </ul>
+          )}
+        </div>
+
+        {project.links && (
+          <p class="project-links">
+            {project.links.map((link, n) => (
+              <a class:list={['button', { primary: n === 0 }]} href={link.url}>
+                {link.label}
+                {external(link.url) && <Fragment set:html={outIcon} />}
+              </a>
+            ))}
+          </p>
+        )}
+      </article>
+    ))}
+
+  </div>
 </Base>

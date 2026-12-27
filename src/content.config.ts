@@ -48,6 +48,11 @@ const pages = defineCollection({
         z.object({
           name: z.string(),
           text: z.string(),
+          kind: z.string().optional(),
+          icon: z.enum(['gateway', 'spring', 'pipeline', 'crop']).optional(),
+          stats: z.string().optional(),
+          flow: z.array(z.string()).optional(),
+          install: z.string().optional(),
           points: z.array(z.string()).optional(),
           stack: z.array(z.string()).optional(),
           links: z.array(z.object({ label: z.string(), url: z.string() })).optional(),
