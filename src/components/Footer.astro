@@ -5,10 +5,7 @@ import { SITE } from '../lib/site';
 
 <footer class="site-footer">
   <div class="columns">
-    <section class="about">
-      <a class="site-name" href="/">{SITE.title}</a>
-      <p>{SITE.tagline}</p>
-    </section>
+    <p>{SITE.tagline}</p>
     <nav aria-label="Elsewhere">
       <ul>
         {SITE.links.map(([label, href]) => (
