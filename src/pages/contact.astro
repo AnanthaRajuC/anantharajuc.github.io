@@ -1,0 +1,58 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+
+// The wording on this page lives in src/content/pages/contact.md.
+const { title, description, ways = [] } = (await getEntry('pages', 'contact'))!.data;
+---
+
+<Base title={title} description={description}>
+  <div class="contact">
+    <header class="page-header">
+      <h1>{title}</h1>
+      <p>Questions about a post or a project, or anything else: email is the best way to reach me.</p>
+    </header>
+
+    <section class="card email-card">
+      <h2>Email</h2>
+      <p class="address">{SITE.email}</p>
+      <p class="actions">
+        <a class="button primary" href={`mailto:${SITE.email}`}>Send an email</a>
+        <button class="button" type="button" id="copy-email" data-email={SITE.email} hidden>Copy address</button>
+      </p>
+    </section>
+
+    <div class="grid narrow">
+      {ways.map((way) => (
+        <section class="card">
+          <h3>{way.name}</h3>
+          <p>{way.text}</p>
+          <p class="card-links">{way.links.map((link) => <a href={link.url}>{link.label}</a>)}</p>
+        </section>
+      ))}
+    </div>
+
+    <section class="about-section">
+      <h2>Elsewhere</h2>
+      <ul class="chips">
+        {SITE.links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#copy-email')!;
+  // Only offered where the browser lets a page write to the clipboard.
+  button.hidden = !navigator.clipboard;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.dataset.email!);
+      button.textContent = 'Copied';
+    } catch {
+      button.textContent = 'Copy failed';
+    }
+    setTimeout(() => (button.textContent = 'Copy address'), 2000);
+  });
+</script>

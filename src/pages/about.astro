@@ -16,7 +16,7 @@ const { projects } = await getProjects();
 const tags = new Set((await getTags()).map((tag) => tag.slug));
 const topic = (skill: string) => topicLink(skill, tags);
 
-const email = 'arcswdev@gmail.com';
+const { email } = SITE;
 ---
 
 <Base

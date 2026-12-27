@@ -3,6 +3,7 @@ import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 export const SITE = {
   title: 'Anantha Raju C',
   tagline: 'Software, data and developer tooling.',
+  email: 'arcswdev@gmail.com',
   links: [
     ['GitHub', 'https://github.com/AnanthaRajuC'],
     ['LinkedIn', 'https://in.linkedin.com/in/anantharajuc'],

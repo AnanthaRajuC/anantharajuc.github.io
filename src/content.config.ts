@@ -54,6 +54,16 @@ const pages = defineCollection({
         }),
       )
       .optional(),
+    // Used by the Contact page (src/pages/contact.astro).
+    ways: z
+      .array(
+        z.object({
+          name: z.string(),
+          text: z.string(),
+          links: z.array(z.object({ label: z.string(), url: z.string() })),
+        }),
+      )
+      .optional(),
     publication: z.string().optional(),
     university: z.string().optional(),
   }),
