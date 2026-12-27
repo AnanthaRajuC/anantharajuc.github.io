@@ -77,7 +77,7 @@ export function summary(post: Post) {
 }
 
 /** A post's words without the Markdown around them. Code is kept, so it can be searched. */
-export function plainText(post: Post) {
+export function plainText(post: { body?: string }) {
   return (post.body ?? '')
     .split(/^\s*```.*$/m)
     .map((part, i) =>

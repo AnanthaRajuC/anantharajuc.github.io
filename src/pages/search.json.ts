@@ -1,5 +1,5 @@
 import { getEntry } from 'astro:content';
-import { formatDate, getAllPosts, getProjects, getTags, isArchived, summary, type Post } from '../lib/site';
+import { formatDate, getAllPosts, getProjects, getTags, isArchived, plainText, summary, type Post } from '../lib/site';
 
 // Everything the search popup looks through, fetched the first time it is opened.
 // Posts are split at their headings, so a result can open at the right section.
@@ -58,7 +58,7 @@ export async function GET() {
       x: '',
     })),
     page('Projects', '/projects/', [description, ...projects.map((p) => `${p.name}: ${p.text}`)].join(' ')),
-    page('About', '/about/', (about.body ?? '').trim()),
+    page('About', '/about/', plainText(about)),
     page('Contact', '/contact/', 'Email, report a problem with a project, or a mistake in a post.'),
     page('Tags', '/tags/', 'Every topic on the blog.'),
     page('Archive', '/archive/', 'Older posts that may be out of date.'),
