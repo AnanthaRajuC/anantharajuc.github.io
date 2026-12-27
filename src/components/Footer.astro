@@ -8,8 +8,7 @@ import { SITE } from '../lib/site';
       <a class="site-name" href="/">{SITE.title}</a>
       <p>{SITE.tagline}</p>
     </section>
-    <nav aria-labelledby="footer-connect">
-      <h2 id="footer-connect">Elsewhere</h2>
+    <nav aria-label="Elsewhere">
       <ul>
         {SITE.links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
       </ul>

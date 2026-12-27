@@ -111,7 +111,6 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .site-footer .columns { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; }
 .site-footer .site-name { color: var(--text); font: 600 1.25rem var(--serif); }
 .site-footer .about p { max-width: 24rem; margin: 0.5rem 0 0; }
-.site-footer h2 { margin: 0 0 0.75rem; color: var(--text); font: 600 0.875rem var(--sans); }
 .site-footer ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; list-style: none; margin: 0; padding: 0; }
 .site-footer a { text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
