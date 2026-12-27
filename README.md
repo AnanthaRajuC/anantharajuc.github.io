@@ -50,7 +50,7 @@ Push to `master`. GitHub Actions builds the site and deploys it to GitHub Pages
 | Path | What it is |
 | --- | --- |
 | `src/content/` | Posts and pages |
-| `src/content/pages/projects.md` | Projects, shown on the Projects, About and home pages |
+| `src/content/pages/projects.md` | Projects, shown on the Projects and About pages |
 | `templates/post.md` | Starting point for a new post |
 | `src/content/pages/about.md` | About page: role, highlights, experience and skills |
 | `src/content/pages/contact.md` | Contact page: where to report problems. The email address is in `src/lib/site.ts` |

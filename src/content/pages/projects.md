@@ -1,7 +1,7 @@
 ---
 title: "Projects"
 description: "Open-source projects by Anantha Raju C: QueryAPIGate, a Spring Boot template, a streaming ETL pipeline and more."
-# Listed in this order. The first three also appear on the home page.
+# Listed in this order, here and on the About page.
 projects:
   - name: "QueryAPIGate"
     text: "Self-hosted gateway that turns saved SQL into versioned REST endpoints and MCP tools for AI agents, with typed, injection-safe parameters."

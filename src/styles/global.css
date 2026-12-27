@@ -234,10 +234,6 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 @media (min-width: 48rem) {
   .project-rows .card { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 }
-.home-projects { margin-top: 2.5rem; }
-.home-projects > header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
-.home-projects h2 { margin: 0; font-size: 1.3rem; }
-.home-projects > header a { color: var(--accent); font: 0.875rem var(--sans); text-decoration: none; }
 
 /* Home page */
 .intro { max-width: 46rem; }
