@@ -5,6 +5,7 @@ const path = Astro.url.pathname;
 const nav = [
   { label: 'Writing', href: '/', current: path === '/' },
   { label: 'Tags', href: '/tags/', current: path.startsWith('/tag') },
+  { label: 'Projects', href: '/projects/', current: path === '/projects/' },
   { label: 'About', href: '/about/', current: path === '/about/' },
 ];
 const github = SITE.links.find(([label]) => label === 'GitHub')![1];

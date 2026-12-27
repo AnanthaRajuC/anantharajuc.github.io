@@ -78,9 +78,12 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
   .site-header nav a { padding: 0.35rem 0.55rem; }
   .tools { padding-left: 0.35rem; }
 }
-@media (max-width: 22rem) {
-  .site-header nav a { padding: 0.35rem 0.3rem; font-size: 0.875rem; }
-  .icon-button { width: 2rem; }
+@media (max-width: 30rem) {
+  :root { --header: 6.25rem; }
+  .site-header { flex-wrap: wrap; align-content: center; row-gap: 0.25rem; }
+  .brand span { display: inline; }
+  .site-header .tools { margin-left: auto; border: 0; }
+  .site-header nav { order: 3; width: 100%; justify-content: space-between; margin: 0; }
 }
 
 /* Footer */
@@ -208,6 +211,16 @@ mark { border-radius: 2px; background: color-mix(in srgb, var(--accent) 22%, tra
 .related li { padding: 1rem; border: 1px solid var(--rule); border-radius: 8px; line-height: 1.4; }
 .related a { display: block; text-decoration: none; }
 .related span { display: block; margin-top: 0.4rem; color: var(--muted); font: 0.8125rem var(--sans); }
+
+/* Projects */
+.grid.wide { grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); }
+.card .points { margin: 0 0 1rem; padding-left: 1.2rem; font-size: 0.975rem; line-height: 1.5; }
+.card .points li { margin: 0.3rem 0; }
+.card .chips { margin-bottom: 1.25rem; }
+.home-projects { margin-top: 2.5rem; }
+.home-projects > header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
+.home-projects h2 { margin: 0; font-size: 1.3rem; }
+.home-projects > header a { color: var(--accent); font: 0.875rem var(--sans); text-decoration: none; }
 
 /* Home page */
 .intro { max-width: 46rem; }

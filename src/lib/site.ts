@@ -1,4 +1,4 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 
 export const SITE = {
   title: 'Anantha Raju C',
@@ -72,6 +72,7 @@ export function plainText(post: Post) {
       i % 2
         ? part // inside a code block
         : part
+            .replace(/<!--[\s\S]*?-->/g, ' ')
             .replace(/<(script|noscript|iframe)[\s\S]*?<\/\1>/g, ' ')
             .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
             .replace(/\[((?:\\.|\[[^\[\]]*\]|[^\[\]\\])*)\]\([^)]*\)/g, '$1')
@@ -103,4 +104,19 @@ export function relatedPosts(post: Post, posts: Post[], limit = 3) {
     .sort((a, b) => b.score - a.score) // ties stay newest first
     .slice(0, limit)
     .map(({ other }) => other);
+}
+
+export async function getProjects() {
+  const { data } = (await getEntry('pages', 'projects'))!;
+  return { description: data.description, projects: data.projects ?? [] };
+}
+
+export type Project = NonNullable<CollectionEntry<'pages'>['data']['projects']>[number];
+
+const tagAliases: Record<string, string> = { 'dbt-core': 'dbt', kafka: 'apache-kafka' };
+
+/** The tag page for a skill or technology, if any post is tagged with it. */
+export function topicLink(name: string, tagSlugs: Set<string>) {
+  const slug = tagAliases[tagSlug(name)] ?? tagSlug(name);
+  return tagSlugs.has(slug) ? `/tag/${slug}/` : undefined;
 }

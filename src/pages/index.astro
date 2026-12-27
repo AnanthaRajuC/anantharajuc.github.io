@@ -3,9 +3,11 @@ import Base from '../layouts/Base.astro';
 import Featured from '../components/Featured.astro';
 import Finder from '../components/Finder.astro';
 import PostList from '../components/PostList.astro';
-import { getPosts, getTags, SITE } from '../lib/site';
+import ProjectCards from '../components/ProjectCards.astro';
+import { getPosts, getProjects, getTags, SITE } from '../lib/site';
 
 const posts = await getPosts();
+const { projects } = await getProjects();
 ---
 
 <Base sidebar jsonLd={{ '@type': 'WebSite', name: SITE.title, description: SITE.tagline, url: Astro.site!.href }}>
@@ -25,7 +27,16 @@ const posts = await getPosts();
   <Finder tags={await getTags()} total={posts.length} />
   <div class="content">
     <p class="results" role="status"></p>
-    <Featured posts={posts.slice(0, 3)} />
+    <div class="highlights">
+      <Featured posts={posts.slice(0, 3)} />
+      <section class="home-projects">
+        <header>
+          <h2>Projects</h2>
+          <a href="/projects/">All projects →</a>
+        </header>
+        <ProjectCards projects={projects.slice(0, 3)} />
+      </section>
+    </div>
     <PostList posts={posts} />
   </div>
 </Base>

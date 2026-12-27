@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCards from '../components/ProjectCards.astro';
+import { getProjects, SITE } from '../lib/site';
+
+const { description, projects } = await getProjects();
+---
+
+<Base title="Projects" description={description}>
+  <header class="page-header">
+    <h1>Projects</h1>
+    <p>Open-source tools and experiments. More on <a href={SITE.links[0][1]}>GitHub</a>.</p>
+  </header>
+  <ProjectCards projects={projects} detailed />
+</Base>

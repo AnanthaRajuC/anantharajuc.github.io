@@ -9,6 +9,7 @@ export async function GET({ site }: APIContext) {
   const urls = [
     entry('/'),
     entry('/about/'),
+    entry('/projects/'),
     entry('/tags/'),
     ...(await getPosts()).map((post) => entry(`/${post.id}/`, changed(post))),
     ...(await getTags()).map((tag) => entry(`/tag/${tag.slug}/`, tag.posts.map(changed).sort().at(-1))),

@@ -9,8 +9,8 @@ import { formatDate, getPosts, readingMinutes, relatedPosts, SITE, tagSlug, type
 
 export async function getStaticPaths() {
   const posts = await getPosts();
-  // About has its own template in about.astro.
-  const pages = await getCollection('pages', ({ id }) => id !== 'about');
+  // About and Projects have their own templates.
+  const pages = await getCollection('pages', ({ id }) => id !== 'about' && id !== 'projects');
   return [
     ...posts.map((post, i) => ({
       params: { slug: post.id },

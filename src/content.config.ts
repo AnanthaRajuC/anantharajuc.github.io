@@ -48,6 +48,8 @@ const pages = defineCollection({
         z.object({
           name: z.string(),
           text: z.string(),
+          points: z.array(z.string()).optional(),
+          stack: z.array(z.string()).optional(),
           links: z.array(z.object({ label: z.string(), url: z.string() })).optional(),
         }),
       )

@@ -14,7 +14,13 @@ npm run build    # output in dist/
 
 ## Write a post
 
-Add `src/content/posts/my-post-title.md`. The file name becomes the URL.
+Copy the template; the file name becomes the URL.
+
+```shell
+cp templates/post.md src/content/posts/my-post-title.md
+```
+
+The template suggests sections to cover. The settings at the top are:
 
 ```markdown
 ---
@@ -44,7 +50,9 @@ Push to `master`. GitHub Actions builds the site and deploys it to GitHub Pages
 | Path | What it is |
 | --- | --- |
 | `src/content/` | Posts and pages |
-| `src/content/pages/about.md` | About page: role, highlights, experience, skills and projects |
+| `src/content/pages/projects.md` | Projects, shown on the Projects, About and home pages |
+| `templates/post.md` | Starting point for a new post |
+| `src/content/pages/about.md` | About page: role, highlights, experience and skills |
 | `src/lib/site.ts` | Site title, tagline and footer links |
 | `src/styles/global.css` | All styling, including light and dark colours |
 | `src/layouts/`, `src/pages/` | Page templates |

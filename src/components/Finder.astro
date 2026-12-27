@@ -31,7 +31,7 @@ const topics = [...tags].sort((a, b) => b.posts.length - a.posts.length || a.nam
   const details = finder.querySelector('details')!;
   const links = [...finder.querySelectorAll<HTMLAnchorElement>('a[data-topic]')];
   const sections = [...document.querySelectorAll<HTMLElement>('.year')];
-  const featured = document.querySelector<HTMLElement>('.featured')!;
+  const highlights = document.querySelector<HTMLElement>('.highlights')!;
   const status = document.querySelector<HTMLElement>('.results')!;
   const wide = matchMedia('(min-width: 60rem)');
 
@@ -98,7 +98,7 @@ const topics = [...tags].sort((a, b) => b.posts.length - a.posts.length || a.nam
       section.hidden = visible === 0;
       count += visible;
     }
-    featured.hidden = filtering;
+    highlights.hidden = filtering;
     finder.parentElement!.classList.toggle('filtering', filtering);
     status.textContent = !filtering ? '' : count === 0 ? 'No posts match.' : `${count} ${count === 1 ? 'post' : 'posts'}`;
     for (const a of links) a.toggleAttribute('data-active', a.dataset.topic === topic);
