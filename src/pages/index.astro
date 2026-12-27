@@ -10,5 +10,7 @@ const posts = await getPosts();
 <Base jsonLd={{ '@type': 'WebSite', name: SITE.title, description: SITE.tagline, url: Astro.site!.href }}>
   <h1 class="visually-hidden">{SITE.title}: {SITE.tagline}</h1>
   <Featured posts={posts} />
-  <PostList posts={posts} />
+  <div class="home-list">
+    <PostList posts={posts} />
+  </div>
 </Base>
