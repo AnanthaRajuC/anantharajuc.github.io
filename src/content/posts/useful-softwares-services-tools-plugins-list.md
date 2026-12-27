@@ -12,46 +12,33 @@ Living document containing a list of free and Open-source software's, Tools, Plu
 
 ##### Markdown
 
-**[Markdown PDF](https://marketplace.visualstudio.com/items?itemName=yzane.markdown-pdf)**\
-*This Visual Studio Code extension convert Markdown file to pdf, html, png or jpeg file.*
-
-**[markdownlint](https://github.com/DavidAnson/markdownlint)**\
-*markdown lint.*
-
-**[markdown-toc](https://ecotrust-canada.github.io/markdown-toc/)**\
-*Markdown Table of Contents generator.*
-
-**[Markdown to HTML Converter](https://markdowntohtml.com/)**\
-*Markdown to HTML Converter.*
+| Name | Description |
+| --- | --- |
+| **[Markdown PDF](https://marketplace.visualstudio.com/items?itemName=yzane.markdown-pdf)** | This Visual Studio Code extension convert Markdown file to pdf, html, png or jpeg file. |
+| **[markdownlint](https://github.com/DavidAnson/markdownlint)** | markdown lint. |
+| **[markdown-toc](https://ecotrust-canada.github.io/markdown-toc/)** | Markdown Table of Contents generator. |
+| **[Markdown to HTML Converter](https://markdowntohtml.com/)** | Markdown to HTML Converter. |
 
 ##### Design
 
-**[Behance](https://www.behance.net/)**\
-*Showcase and discover the latest work from top online portfolios by creative professionals across industries.*
+| Name | Description |
+| --- | --- |
+| **[Behance](https://www.behance.net/)** | Showcase and discover the latest work from top online portfolios by creative professionals across industries. |
 
 ##### Editor
 
-**[GitBook Editor](https://www.gitbook.com/editor)**\
-*Expressive Markup (Markdown/Asciidoc), Advanced proofreading, Version Control*
-
-**[Laverna](https://laverna.cc/index.html)**\
-*Markdown note taking app focused on privacy. Consider it like open source alternative to Evernote.*
+| Name | Description |
+| --- | --- |
+| **[GitBook Editor](https://www.gitbook.com/editor)** | Expressive Markup (Markdown/Asciidoc), Advanced proofreading, Version Control |
+| **[Laverna](https://laverna.cc/index.html)** | Markdown note taking app focused on privacy. Consider it like open source alternative to Evernote. |
 
 ##### Others
 
-**[HOW SECURE IS MY PASSWORD?](https://howsecureismypassword.net/)**\
-*Password strength meter.*
-
-**[DevOps Bookmarks](http://www.devopsbookmarks.com/)**\
-*Discover tools and frameworks in the DevOps landscape.*
-
-**[Lambda Test](https://www.lambdatest.com/)** *Cross Browser Testing Cloud*
-
-**[Epoch Converter](https://www.epochconverter.com/)**\
-*Epoch & Unix Timestamp Conversion Tools*
-
-**[quicktype](https://github.com/quicktype/quicktype)**\
-*Generate types and converters from JSON, Schema, and GraphQL*
-
-**[User Agent String](http://www.useragentstring.com/)**\
-*Analyze User Agent of you browser or any other user agent string.*
+| Name | Description |
+| --- | --- |
+| **[HOW SECURE IS MY PASSWORD?](https://howsecureismypassword.net/)** | Password strength meter. |
+| **[DevOps Bookmarks](http://www.devopsbookmarks.com/)** | Discover tools and frameworks in the DevOps landscape. |
+| **[Lambda Test](https://www.lambdatest.com/)** | Cross Browser Testing Cloud |
+| **[Epoch Converter](https://www.epochconverter.com/)** | Epoch & Unix Timestamp Conversion Tools |
+| **[quicktype](https://github.com/quicktype/quicktype)** | Generate types and converters from JSON, Schema, and GraphQL |
+| **[User Agent String](http://www.useragentstring.com/)** | Analyze User Agent of you browser or any other user agent string. |

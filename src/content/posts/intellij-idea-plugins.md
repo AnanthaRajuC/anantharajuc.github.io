@@ -21,23 +21,14 @@ Plugins are software extensions that augment the functionality of a program. In 
 
 ### Plugins
 
-**[Rainbow CSV](https://github.com/andrey4623/intellij-rainbow-csv)**\
-**Description:** Rainbow CSV is a versatile plugin that enhances the readability of CSV files by highlighting them in different colors. This visual distinction makes it easier to interpret and manipulate large datasets, thereby improving productivity during data analysis and manipulation tasks.
-
-**[SonarLint](https://plugins.jetbrains.com/plugin/7973-sonarlint)**\
-**Description:** SonarLint is a free IDE extension that acts as a guardian for your codebase, continuously analyzing it to detect and rectify bugs, vulnerabilities, and code smells in real-time. Similar to a spell checker, SonarLint identifies issues as you write code, offering quick fixes and actionable insights to ensure clean and robust code.
-
-**[RoboPOJOGenerator](https://github.com/robohorse/RoboPOJOGenerator)**\
-**Description:** This indispensable plugin streamlines the process of transforming JSON data structures into Plain Old Java Objects (POJOs). Ideal for IntelliJ IDEA and Android Studio users, RoboPOJOGenerator automates the tedious task of manual POJO generation, saving developers valuable time and effort.
-
-**[intellij-generateAllSetMethod](https://github.com/gejun123456/intellij-generateAllSetMethod)**\
-**Description:** Simplify the task of generating setter method calls for class properties with this intuitive IntelliJ IDEA plugin. By automating the creation of setter method invocations, it accelerates the development process and reduces the likelihood of manual errors.
-
-**[Key Promoter X](https://plugins.jetbrains.com/plugin/9792-key-promoter-x)**\
-**Description:** Mastering keyboard shortcuts is key to efficient coding, and Key Promoter X is here to help. This plugin facilitates the learning process by displaying keyboard shortcuts whenever you perform an action using the mouse within the IDE. By encouraging the use of keyboard shortcuts, it promotes a faster, mouse-free development workflow.
-
-**[Maven Helper](https://plugins.jetbrains.com/plugin/7179-maven-helper)**\
-**Description:** Maven Helper is an indispensable tool for managing dependencies within your IntelliJ IDEA projects. It provides valuable insights into dependency conflicts, allowing you to analyze and exclude conflicting dependencies effortlessly. Additionally, it offers advanced features for optimizing Maven builds, ensuring smooth and efficient project development.
+| Plugin | Description |
+| --- | --- |
+| **[Rainbow CSV](https://github.com/andrey4623/intellij-rainbow-csv)** | Rainbow CSV is a versatile plugin that enhances the readability of CSV files by highlighting them in different colors. This visual distinction makes it easier to interpret and manipulate large datasets, thereby improving productivity during data analysis and manipulation tasks. |
+| **[SonarLint](https://plugins.jetbrains.com/plugin/7973-sonarlint)** | SonarLint is a free IDE extension that acts as a guardian for your codebase, continuously analyzing it to detect and rectify bugs, vulnerabilities, and code smells in real-time. Similar to a spell checker, SonarLint identifies issues as you write code, offering quick fixes and actionable insights to ensure clean and robust code. |
+| **[RoboPOJOGenerator](https://github.com/robohorse/RoboPOJOGenerator)** | This indispensable plugin streamlines the process of transforming JSON data structures into Plain Old Java Objects (POJOs). Ideal for IntelliJ IDEA and Android Studio users, RoboPOJOGenerator automates the tedious task of manual POJO generation, saving developers valuable time and effort. |
+| **[intellij-generateAllSetMethod](https://github.com/gejun123456/intellij-generateAllSetMethod)** | Simplify the task of generating setter method calls for class properties with this intuitive IntelliJ IDEA plugin. By automating the creation of setter method invocations, it accelerates the development process and reduces the likelihood of manual errors. |
+| **[Key Promoter X](https://plugins.jetbrains.com/plugin/9792-key-promoter-x)** | Mastering keyboard shortcuts is key to efficient coding, and Key Promoter X is here to help. This plugin facilitates the learning process by displaying keyboard shortcuts whenever you perform an action using the mouse within the IDE. By encouraging the use of keyboard shortcuts, it promotes a faster, mouse-free development workflow. |
+| **[Maven Helper](https://plugins.jetbrains.com/plugin/7179-maven-helper)** | Maven Helper is an indispensable tool for managing dependencies within your IntelliJ IDEA projects. It provides valuable insights into dependency conflicts, allowing you to analyze and exclude conflicting dependencies effortlessly. Additionally, it offers advanced features for optimizing Maven builds, ensuring smooth and efficient project development. |
 
 ### Conclusion
 
