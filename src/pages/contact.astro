@@ -1,24 +1,11 @@
 ---
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { siDevdotto, siGithub, siMedium, siStackoverflow, siX } from 'simple-icons';
-import { linkedinPath } from '../lib/icons';
+import { linkLogos } from '../lib/icons';
 import { SITE } from '../lib/site';
 
 // The wording on this page lives in src/content/pages/contact.md.
 const { title, description, ways = [] } = (await getEntry('pages', 'contact'))!.data;
-
-// A filled logo for each of SITE.links. Black marks have no colour, so they follow the text.
-const logo = (path: string, size = 24, colour?: string) =>
-  `<svg viewBox="0 0 ${size} ${size}" fill="currentColor"${colour ? ` style="--brand: ${colour}"` : ''}><path d="${path}"/></svg>`;
-const logos: Record<string, string> = {
-  GitHub: logo(siGithub.path),
-  LinkedIn: logo(linkedinPath, 16, '#0a66c2'),
-  X: logo(siX.path),
-  Medium: logo(siMedium.path),
-  'dev.to': logo(siDevdotto.path),
-  'Stack Overflow': logo(siStackoverflow.path, 24, '#f58025'),
-};
 ---
 
 <Base title={title} description={description}>
@@ -53,7 +40,7 @@ const logos: Record<string, string> = {
         {SITE.links.map(([label, href]) => (
           <li>
             <a href={href}>
-              {logos[label] && <span class="link-icon" aria-hidden="true" set:html={logos[label]} />}
+              {linkLogos[label] && <span class="link-icon" aria-hidden="true" set:html={linkLogos[label]} />}
               {label}
             </a>
           </li>

@@ -1,4 +1,5 @@
 ---
+import { linkLogos } from '../lib/icons';
 import { SITE } from '../lib/site';
 ---
 
@@ -10,7 +11,14 @@ import { SITE } from '../lib/site';
     </section>
     <nav aria-label="Elsewhere">
       <ul>
-        {SITE.links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+        {SITE.links.map(([label, href]) => (
+          <li>
+            <a href={href}>
+              {linkLogos[label] && <span class="link-icon" aria-hidden="true" set:html={linkLogos[label]} />}
+              {label}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
   </div>
