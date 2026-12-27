@@ -64,8 +64,10 @@ const pages = defineCollection({
     ways: z
       .array(
         z.object({
+          icon: z.enum(['bug', 'post', 'together']),
           name: z.string(),
           text: z.string(),
+          subject: z.string().optional(),
           links: z.array(z.object({ label: z.string(), url: z.string() })),
         }),
       )

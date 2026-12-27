@@ -1,10 +1,17 @@
 ---
 import { getEntry } from 'astro:content';
+import mailIcon from 'lucide-static/icons/mail.svg?raw';
+import bugIcon from 'lucide-static/icons/bug.svg?raw';
+import postIcon from 'lucide-static/icons/pencil-line.svg?raw';
+import togetherIcon from 'lucide-static/icons/handshake.svg?raw';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../lib/site';
 
 // The wording on this page lives in src/content/pages/contact.md.
 const { title, description, ways = [] } = (await getEntry('pages', 'contact'))!.data;
+
+const icons = { bug: bugIcon, post: postIcon, together: togetherIcon };
+const mail = (subject: string) => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
 ---
 
 <Base title={title} description={description}>
@@ -15,8 +22,11 @@ const { title, description, ways = [] } = (await getEntry('pages', 'contact'))!.
     </header>
 
     <section class="card email-card">
-      <h2>Email</h2>
-      <p class="address">{SITE.email}</p>
+      <span class="way-icon" aria-hidden="true" set:html={mailIcon} />
+      <div class="who">
+        <h2>Email</h2>
+        <p class="address">{SITE.email}</p>
+      </div>
       <p class="actions">
         <a class="button primary" href={`mailto:${SITE.email}`}>Send an email</a>
         <button class="button" type="button" id="copy-email" data-email={SITE.email} hidden>Copy address</button>
@@ -25,10 +35,14 @@ const { title, description, ways = [] } = (await getEntry('pages', 'contact'))!.
 
     <div class="grid narrow">
       {ways.map((way) => (
-        <section class="card">
+        <section class="card way">
+          <span class="way-icon" aria-hidden="true" set:html={icons[way.icon]} />
           <h3>{way.name}</h3>
           <p>{way.text}</p>
-          <p class="card-links">{way.links.map((link) => <a href={link.url}>{link.label}</a>)}</p>
+          <p class="card-links">
+            {way.subject && <a href={mail(way.subject)}>Email me</a>}
+            {way.links.map((link) => <a href={link.url}>{link.label}</a>)}
+          </p>
         </section>
       ))}
     </div>
