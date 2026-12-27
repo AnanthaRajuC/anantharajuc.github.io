@@ -3,7 +3,7 @@ import { getTags, topicLink, type Project } from '../lib/site';
 
 interface Props {
   projects: Project[];
-  /** Show each project's highlights and technologies. */
+  /** Stack the projects as wide boxes, with their highlights and technologies. */
   detailed?: boolean;
 }
 
@@ -11,22 +11,41 @@ const { projects, detailed } = Astro.props;
 const tags = new Set((await getTags()).map((tag) => tag.slug));
 ---
 
-<div class:list={['grid', { wide: detailed }]}>
-  {projects.map((project) => (
-    <div class="card">
-      <h3>{project.name}</h3>
-      <p>{project.text}</p>
-      {detailed && project.points && <ul class="points">{project.points.map((point) => <li>{point}</li>)}</ul>}
-      {detailed && project.stack && (
-        <ul class="chips" aria-label="Built with">
-          {project.stack.map((item) => (
-            <li>{topicLink(item, tags) ? <a href={topicLink(item, tags)}>{item}</a> : <span>{item}</span>}</li>
-          ))}
-        </ul>
-      )}
-      {project.links && (
-        <p class="card-links">{project.links.map((link) => <a href={link.url}>{link.label}</a>)}</p>
-      )}
-    </div>
-  ))}
-</div>
+{detailed ? (
+  // One wide box per project: what it is on the left, what's in it on the right.
+  <div class="project-rows">
+    {projects.map((project) => (
+      <div class="card">
+        <div>
+          <h3>{project.name}</h3>
+          <p>{project.text}</p>
+          {project.links && (
+            <p class="card-links">{project.links.map((link) => <a href={link.url}>{link.label}</a>)}</p>
+          )}
+        </div>
+        <div>
+          {project.points && <ul class="points">{project.points.map((point) => <li>{point}</li>)}</ul>}
+          {project.stack && (
+            <ul class="chips" aria-label="Built with">
+              {project.stack.map((item) => (
+                <li>{topicLink(item, tags) ? <a href={topicLink(item, tags)}>{item}</a> : <span>{item}</span>}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    ))}
+  </div>
+) : (
+  <div class="grid">
+    {projects.map((project) => (
+      <div class="card">
+        <h3>{project.name}</h3>
+        <p>{project.text}</p>
+        {project.links && (
+          <p class="card-links">{project.links.map((link) => <a href={link.url}>{link.label}</a>)}</p>
+        )}
+      </div>
+    ))}
+  </div>
+)}

@@ -233,10 +233,15 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .related span { display: block; margin-top: 0.4rem; color: var(--muted); font: 0.8125rem var(--sans); }
 
 /* Projects */
-.grid.wide { grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); }
+.project-rows { display: grid; gap: 1.25rem; }
+.project-rows .card { display: grid; gap: 1.25rem 3rem; padding: 1.5rem; }
+.project-rows .card > div { display: flex; flex-direction: column; }
+.project-rows .card p:not(.card-links) { margin-bottom: 1.25rem; }
 .card .points { margin: 0 0 1rem; padding-left: 1.2rem; font-size: 0.975rem; line-height: 1.5; }
 .card .points li { margin: 0.3rem 0; }
-.card .chips { margin-bottom: 1.25rem; }
+@media (min-width: 48rem) {
+  .project-rows .card { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+}
 .home-projects { margin-top: 2.5rem; }
 .home-projects > header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
 .home-projects h2 { margin: 0; font-size: 1.3rem; }
