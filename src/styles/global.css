@@ -200,7 +200,7 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .tag-icon svg { width: 1em; height: 1em; }
 .tag-cards h2 .tag-icon, .page-header h1 .tag-icon { width: 2.25rem; height: 2.25rem; margin-right: 0.7rem; border-radius: 8px; background: color-mix(in srgb, var(--ink) 13%, transparent); font-size: 1.45rem; }
 .page-header h1 { display: flex; align-items: center; }
-.chips a:has(.tag-icon) { display: flex; align-items: center; gap: 0.45rem; }
+.chips a:has(.tag-icon), .chips a:has(.link-icon) { display: flex; align-items: center; gap: 0.45rem; }
 .tag-cards h2 a { display: flex; align-items: center; }
 .tag-cards h2 { align-items: center; }
 
@@ -218,9 +218,9 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .share button { display: flex; padding: 0.3rem 0.8rem; border: 1px solid var(--rule); border-radius: 999px; background: none; color: inherit; font: 0.875rem var(--sans); cursor: pointer; }
 .share button:hover { border-color: var(--accent); }
 .share .chips a, .share button { display: flex; align-items: center; gap: 0.45rem; }
-.share-icon, .share-icon > span { display: flex; }
+.share-icon, .share-icon > span, .link-icon { display: flex; }
 /* Brand colours are blended with the text colour so they read in light and dark. */
-.share-icon svg { width: 0.95rem; height: 0.95rem; color: color-mix(in srgb, var(--brand, var(--text)) 80%, var(--text)); }
+.share-icon svg, .link-icon svg { width: 0.95rem; height: 0.95rem; color: color-mix(in srgb, var(--brand, var(--text)) 80%, var(--text)); }
 .share-icon svg[fill='none'] { --brand: var(--accent); }
 .share button .done, .share button.copied .idle { display: none; }
 .share button.copied .done { display: flex; }
