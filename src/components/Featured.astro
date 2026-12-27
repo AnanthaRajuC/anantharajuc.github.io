@@ -60,13 +60,26 @@ const tags = (await getTags()).sort((a, b) => b.posts.length - a.posts.length ||
 </section>
 
 <script>
-  // Both rows scroll sideways, with arrows for mice. Without JavaScript the tags are ordinary links.
+  // Both rows scroll sideways, with arrows for mice, and the tags drift round by themselves.
+  // Without JavaScript the tags are ordinary links.
   const section = document.querySelector<HTMLElement>('.latest')!;
   const posts = section.querySelector<HTMLElement>('.featured')!;
   const cards = [...posts.querySelectorAll<HTMLElement>(':scope > li')];
   const row = section.querySelector<HTMLElement>('.tag-row ul')!;
-  const chips = [...row.querySelectorAll<HTMLAnchorElement>('a[data-tag]')];
   const all = section.querySelector<HTMLAnchorElement>('.tag-all a')!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // A second copy of the tags follows the first, so the row can go round without running out.
+  // Keyboards and screen readers only meet the first.
+  const originals = [...row.children] as HTMLElement[];
+  const copies = originals.map((item) => {
+    const copy = item.cloneNode(true) as HTMLElement;
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelector('a')!.tabIndex = -1;
+    return copy;
+  });
+  row.append(...copies);
+  const chips = [...row.querySelectorAll<HTMLAnchorElement>('a[data-tag]')];
 
   /** Wire the arrows either side of a scrolling list. Returns a function that refreshes them. */
   const arrows = (list: HTMLElement, after?: () => void) => {
@@ -99,7 +112,49 @@ const tags = (await getTags()).sort((a, b) => b.posts.length - a.posts.length ||
       card.inert = left + width / 2 < view.left || left + width / 2 > view.right;
     }
   });
-  arrows(row);
+
+  /** How far round one full set of tags is. */
+  const lap = () => copies[0].offsetLeft - originals[0].offsetLeft;
+  const tagRow = row.parentElement!;
+  let pointing = false;
+  let restUntil = 0;
+  const rest = (ms: number) => (restUntil = performance.now() + ms);
+
+  for (const button of tagRow.querySelectorAll<HTMLButtonElement>(':scope > [data-scroll]')) {
+    button.addEventListener('click', () => {
+      const way = Number(button.dataset.scroll);
+      const step = row.clientWidth * 0.8;
+      // Near either end, first hop a whole lap. The two look the same.
+      if (way < 0 && row.scrollLeft < step) row.scrollLeft += lap();
+      else if (way > 0 && row.scrollLeft >= lap()) row.scrollLeft -= lap();
+      row.scrollBy({ left: way * step, behavior: still.matches ? 'auto' : 'smooth' });
+      rest(4000);
+    });
+  }
+  tagRow.addEventListener('pointerenter', (event) => (pointing = event.pointerType === 'mouse'));
+  tagRow.addEventListener('pointerleave', () => (pointing = false));
+  for (const type of ['touchstart', 'touchmove', 'wheel']) tagRow.addEventListener(type, () => rest(3000), { passive: true });
+
+  // Drift along, except while the row is in use or a tag has been picked.
+  let position = 0;
+  let drifting = false;
+  let before = performance.now();
+  const drift = (now: number) => {
+    const seconds = Math.min(0.1, Math.max(0, now - before) / 1000);
+    before = now;
+    const picked = row.querySelector<HTMLElement>('[aria-current]')?.dataset.tag;
+    if (still.matches || pointing || picked || now < restUntil || tagRow.querySelector(':focus-visible')) {
+      drifting = false;
+    } else {
+      // Kept here because the browser rounds scrollLeft.
+      if (!drifting) position = row.scrollLeft;
+      drifting = true;
+      position = (position + 25 * seconds) % lap();
+      row.scrollLeft = position;
+    }
+    requestAnimationFrame(drift);
+  };
+  requestAnimationFrame(drift);
 
   // Titles differ in length, so hold the row at the height of its tallest card.
   // Then the tags and the list below stay put from tag to tag.
@@ -140,7 +195,7 @@ const tags = (await getTags()).sort((a, b) => b.posts.length - a.posts.length ||
   };
 
   const select = (chip: HTMLAnchorElement) => {
-    for (const other of chips) other.toggleAttribute('aria-current', other === chip);
+    for (const other of chips) other.toggleAttribute('aria-current', other.dataset.tag === chip.dataset.tag);
   };
 
   const show = (chip: HTMLAnchorElement) => {
@@ -161,7 +216,6 @@ const tags = (await getTags()).sort((a, b) => b.posts.length - a.posts.length ||
   };
 
   // Fade the old cards out, swap them, and fade the new ones in.
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
   let latest = 0;
   const change = async (chip: HTMLAnchorElement) => {
     const click = ++latest;
