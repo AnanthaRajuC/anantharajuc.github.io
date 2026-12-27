@@ -49,6 +49,7 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .skip { position: absolute; left: -999px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 20; background: var(--bg); }
 
 h1, h2, h3, h4, h5, h6 { line-height: 1.25; font-weight: 600; text-wrap: balance; }
@@ -107,14 +108,13 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 }
 
 /* Footer */
-.site-footer { margin-top: 5rem; padding: 3rem 0 2rem; border-top: 1px solid var(--rule); color: var(--muted); font: 0.9375rem/1.5 var(--sans); }
+.site-footer { margin-top: 5rem; padding: 3rem 0 5.5rem; border-top: 1px solid var(--rule); color: var(--muted); font: 0.9375rem/1.5 var(--sans); }
 .site-footer .columns { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; }
 .site-footer .site-name { color: var(--text); font: 600 1.25rem var(--serif); }
 .site-footer .about p { max-width: 24rem; margin: 0.5rem 0 0; }
 .site-footer ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; list-style: none; margin: 0; padding: 0; }
 .site-footer a { text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
-.site-footer .bottom { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-size: 0.875rem; }
 
 /* Lists of posts and tags */
 [hidden] { display: none !important; }
@@ -215,8 +215,15 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 /* After an article: share links and related posts */
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
 .share > span { color: var(--muted); font: 600 0.875rem var(--sans); }
-.share button { display: block; padding: 0.3rem 0.8rem; border: 1px solid var(--rule); border-radius: 999px; background: none; color: inherit; font: 0.875rem/1.65 var(--sans); cursor: pointer; }
+.share button { display: flex; padding: 0.3rem 0.8rem; border: 1px solid var(--rule); border-radius: 999px; background: none; color: inherit; font: 0.875rem var(--sans); cursor: pointer; }
 .share button:hover { border-color: var(--accent); }
+.share .chips a, .share button { display: flex; align-items: center; gap: 0.45rem; }
+.share-icon, .share-icon > span { display: flex; }
+/* Brand colours are blended with the text colour so they read in light and dark. */
+.share-icon svg { width: 0.95rem; height: 0.95rem; color: color-mix(in srgb, var(--brand, var(--text)) 80%, var(--text)); }
+.share-icon svg[fill='none'] { --brand: var(--accent); }
+.share button .done, .share button.copied .idle { display: none; }
+.share button.copied .done { display: flex; }
 .related { margin-top: 3rem; }
 .related h2 { margin: 0 0 1rem; font-size: 1.3rem; }
 .related ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
@@ -236,15 +243,12 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 }
 
 /* Home page */
-.intro { max-width: 46rem; }
-.intro p { margin: 0 0 0.75rem; }
-.intro-links { display: flex; flex-wrap: wrap; gap: 1.25rem; font: 0.9375rem var(--sans); }
 
 .featured { --per-view: 1; position: relative; flex: 1; min-width: 0; display: flex; gap: 1.75rem; overflow-x: auto; padding: 3px; scroll-padding-inline: 3px; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .featured > li { flex: 0 0 calc((100% - (var(--per-view) - 1) * 1.75rem) / var(--per-view)); min-width: 0; scroll-snap-align: start; }
 @media (min-width: 40rem) { .featured { --per-view: 2; } }
 @media (min-width: 60rem) { .featured { --per-view: 3; } }
-.cards { margin: 2rem 0 1.5rem; }
+.cards { margin: 0 0 1.5rem; }
 .featured a { display: block; text-decoration: none; }
 .featured img, .featured .no-cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: var(--code-bg); }
 .featured time { display: block; margin-top: 0.75rem; color: var(--muted); font: 0.8125rem var(--sans); }

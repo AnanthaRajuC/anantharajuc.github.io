@@ -1,4 +1,10 @@
 ---
+import mailIcon from 'lucide-static/icons/mail.svg?raw';
+import linkIcon from 'lucide-static/icons/link.svg?raw';
+import checkIcon from 'lucide-static/icons/check.svg?raw';
+import { siReddit, siX } from 'simple-icons';
+import { linkedinPath } from '../lib/icons';
+
 interface Props {
   title: string;
 }
@@ -7,32 +13,54 @@ interface Props {
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const u = encodeURIComponent(url);
 const t = encodeURIComponent(Astro.props.title);
+// A filled logo in its brand colour; X is black or white, so it follows the text.
+const logo = (path: string, size = 24, colour?: string) =>
+  `<svg viewBox="0 0 ${size} ${size}" fill="currentColor"${colour ? ` style="--brand: ${colour}"` : ''}><path d="${path}"/></svg>`;
+
 const targets = [
-  ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
-  ['X', `https://twitter.com/intent/tweet?url=${u}&text=${t}`],
-  ['Reddit', `https://www.reddit.com/submit?url=${u}&title=${t}`],
-  ['Email', `mailto:?subject=${t}&body=${u}`],
+  { label: 'LinkedIn', icon: logo(linkedinPath, 16, '#0a66c2'), href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
+  { label: 'X', icon: logo(siX.path), href: `https://twitter.com/intent/tweet?url=${u}&text=${t}` },
+  { label: 'Reddit', icon: logo(siReddit.path, 24, '#ff4500'), href: `https://www.reddit.com/submit?url=${u}&title=${t}` },
+  { label: 'Email', icon: mailIcon, href: `mailto:?subject=${t}&body=${u}` },
 ];
 ---
 
 <div class="share">
   <span>Share</span>
   <ul class="chips">
-    {targets.map(([label, href]) => <li><a href={href} target="_blank" rel="noopener">{label}</a></li>)}
-    <li><button type="button" data-url={url} hidden>Copy link</button></li>
+    {targets.map(({ label, icon, href }) => (
+      <li>
+        <a href={href} target="_blank" rel="noopener">
+          <span class="share-icon" aria-hidden="true" set:html={icon} />{label}
+        </a>
+      </li>
+    ))}
+    <li>
+      <button type="button" data-url={url} hidden>
+        <span class="share-icon" aria-hidden="true">
+          <span class="idle" set:html={linkIcon} /><span class="done" set:html={checkIcon} />
+        </span>
+        <span class="label">Copy link</span>
+      </button>
+    </li>
   </ul>
 </div>
 
 <script>
   const button = document.querySelector<HTMLButtonElement>('.share button');
   if (button) button.hidden = false;
+  const label = button?.querySelector('.label')!;
   button?.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(button.dataset.url!);
-      button.textContent = 'Copied';
+      label.textContent = 'Copied';
+      button.classList.add('copied');
     } catch {
       prompt('Copy this link', button.dataset.url);
     }
-    setTimeout(() => (button.textContent = 'Copy link'), 2000);
+    setTimeout(() => {
+      label.textContent = 'Copy link';
+      button.classList.remove('copied');
+    }, 2000);
   });
 </script>
