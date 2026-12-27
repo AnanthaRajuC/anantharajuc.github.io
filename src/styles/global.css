@@ -249,10 +249,16 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .tag-row ul { position: relative; flex: 1; flex-wrap: nowrap; overflow-x: auto; padding: 3px; scrollbar-width: none; }
 .tag-row li { flex: none; }
 .tag-row a { white-space: nowrap; }
-.tag-row a[aria-current] { border-color: var(--accent); background: var(--code-bg); color: var(--accent); font-weight: 600; }
+/* A stroke looks bold without widening the chip and shifting its neighbours. */
+.tag-row a[aria-current] { border-color: var(--accent); background: var(--code-bg); color: var(--accent); -webkit-text-stroke: 0.35px currentColor; }
 .scroll-row .icon-button { flex: none; font-size: 1.4rem; line-height: 1; }
 .scroll-row .icon-button:disabled { opacity: 0.3; background: none; cursor: default; }
-.tag-all { margin: 0.75rem 0 0; text-align: center; font: 0.875rem var(--sans); }
+/* Takes no room, so showing the link moves nothing below it. */
+.tag-all { position: relative; height: 0; margin: 0; text-align: center; font: 0.875rem var(--sans); }
+.tag-all a { position: absolute; top: 0.75rem; left: 0; right: 0; }
+.featured, .tag-all { transition: opacity 0.25s ease; }
+.changing .featured, .changing .tag-all { opacity: 0; transition-duration: 0.15s; }
+@media (prefers-reduced-motion: reduce) { .featured, .tag-all { transition: none; } }
 .tag-all a { color: var(--accent); text-decoration: none; }
 
 /* Article banner: edge to edge, directly under the header */

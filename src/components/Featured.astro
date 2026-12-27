@@ -103,12 +103,48 @@ const sized = (url: string) =>
   });
   arrows(row);
 
+  // Titles differ in length, so hold the row at the height of its tallest card.
+  // Then the tags and the list below stay put from tag to tag.
+  const hold = () => {
+    const hidden = cards.filter((card) => card.hidden);
+    for (const card of hidden) card.hidden = false;
+    posts.style.minHeight = '';
+    posts.style.minHeight = `${posts.offsetHeight}px`;
+    for (const card of hidden) card.hidden = true;
+  };
+  let width = 0;
+  new ResizeObserver(() => {
+    if (posts.clientWidth === width) return;
+    width = posts.clientWidth;
+    hold();
+  }).observe(posts);
+  document.fonts.ready.then(hold);
+
+  const matches = (card: HTMLElement, tag: string) => !tag || card.dataset.tags!.split(' ').includes(tag);
+
+  /** Fetch the covers about to be seen, but don't keep anyone waiting on a slow one. */
+  const covers = (tag: string) => {
+    const images = cards
+      .filter((card) => matches(card, tag))
+      .slice(0, 3)
+      .flatMap((card) => card.querySelector('img') ?? []);
+    const loaded = images.map((image) => {
+      image.loading = 'eager';
+      return image.decode().catch(() => {});
+    });
+    return Promise.race([Promise.all(loaded), new Promise((resolve) => setTimeout(resolve, 600))]);
+  };
+
+  const select = (chip: HTMLAnchorElement) => {
+    for (const other of chips) other.toggleAttribute('aria-current', other === chip);
+  };
+
   const show = (chip: HTMLAnchorElement) => {
     const tag = chip.dataset.tag!;
-    for (const card of cards) card.hidden = !!tag && !card.dataset.tags!.split(' ').includes(tag);
+    for (const card of cards) card.hidden = !matches(card, tag);
     posts.scrollLeft = 0;
     updatePosts();
-    for (const other of chips) other.toggleAttribute('aria-current', other === chip);
+    select(chip);
 
     // A link to the whole list, when there is more than one screenful.
     const total = Number(chip.dataset.count ?? 0);
@@ -120,11 +156,28 @@ const sized = (url: string) =>
     history.replaceState(null, '', tag ? `?tag=${tag}` : location.pathname);
   };
 
+  // Fade the old cards out, swap them, and fade the new ones in.
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let latest = 0;
+  const change = async (chip: HTMLAnchorElement) => {
+    const click = ++latest;
+    select(chip); // the chip answers at once
+    const ready = covers(chip.dataset.tag!);
+    if (!still.matches) {
+      section.classList.add('changing');
+      await new Promise((resolve) => setTimeout(resolve, 160));
+    }
+    await ready;
+    if (click !== latest) return; // another tag was picked meanwhile
+    show(chip);
+    section.classList.remove('changing');
+  };
+
   for (const chip of chips) {
     chip.addEventListener('click', (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
-      show(chip);
+      change(chip);
     });
   }
 
