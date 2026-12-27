@@ -11,18 +11,34 @@ const { posts } = Astro.props;
 // Busiest topics first.
 const tags = (await getTags()).sort((a, b) => b.posts.length - a.posts.length || a.name.localeCompare(b.name));
 
-// The three newest show first; the arrows go through the rest, newest to oldest.
+// The newest post has its own place above this row, so "Latest" starts at the one after.
+// A tag shows all of its posts. The arrows go through them, newest to oldest.
 ---
 
 <section class="latest" aria-label="Featured posts">
+  <div class="scroll-row tag-row">
+    <button class="icon-button" type="button" data-scroll="-1" aria-label="Earlier tags">‹</button>
+    <ul class="chips">
+      <li><a href="/" data-tag="" aria-current="true">Latest</a></li>
+      {tags.map((tag) => (
+        <li>
+          <a href={`/tag/${tag.slug}/`} data-tag={tag.slug} data-name={tag.name} data-count={tag.posts.length}>
+            <TagIcon tag={tag.name} />{tag.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <button class="icon-button" type="button" data-scroll="1" aria-label="More tags">›</button>
+  </div>
+
   <div class="scroll-row cards">
     <button class="icon-button" type="button" data-scroll="-1" aria-label="Newer posts">‹</button>
     <ul class="featured">
     {posts.map((post, i) => {
       // Covers further along are fetched only when scrolled to.
-      const first = i < 3;
+      const first = i > 0 && i <= 3;
       return (
-        <li data-tags={post.data.tags.map(tagSlug).join(' ')}>
+        <li data-tags={post.data.tags.map(tagSlug).join(' ')} hidden={i === 0}>
           <a href={`/${post.id}/`}>
             {post.data.image
               ? <img src={sizedImage(post.data.image, 800)} alt="" width="800" height="450" loading={first ? undefined : 'lazy'} />
@@ -39,21 +55,6 @@ const tags = (await getTags()).sort((a, b) => b.posts.length - a.posts.length ||
     })}
     </ul>
     <button class="icon-button" type="button" data-scroll="1" aria-label="Older posts">›</button>
-  </div>
-
-  <div class="scroll-row tag-row">
-    <button class="icon-button" type="button" data-scroll="-1" aria-label="Earlier tags">‹</button>
-    <ul class="chips">
-      <li><a href="/" data-tag="" aria-current="true">Latest</a></li>
-      {tags.map((tag) => (
-        <li>
-          <a href={`/tag/${tag.slug}/`} data-tag={tag.slug} data-name={tag.name} data-count={tag.posts.length}>
-            <TagIcon tag={tag.name} />{tag.name}
-          </a>
-        </li>
-      ))}
-    </ul>
-    <button class="icon-button" type="button" data-scroll="1" aria-label="More tags">›</button>
   </div>
   <p class="tag-all" role="status"><a hidden></a></p>
 </section>
@@ -109,15 +110,21 @@ const tags = (await getTags()).sort((a, b) => b.posts.length - a.posts.length ||
     posts.style.minHeight = `${posts.offsetHeight}px`;
     for (const card of hidden) card.hidden = true;
   };
-  let width = 0;
-  new ResizeObserver(() => {
-    if (posts.clientWidth === width) return;
-    width = posts.clientWidth;
+  // Card height follows the window's height as well as its width.
+  let size = '';
+  const remeasure = () => {
+    const now = `${posts.clientWidth} ${innerHeight}`;
+    if (now === size) return;
+    size = now;
     hold();
-  }).observe(posts);
+  };
+  new ResizeObserver(remeasure).observe(posts);
+  addEventListener('resize', remeasure);
   document.fonts.ready.then(hold);
 
-  const matches = (card: HTMLElement, tag: string) => !tag || card.dataset.tags!.split(' ').includes(tag);
+  // "Latest" leaves out the newest post, which is already shown above.
+  const matches = (card: HTMLElement, tag: string) =>
+    tag ? card.dataset.tags!.split(' ').includes(tag) : card !== cards[0];
 
   /** Fetch the covers about to be seen, but don't keep anyone waiting on a slow one. */
   const covers = (tag: string) => {

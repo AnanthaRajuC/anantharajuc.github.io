@@ -192,6 +192,29 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 /* A single topic, and the post list on the home page: one column in the middle */
 .topic { max-width: 56rem; margin-inline: auto; }
 
+/* The newest post: cover on the left, words on the right. Lines up with the cards below. */
+.hero { display: grid; gap: 1.25rem 2rem; margin-bottom: 1.25rem; }
+.hero-cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: var(--code-bg); }
+.hero-text p { margin: 0; }
+.hero-label, .hero-meta { display: flex; flex-wrap: wrap; gap: 0 0.9rem; color: var(--muted); font: 0.875rem var(--sans); }
+.hero-label { font-weight: 600; }
+.hero-label > * + *::before, .hero-meta > * + *::before { content: '/'; margin-right: 0.9rem; font-weight: 400; }
+.hero-label a { text-decoration: none; }
+.hero h2 { margin: 0.75rem 0 0.6rem; font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.2; }
+.hero h2 a { text-decoration: none; }
+.hero-text .hero-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; color: color-mix(in srgb, var(--text) 75%, var(--bg)); font-size: 1.125rem; }
+.hero-text .hero-meta { margin-top: 1rem; }
+@media (min-width: 40rem) {
+  .hero { padding-inline: 2.75rem; }
+}
+@media (min-width: 60rem) {
+  .hero { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; }
+  /* Side by side, the covers give up height on short windows, so the three cards
+     below and their summaries show without scrolling. */
+  .latest, .hero { --cover: max(8rem, 24dvh); }
+  .hero-cover img { aspect-ratio: auto; height: clamp(10rem, calc(100dvh - var(--cover) - 23.5rem), 19rem); }
+  .featured img, .featured .no-cover { max-height: var(--cover); }
+}
 /* The home page list: date, then title and summary, then the cover */
 .home-list { max-width: 65rem; margin: 3rem auto 0; border-top: 1px solid var(--rule); }
 /* Stay clear of the year rail. */
@@ -242,13 +265,13 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .featured > li { flex: 0 0 calc((100% - (var(--per-view) - 1) * 1.75rem) / var(--per-view)); min-width: 0; scroll-snap-align: start; }
 @media (min-width: 40rem) { .featured { --per-view: 2; } }
 @media (min-width: 60rem) { .featured { --per-view: 3; } }
-.cards { margin: 0 0 1.5rem; }
 .featured a { display: block; text-decoration: none; }
 .featured img, .featured .no-cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: var(--code-bg); }
 .featured time { display: block; margin-top: 0.75rem; color: var(--muted); font: 0.8125rem var(--sans); }
 .featured h2 { margin: 0.25rem 0 0.4rem; font-size: 1.25rem; }
 .featured p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin: 0; color: var(--muted); font-size: 0.975rem; line-height: 1.5; }
 .scroll-row { display: flex; align-items: center; gap: 0.25rem; }
+.tag-row { margin-bottom: 1.5rem; }
 .tag-row ul { position: relative; flex: 1; flex-wrap: nowrap; overflow-x: auto; padding: 3px; scrollbar-width: none; }
 .tag-row li { flex: none; }
 .tag-row a { white-space: nowrap; }
@@ -258,11 +281,25 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .scroll-row .icon-button:disabled { opacity: 0.3; background: none; cursor: default; }
 /* Takes no room, so showing the link moves nothing below it. */
 .tag-all { position: relative; height: 0; margin: 0; text-align: center; font: 0.875rem var(--sans); }
-.tag-all a { position: absolute; top: 0.75rem; left: 0; right: 0; }
+.tag-all a { position: absolute; top: 0.85rem; left: 0; right: 0; }
 .featured, .tag-all { transition: opacity 0.25s ease; }
 .changing .featured, .changing .tag-all { opacity: 0; transition-duration: 0.15s; }
 @media (prefers-reduced-motion: reduce) { .featured, .tag-all { transition: none; } }
 .tag-all a { color: var(--accent); text-decoration: none; }
+
+/* Short windows, such as a laptop's: tighten the text and spacing too. */
+@media (min-width: 60rem) and (max-height: 52rem) {
+  body:has(.hero) .site-header { margin-bottom: 1.25rem; }
+  .latest, .hero { --cover: max(7rem, 20dvh); }
+  .hero { margin-bottom: 0.75rem; }
+  .hero-cover img { height: clamp(8rem, calc(100dvh - var(--cover) - 22rem), 19rem); }
+  .hero h2 { margin: 0.25rem 0 0.35rem; font-size: 1.5rem; }
+  .hero-text .hero-summary { -webkit-line-clamp: 2; font-size: 1rem; line-height: 1.5; }
+  .hero-text .hero-meta { margin-top: 0.4rem; }
+  .tag-row { margin-bottom: 1rem; }
+  .featured h2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 1.1rem; }
+  .featured p { -webkit-line-clamp: 2; }
+}
 
 /* Article banner: edge to edge, directly under the header */
 .banner { margin: -2.5rem calc(-1 * var(--pad)) 2.5rem; min-width: 0; }
