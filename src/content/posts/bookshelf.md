@@ -12,87 +12,103 @@ A selective list of books (Technical, Non-Technical, Others) I've read over the 
 
 ##### Presently Reading
 
-1. *Harry Potter and the Chamber of Secrets* by **J. K. Rowling**
+| Book | Author |
+| --- | --- |
+| *Harry Potter and the Chamber of Secrets* | J. K. Rowling |
 
 ##### Technical
 
-1. *UNIX: A History and a Memoir* by **Brian W. Kernighan**
-2. *The Systems Bible: The Beginner's Guide to Systems Large and Small: Being the Third Edition of Systemantics* by **John Gall** **`++`**
-3. *Competing in the Age of AI: Strategy and Leadership When Algorithms and Networks Run the World* by **Marco Iansiti, Karim R. Lakhani**
-4. *Software Engineering at Google: Lessons Learned from Programming Over Time* by **Titus Winters**
+| Book | Author |
+| --- | --- |
+| *UNIX: A History and a Memoir* | Brian W. Kernighan |
+| *The Systems Bible: The Beginner's Guide to Systems Large and Small: Being the Third Edition of Systemantics* **`++`** | John Gall |
+| *Competing in the Age of AI: Strategy and Leadership When Algorithms and Networks Run the World* | Marco Iansiti, Karim R. Lakhani |
+| *Software Engineering at Google: Lessons Learned from Programming Over Time* | Titus Winters |
 
 ##### Product Building (Hardware & Software)
 
-1. *Inspired: How to Create Tech Products Customers Love* by **Marty Cagan**
-2. *Androids: The Team That Built the Android Operating System* by **Chet Haase**
-3. *Architecting Cloud SaaS Software: Solutions or Products: Engineering Multi-tenanted Distributed Architecture Software* by **Sankaran Prithviraj**
+| Book | Author |
+| --- | --- |
+| *Inspired: How to Create Tech Products Customers Love* | Marty Cagan |
+| *Androids: The Team That Built the Android Operating System* | Chet Haase |
+| *Architecting Cloud SaaS Software: Solutions or Products: Engineering Multi-tenanted Distributed Architecture Software* | Sankaran Prithviraj |
 
 ##### Biography - Autobiography
 
-1. *Steve Jobs* by **Walter Isaacson**
-2. *I Am Ozzy* by **Ozzy Osbourne, Chris Ayres**
-3. *Simply Fly* by **G.R. Gopinath**
-4. *Made in Japan: Akio Morita and Sony* by **Akio Morita, Edwin M. Reingold, Mitsuko Shimomura**
-5. *Death Clutch: My Story of Determination, Domination, and Survival* by **Brock Lesnar**
-6. *When Breath Becomes Air* by **Paul Kalanithi**
+| Book | Author |
+| --- | --- |
+| *Steve Jobs* | Walter Isaacson |
+| *I Am Ozzy* | Ozzy Osbourne, Chris Ayres |
+| *Simply Fly* | G.R. Gopinath |
+| *Made in Japan: Akio Morita and Sony* | Akio Morita, Edwin M. Reingold, Mitsuko Shimomura |
+| *Death Clutch: My Story of Determination, Domination, and Survival* | Brock Lesnar |
+| *When Breath Becomes Air* | Paul Kalanithi |
 
 ##### Music
 
-1. *Rust in Peace: The Inside Story of the Megadeth Masterpiece* by **Dave Mustaine**
+| Book | Author |
+| --- | --- |
+| *Rust in Peace: The Inside Story of the Megadeth Masterpiece* | Dave Mustaine |
 
 ##### Fantasy
 
-1. *Harry Potter and the Philosopher's Stone* by **J. K. Rowling**
+| Book | Author |
+| --- | --- |
+| *Harry Potter and the Philosopher's Stone* | J. K. Rowling |
 
 ##### Fiction
 
-- **Dan Brown**
-
-  1. *The Da Vinci Code (Robert Langdon #2)*
-  2. *The Lost Symbol (Robert Langdon #3)*
-  3. *Digital Fortress*
-- **Paulo Coelho**
-
-  1. *The Winner Stands Alone*
-  2. *The Alchemist*
-- **Jeffrey Archer**
-
-  1. *Only Time Will Tell (The Clifton Chronicles #1)*
-  2. *Not a Penny More, Not a Penny Less*
-- **Others**
-
-  1. *The Chamber* by **John Grisham**
-  2. *The Monk Who Sold His Ferrari* by **Robin S. Sharma**
+| Book | Author |
+| --- | --- |
+| *The Da Vinci Code (Robert Langdon #2)* | Dan Brown |
+| *The Lost Symbol (Robert Langdon #3)* | Dan Brown |
+| *Digital Fortress* | Dan Brown |
+| *The Winner Stands Alone* | Paulo Coelho |
+| *The Alchemist* | Paulo Coelho |
+| *Only Time Will Tell (The Clifton Chronicles #1)* | Jeffrey Archer |
+| *Not a Penny More, Not a Penny Less* | Jeffrey Archer |
+| *The Chamber* | John Grisham |
+| *The Monk Who Sold His Ferrari* | Robin S. Sharma |
 
 ##### Science
 
-1. *The Angel and the Assassin: The Tiny Brain Cell That Changed the Course of Medicine* by **Donna Jackson Nakazawa**
+| Book | Author |
+| --- | --- |
+| *The Angel and the Assassin: The Tiny Brain Cell That Changed the Course of Medicine* | Donna Jackson Nakazawa |
 
 ##### Non-Fiction
 
-1. *Stay Hungry Stay Foolish* by **Rashmi Bansal**
+| Book | Author |
+| --- | --- |
+| *Stay Hungry Stay Foolish* | Rashmi Bansal |
 
 ##### Business/Entrepreneurship
 
-1. *Memos from the Chairman* by **Alan C. Greenberg**
-2. *Invent and Wander: The Collected Writings of Jeff Bezos* by **Jeff Bezos** **`++`**
-3. *Zero to One: Notes on Startups, or How to Build the Future* by **Peter Thiel, Blake Masters** **`++`**
-4. *The Space Barons: Elon Musk, Jeff Bezos, and the Quest to Colonize the Cosmos* by **Christian Davenport**
+| Book | Author |
+| --- | --- |
+| *Memos from the Chairman* | Alan C. Greenberg |
+| *Invent and Wander: The Collected Writings of Jeff Bezos* **`++`** | Jeff Bezos |
+| *Zero to One: Notes on Startups, or How to Build the Future* **`++`** | Peter Thiel, Blake Masters |
+| *The Space Barons: Elon Musk, Jeff Bezos, and the Quest to Colonize the Cosmos* | Christian Davenport |
 
 ##### Modern Philosophy - Work - Life - Business
 
-1. *The Almanack of Naval Ravikant: A Guide to Wealth and Happiness* by **Eric Jorgenson** **`++`**
-2. *Principles: Life and Work* by **Ray Dalio** **`++`**
+| Book | Author |
+| --- | --- |
+| *The Almanack of Naval Ravikant: A Guide to Wealth and Happiness* **`++`** | Eric Jorgenson |
+| *Principles: Life and Work* **`++`** | Ray Dalio |
 
 ##### Poetry
 
-- **Rupi Kaur**
-
-  1. *The Sun and Her Flowers*
-  2. *Milk and Honey* **`++`**
+| Book | Author |
+| --- | --- |
+| *The Sun and Her Flowers* | Rupi Kaur |
+| *Milk and Honey* **`++`** | Rupi Kaur |
 
 ##### Resources
 
-1. [Book Authority](https://bookauthority.org/) - Book recommendations by thought leaders.
-2. [Good Reads](https://www.goodreads.com/) - Site for readers and book recommendations.
-3. [Calibre](https://calibre-ebook.com/) - E-book management.
+| Name | Description |
+| --- | --- |
+| [Book Authority](https://bookauthority.org/) | Book recommendations by thought leaders. |
+| [Good Reads](https://www.goodreads.com/) | Site for readers and book recommendations. |
+| [Calibre](https://calibre-ebook.com/) | E-book management. |
