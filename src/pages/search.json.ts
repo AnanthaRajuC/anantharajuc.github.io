@@ -43,7 +43,7 @@ function sections(post: Post): Section[] {
 
 export async function GET() {
   const { description, projects } = await getProjects();
-  const about = (await getEntry('pages', 'about'))!.data;
+  const about = (await getEntry('pages', 'about'))!;
   const page = (t: string, u: string, x: string): Section => ({ k: 'page', t, h: '', u, c: 'Page', x });
 
   return Response.json([
@@ -57,12 +57,7 @@ export async function GET() {
       x: '',
     })),
     page('Projects', '/projects/', [description, ...projects.map((p) => `${p.name}: ${p.text}`)].join(' ')),
-    page('About', '/about/', [
-      about.role,
-      about.focus,
-      ...(about.experience ?? []).map((job) => `${job.role}, ${job.company}. ${job.summary}`),
-      ...(about.skills ?? []).flatMap((skill) => skill.items),
-    ].join(' ')),
+    page('About', '/about/', (about.body ?? '').trim()),
     page('Contact', '/contact/', 'Email, report a problem with a project, or a mistake in a post.'),
     page('Tags', '/tags/', 'Every topic on the blog.'),
   ]);

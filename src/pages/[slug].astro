@@ -10,7 +10,7 @@ import { formatDate, getPosts, readingMinutes, relatedPosts, SITE, tagSlug, type
 export async function getStaticPaths() {
   const posts = await getPosts();
   // These pages have their own templates.
-  const own = ['about', 'contact', 'projects'];
+  const own = ['contact', 'projects'];
   const pages = await getCollection('pages', ({ id }) => !own.includes(id));
   return [
     ...posts.map((post) => ({
@@ -57,7 +57,7 @@ const jsonLd = post && {
   {post?.image && <Banner image={post.image} credit={post.imageCredit} />}
   {toc && <Toc headings={headings} />}
   <CopyCode />
-  <div class="content">
+  <div class:list={['content', { page: !post }]}>
     <article>
       <header class="post-header">
         <h1>{entry.data.title}</h1>

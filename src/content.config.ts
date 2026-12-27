@@ -25,24 +25,6 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
-    // Used by the About page (src/pages/about.astro).
-    role: z.string().optional(),
-    focus: z.string().optional(),
-    facts: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
-    impact: z.array(z.object({ title: z.string(), text: z.string() })).optional(),
-    experience: z
-      .array(
-        z.object({
-          role: z.string(),
-          company: z.string(),
-          period: z.string(),
-          place: z.string(),
-          summary: z.string(),
-          points: z.array(z.string()),
-        }),
-      )
-      .optional(),
-    skills: z.array(z.object({ group: z.string(), items: z.array(z.string()) })).optional(),
     projects: z
       .array(
         z.object({
@@ -69,8 +51,6 @@ const pages = defineCollection({
         }),
       )
       .optional(),
-    publication: z.string().optional(),
-    university: z.string().optional(),
   }),
 });
 
