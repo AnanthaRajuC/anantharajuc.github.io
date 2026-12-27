@@ -11,27 +11,18 @@ Expand your knowledge and enhance your skills with these curated learning and re
 
 ### Various Resources
 
-#### [Semantic Versioning 2.0.0](https://semver.org/)
-
-**Description:** Understand the guidelines for semantic versioning. This resource provides a standardized versioning system that helps you manage project releases and dependencies effectively.
-
-#### [Java Design Patterns](http://java-design-patterns.com/)
-
-**Description:** Explore a comprehensive collection of design patterns implemented in Java. This site offers clear examples and explanations, making it an invaluable resource for mastering design patterns in Java.
-
-#### [Common Words](https://anvaka.github.io/common-words/#?lang=java)
-
-**Description:** Visualize the common words used in different programming languages. This interactive tool helps you understand language syntax and common terminology across various programming languages.
+| Name | Description |
+| --- | --- |
+| **[Semantic Versioning 2.0.0](https://semver.org/)** | Understand the guidelines for semantic versioning. This resource provides a standardized versioning system that helps you manage project releases and dependencies effectively. |
+| **[Java Design Patterns](http://java-design-patterns.com/)** | Explore a comprehensive collection of design patterns implemented in Java. This site offers clear examples and explanations, making it an invaluable resource for mastering design patterns in Java. |
+| **[Common Words](https://anvaka.github.io/common-words/#?lang=java)** | Visualize the common words used in different programming languages. This interactive tool helps you understand language syntax and common terminology across various programming languages. |
 
 ### Web Resources
 
-#### [REST API Tutorial](https://restfulapi.net/)
-
-**Description:** Learn about RESTful APIs with this detailed tutorial. It covers the fundamentals of REST architecture, design principles, and best practices for building and consuming RESTful web services.
-
-#### [HTTP Status Codes](https://www.restapitutorial.com/httpstatuscodes.html)
-
-**Description:** Familiarize yourself with HTTP status codes using this comprehensive resource. It provides detailed descriptions and examples of various HTTP status codes, helping you understand their meanings and proper usage in web development.
+| Name | Description |
+| --- | --- |
+| **[REST API Tutorial](https://restfulapi.net/)** | Learn about RESTful APIs with this detailed tutorial. It covers the fundamentals of REST architecture, design principles, and best practices for building and consuming RESTful web services. |
+| **[HTTP Status Codes](https://www.restapitutorial.com/httpstatuscodes.html)** | Familiarize yourself with HTTP status codes using this comprehensive resource. It provides detailed descriptions and examples of various HTTP status codes, helping you understand their meanings and proper usage in web development. |
 
 ### Conclusion
 
