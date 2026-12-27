@@ -3,17 +3,18 @@ import Base from '../layouts/Base.astro';
 import Featured from '../components/Featured.astro';
 import Hero from '../components/Hero.astro';
 import PostList from '../components/PostList.astro';
-import YearRail from '../components/YearRail.astro';
+import Rail from '../components/Rail.astro';
 import { getPosts, SITE } from '../lib/site';
 
 const posts = await getPosts();
+const years = [...new Set(posts.map((post) => post.data.date.getUTCFullYear()))];
 ---
 
 <Base jsonLd={{ '@type': 'WebSite', name: SITE.title, description: SITE.tagline, url: Astro.site!.href }}>
   <h1 class="visually-hidden">{SITE.title}: {SITE.tagline}</h1>
   <Hero post={posts[0]} />
   <Featured posts={posts} />
-  <YearRail posts={posts} />
+  <Rail label="Years" items={years.map((year) => ({ id: `y${year}`, name: String(year) }))} beside=".home-list" />
   <div class="home-list">
     <PostList posts={posts} thumbnails />
   </div>

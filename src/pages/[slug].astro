@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import Rail from '../components/Rail.astro';
 import Base from '../layouts/Base.astro';
 import Toc from '../components/Toc.astro';
 import CopyCode from '../components/CopyCode.astro';
@@ -26,6 +27,8 @@ const { entry, related = [] } = Astro.props;
 const { Content, headings } = await render(entry);
 // A contents list is only useful when there is somewhere to jump to.
 const toc = entry.collection === 'posts' && headings.length > 1;
+// Other pages list their sections in the rail instead.
+const sections = entry.collection === 'pages' ? headings.filter((heading) => heading.depth === 2) : [];
 const post = entry.collection === 'posts' ? entry.data : undefined;
 const minutes = entry.collection === 'posts' ? readingMinutes(entry as Post) : 0;
 const updated = post?.updated && post.updated > post.date ? post.updated : undefined;
@@ -61,6 +64,7 @@ const jsonLd = post && {
   {post?.image && <Banner image={post.image} credit={post.imageCredit} />}
   {toc && <Toc headings={headings} />}
   <CopyCode />
+  {sections.length > 0 && <Rail label="Sections" items={sections.map(({ slug, text }) => ({ id: slug, name: text }))} />}
   <div class:list={['content', { page: !post }]}>
     <article data-minutes={post ? minutes : undefined}>
       <header class="post-header">
