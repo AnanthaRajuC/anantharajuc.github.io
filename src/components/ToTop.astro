@@ -1,11 +1,38 @@
 <a class="up-button" href="#top" aria-label="Back to top" title="Back to top" hidden>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+  <span class="time-left" aria-hidden="true" hidden></span>
+  <svg viewBox="0 0 36 36" aria-hidden="true">
+    <circle class="track" cx="18" cy="18" r="16" />
+    <circle class="done" cx="18" cy="18" r="16" pathLength="100" />
+    <path d="M12.5 21l5.5-5.5 5.5 5.5" />
+  </svg>
 </a>
 
 <script>
-  // Appears once you have scrolled far enough for it to be useful.
+  // Appears once you have scrolled far enough for it to be useful. The ring fills as you go,
+  // and on a post the reading time still left is shown beside it.
   const button = document.querySelector<HTMLElement>('.up-button')!;
-  const update = () => (button.hidden = scrollY < 400);
+  const label = button.querySelector<HTMLElement>('.time-left')!;
+  const ring = button.querySelector<SVGElement>('.done')!;
+  const article = document.querySelector<HTMLElement>('article[data-minutes]');
+
+  const update = () => {
+    button.hidden = scrollY < 400;
+
+    // Through the article where there is one, otherwise through the page.
+    const box = article?.getBoundingClientRect();
+    const travelled = box ? -box.top : scrollY;
+    const whole = (box ? box.height : document.documentElement.scrollHeight) - innerHeight;
+    const done = Math.min(1, Math.max(0, travelled / Math.max(1, whole)));
+    ring.style.strokeDashoffset = `${100 - done * 100}`;
+
+    // Once the article is read the pill shrinks to the arrow, which keeps it clear of the footer.
+    const minutes = article && done < 1 ? Math.max(1, Math.ceil(Number(article.dataset.minutes) * (1 - done))) : 0;
+    label.hidden = !minutes;
+    label.textContent = `${minutes} min`;
+    button.setAttribute('aria-label', minutes ? `Back to top, about ${minutes} min left to read` : 'Back to top');
+  };
+
   addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
   update();
 </script>

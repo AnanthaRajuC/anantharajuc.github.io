@@ -62,7 +62,7 @@ const jsonLd = post && {
   {toc && <Toc headings={headings} />}
   <CopyCode />
   <div class:list={['content', { page: !post }]}>
-    <article>
+    <article data-minutes={post ? minutes : undefined}>
       <header class="post-header">
         <h1>{entry.data.title}</h1>
         {post && (
