@@ -1,9 +1,5 @@
 ---
-import { getTags, SITE } from '../lib/site';
-
-const topics = (await getTags())
-  .sort((a, b) => b.posts.length - a.posts.length || a.name.localeCompare(b.name))
-  .slice(0, 6);
+import { SITE } from '../lib/site';
 ---
 
 <footer class="site-footer">
@@ -12,23 +8,6 @@ const topics = (await getTags())
       <a class="site-name" href="/">{SITE.title}</a>
       <p>{SITE.tagline}</p>
     </section>
-    <nav aria-labelledby="footer-explore">
-      <h2 id="footer-explore">Explore</h2>
-      <ul>
-        <li><a href="/">Writing</a></li>
-        <li><a href="/tags/">Tags</a></li>
-        <li><a href="/projects/">Projects</a></li>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/contact/">Contact</a></li>
-        <li><a href="/rss.xml">RSS feed</a></li>
-      </ul>
-    </nav>
-    <nav aria-labelledby="footer-topics">
-      <h2 id="footer-topics">Topics</h2>
-      <ul>
-        {topics.map((tag) => <li><a href={`/tag/${tag.slug}/`}>{tag.name}</a></li>)}
-      </ul>
-    </nav>
     <nav aria-labelledby="footer-connect">
       <h2 id="footer-connect">Elsewhere</h2>
       <ul>
