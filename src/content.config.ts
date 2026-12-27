@@ -1,13 +1,32 @@
+import { existsSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { glob, type Loader } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // The file name is the URL, kept exactly as written (including capitals).
-const markdown = (base: string) =>
-  glob({ base, pattern: '*.md', generateId: ({ entry }) => entry.replace(/\.md$/, '') });
+const markdown = (base: string, pattern = '*.md') =>
+  glob({ base, pattern, generateId: ({ entry }) => entry.replace(/^archive\//, '').replace(/\.md$/, '') });
+
+/**
+ * Under `npm run dev`, a post moved into or out of archive/ is dropped, because both
+ * places share its id. Once the old file has gone, have the new one read again.
+ */
+const movable = (loader: Loader): Loader => ({
+  ...loader,
+  async load(context) {
+    await loader.load(context);
+    context.watcher?.on('unlink', (path) => {
+      const folder = dirname(path);
+      const other = join(basename(folder) === 'archive' ? dirname(folder) : join(folder, 'archive'), basename(path));
+      setTimeout(() => existsSync(other) && context.watcher!.emit('change', other), 200);
+    });
+  },
+});
 
 const posts = defineCollection({
-  loader: markdown('./src/content/posts'),
+  // Posts moved into archive/ keep their URL.
+  loader: movable(markdown('./src/content/posts', '{*.md,archive/*.md}')),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),

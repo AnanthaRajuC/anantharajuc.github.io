@@ -89,6 +89,7 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
   .nav-search kbd { display: none; }
 }
 @media (min-width: 52.01rem) and (max-width: 60rem) {
+  .site-header nav a { padding-inline: 0.55rem; }
   .nav-search { flex: 0 0 2.25rem; justify-content: center; padding: 0; cursor: pointer; }
   .nav-search span { display: none; }
 }
@@ -104,11 +105,13 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 }
 @media (max-width: 30rem) {
   .icon-button.profile { display: none; }
-  .site-header nav { justify-content: space-between; margin: 0; }
+  .site-header nav { justify-content: space-between; gap: 0; margin: 0; }
   .site-header nav a { padding: 0.35rem 0.3rem; }
 }
 @media (max-width: 22.5rem) {
-  .site-header nav a { padding-inline: 0.2rem; font-size: 0.875rem; }
+  /* Six links only just fit, so they reach a little into the page margins. */
+  .site-header nav { width: calc(100% + 1rem); margin-inline: -0.5rem; }
+  .site-header nav a { padding-inline: 0.15rem; font-size: 0.8125rem; }
   .nav-search { justify-content: center; padding: 0; }
   .nav-search span { display: none; }
 }
@@ -312,6 +315,7 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .meta > time { color: var(--text); }
 .meta.post-tags { margin-top: 0.5rem; }
 .meta a { text-decoration: none; }
+.archived-note { margin: 1rem 0 0; padding: 0.55rem 0.9rem; border-left: 3px solid var(--accent); background: var(--code-bg); font: 0.875rem var(--sans); }
 
 .prose > :first-child { margin-top: 0; }
 .prose h1, .prose h2 { margin: 3rem 0 1rem; font-size: 1.5rem; }

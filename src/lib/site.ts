@@ -16,11 +16,18 @@ export const SITE = {
 
 export type Post = CollectionEntry<'posts'>;
 
-/** Published posts, newest first. Drafts show only in `npm run dev`. */
-export async function getPosts(): Promise<Post[]> {
+/** Published posts, archived ones included, newest first. Drafts show only in `npm run dev`. */
+export async function getAllPosts(): Promise<Post[]> {
   const posts = await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft);
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.id.localeCompare(b.id));
 }
+
+export const isArchived = (post: Post) => !!post.filePath?.includes('/posts/archive/');
+
+/** The posts in Writing: what the home page, tags, related articles and the feed show. */
+export const getPosts = async () => (await getAllPosts()).filter((post) => !isArchived(post));
+
+export const getArchivedPosts = async () => (await getAllPosts()).filter(isArchived);
 
 export const tagSlug = (tag: string) =>
   tag.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

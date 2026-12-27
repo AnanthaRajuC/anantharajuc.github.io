@@ -1,5 +1,5 @@
 import { getEntry } from 'astro:content';
-import { formatDate, getPosts, getProjects, getTags, summary, type Post } from '../lib/site';
+import { formatDate, getAllPosts, getProjects, getTags, isArchived, summary, type Post } from '../lib/site';
 
 // Everything the search popup looks through, fetched the first time it is opened.
 // Posts are split at their headings, so a result can open at the right section.
@@ -30,7 +30,8 @@ const toText = (html: string) =>
     .trim();
 
 function sections(post: Post): Section[] {
-  const base = { k: 'post' as const, t: post.data.title, c: formatDate(post.data.date, { month: 'short', year: 'numeric' }) };
+  const when = formatDate(post.data.date, { month: 'short', year: 'numeric' });
+  const base = { k: 'post' as const, t: post.data.title, c: isArchived(post) ? `Archived · ${when}` : when };
   // Splitting on the headings leaves: opening, heading, its text, heading, its text...
   const parts = (post.rendered?.html ?? '').split(/(<h[1-6]\b[^>]*\sid="[^"]*"[^>]*>[\s\S]*?<\/h[1-6]>)/);
   const list: Section[] = [{ ...base, h: '', u: `/${post.id}/`, x: toText(parts[0]) || summary(post) }];
@@ -47,7 +48,7 @@ export async function GET() {
   const page = (t: string, u: string, x: string): Section => ({ k: 'page', t, h: '', u, c: 'Page', x });
 
   return Response.json([
-    ...(await getPosts()).flatMap(sections),
+    ...(await getAllPosts()).flatMap(sections),
     ...(await getTags()).map((tag): Section => ({
       k: 'topic',
       t: tag.name,
@@ -60,5 +61,6 @@ export async function GET() {
     page('About', '/about/', (about.body ?? '').trim()),
     page('Contact', '/contact/', 'Email, report a problem with a project, or a mistake in a post.'),
     page('Tags', '/tags/', 'Every topic on the blog.'),
+    page('Archive', '/archive/', 'Older posts that may be out of date.'),
   ]);
 }
