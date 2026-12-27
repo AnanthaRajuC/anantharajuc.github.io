@@ -11,23 +11,21 @@ const { posts } = Astro.props;
 // Busiest topics first.
 const tags = (await getTags()).sort((a, b) => b.posts.length - a.posts.length || a.name.localeCompare(b.name));
 
-// Three cards show at a time: the newest overall, or the newest with the chosen tag.
-// Only the posts that can ever appear are put on the page.
-const latest = posts.slice(0, 3);
-const shown = new Set([latest, ...tags.map((tag) => tag.posts.slice(0, 3))].flat().map((post) => post.id));
-const cards = posts.filter((post) => shown.has(post.id));
-
+// The three newest show first; the arrows go through the rest, newest to oldest.
 // Ask Unsplash for a card-sized cover instead of the 2000px original.
 const sized = (url: string) =>
   url.startsWith('https://images.unsplash.com/') ? url.replace(/([?&]w=)\d+/, '$1800') : url;
 ---
 
 <section class="latest" aria-label="Featured posts">
-  <ul class="featured">
-    {cards.map((post) => {
-      const first = latest.includes(post);
+  <div class="scroll-row cards">
+    <button class="icon-button" type="button" data-scroll="-1" aria-label="Newer posts">‹</button>
+    <ul class="featured">
+    {posts.map((post, i) => {
+      // Covers further along are fetched only when scrolled to.
+      const first = i < 3;
       return (
-        <li data-tags={post.data.tags.map(tagSlug).join(' ')} hidden={!first}>
+        <li data-tags={post.data.tags.map(tagSlug).join(' ')}>
           <a href={`/${post.id}/`}>
             {post.data.image
               ? <img src={sized(post.data.image)} alt="" width="800" height="450" loading={first ? undefined : 'lazy'} />
@@ -42,10 +40,12 @@ const sized = (url: string) =>
         </li>
       );
     })}
-  </ul>
+    </ul>
+    <button class="icon-button" type="button" data-scroll="1" aria-label="Older posts">›</button>
+  </div>
 
-  <div class="tag-row">
-    <button class="icon-button" type="button" data-scroll="-1" aria-label="Earlier tags" hidden>‹</button>
+  <div class="scroll-row tag-row">
+    <button class="icon-button" type="button" data-scroll="-1" aria-label="Earlier tags">‹</button>
     <ul class="chips">
       <li><a href="/" data-tag="" aria-current="true">Latest</a></li>
       {tags.map((tag) => (
@@ -56,31 +56,61 @@ const sized = (url: string) =>
         </li>
       ))}
     </ul>
-    <button class="icon-button" type="button" data-scroll="1" aria-label="More tags" hidden>›</button>
+    <button class="icon-button" type="button" data-scroll="1" aria-label="More tags">›</button>
   </div>
   <p class="tag-all" role="status"><a hidden></a></p>
 </section>
 
 <script>
-  // Swap the three cards in place. Without JavaScript the tags are ordinary links.
+  // Both rows scroll sideways, with arrows for mice. Without JavaScript the tags are ordinary links.
   const section = document.querySelector<HTMLElement>('.latest')!;
-  const cards = [...section.querySelectorAll<HTMLElement>('.featured > li')];
+  const posts = section.querySelector<HTMLElement>('.featured')!;
+  const cards = [...posts.querySelectorAll<HTMLElement>(':scope > li')];
   const row = section.querySelector<HTMLElement>('.tag-row ul')!;
   const chips = [...row.querySelectorAll<HTMLAnchorElement>('a[data-tag]')];
   const all = section.querySelector<HTMLAnchorElement>('.tag-all a')!;
-  const [back, forward] = section.querySelectorAll<HTMLButtonElement>('[data-scroll]');
+
+  /** Wire the arrows either side of a scrolling list. Returns a function that refreshes them. */
+  const arrows = (list: HTMLElement, after?: () => void) => {
+    const [back, forward] = list.parentElement!.querySelectorAll<HTMLButtonElement>(':scope > [data-scroll]');
+    const update = () => {
+      const end = list.scrollWidth - list.clientWidth;
+      // Hidden but still taking up room, so the cards keep their size from tag to tag.
+      back.style.visibility = forward.style.visibility = end <= 1 ? 'hidden' : '';
+      back.disabled = list.scrollLeft <= 1;
+      forward.disabled = list.scrollLeft >= end - 1;
+      after?.();
+    };
+    for (const button of [back, forward]) {
+      button.addEventListener('click', () => {
+        const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+        // One screenful: the visible width inside the padding, plus the gap to the next item.
+        list.scrollBy({ left: Number(button.dataset.scroll) * (list.clientWidth - 6 + gap), behavior: 'smooth' });
+      });
+    }
+    list.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(list);
+    return update;
+  };
+
+  // Cards scrolled out of sight are skipped by the Tab key and screen readers.
+  const updatePosts = arrows(posts, () => {
+    const view = posts.getBoundingClientRect();
+    for (const card of cards) {
+      const { left, width } = card.getBoundingClientRect();
+      card.inert = left + width / 2 < view.left || left + width / 2 > view.right;
+    }
+  });
+  arrows(row);
 
   const show = (chip: HTMLAnchorElement) => {
     const tag = chip.dataset.tag!;
-    let count = 0;
-    for (const card of cards) {
-      const match = !tag || card.dataset.tags!.split(' ').includes(tag);
-      card.hidden = !match || count >= 3;
-      if (match) count++;
-    }
+    for (const card of cards) card.hidden = !!tag && !card.dataset.tags!.split(' ').includes(tag);
+    posts.scrollLeft = 0;
+    updatePosts();
     for (const other of chips) other.toggleAttribute('aria-current', other === chip);
 
-    // Only three fit here, so link to the rest.
+    // A link to the whole list, when there is more than one screenful.
     const total = Number(chip.dataset.count ?? 0);
     all.hidden = total <= 3;
     all.href = chip.href;
@@ -97,21 +127,6 @@ const sized = (url: string) =>
       show(chip);
     });
   }
-
-  // Arrows for mice, which cannot easily scroll sideways.
-  const arrows = () => {
-    const end = row.scrollWidth - row.clientWidth;
-    back.hidden = forward.hidden = end <= 1;
-    back.disabled = row.scrollLeft <= 1;
-    forward.disabled = row.scrollLeft >= end - 1;
-  };
-  for (const button of [back, forward]) {
-    button.addEventListener('click', () =>
-      row.scrollBy({ left: Number(button.dataset.scroll) * row.clientWidth * 0.8, behavior: 'smooth' }),
-    );
-  }
-  row.addEventListener('scroll', arrows, { passive: true });
-  new ResizeObserver(arrows).observe(row);
 
   const wanted = new URLSearchParams(location.search).get('tag');
   const chip = wanted && chips.find((c) => c.dataset.tag === wanted);

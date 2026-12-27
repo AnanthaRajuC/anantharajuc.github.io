@@ -240,19 +240,23 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .intro p { margin: 0 0 0.75rem; }
 .intro-links { display: flex; flex-wrap: wrap; gap: 1.25rem; font: 0.9375rem var(--sans); }
 
-.featured { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(max(14rem, (100% - 3.5rem) / 3), 100%), 1fr)); gap: 1.75rem; margin: 2rem 0 1.5rem; }
+.featured { --per-view: 1; position: relative; flex: 1; min-width: 0; display: flex; gap: 1.75rem; overflow-x: auto; padding: 3px; scroll-padding-inline: 3px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.featured > li { flex: 0 0 calc((100% - (var(--per-view) - 1) * 1.75rem) / var(--per-view)); min-width: 0; scroll-snap-align: start; }
+@media (min-width: 40rem) { .featured { --per-view: 2; } }
+@media (min-width: 60rem) { .featured { --per-view: 3; } }
+.cards { margin: 2rem 0 1.5rem; }
 .featured a { display: block; text-decoration: none; }
 .featured img, .featured .no-cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: var(--code-bg); }
 .featured time { display: block; margin-top: 0.75rem; color: var(--muted); font: 0.8125rem var(--sans); }
 .featured h2 { margin: 0.25rem 0 0.4rem; font-size: 1.25rem; }
 .featured p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin: 0; color: var(--muted); font-size: 0.975rem; line-height: 1.5; }
-.tag-row { display: flex; align-items: center; gap: 0.25rem; }
+.scroll-row { display: flex; align-items: center; gap: 0.25rem; }
 .tag-row ul { position: relative; flex: 1; flex-wrap: nowrap; overflow-x: auto; padding: 3px; scrollbar-width: none; }
 .tag-row li { flex: none; }
 .tag-row a { white-space: nowrap; }
 .tag-row a[aria-current] { border-color: var(--accent); background: var(--code-bg); color: var(--accent); font-weight: 600; }
-.tag-row .icon-button { flex: none; font-size: 1.4rem; line-height: 1; }
-.tag-row .icon-button:disabled { opacity: 0.3; cursor: default; }
+.scroll-row .icon-button { flex: none; font-size: 1.4rem; line-height: 1; }
+.scroll-row .icon-button:disabled { opacity: 0.3; background: none; cursor: default; }
 .tag-all { margin: 0.75rem 0 0; font: 0.875rem var(--sans); }
 .tag-all a { color: var(--accent); text-decoration: none; }
 
