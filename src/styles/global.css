@@ -195,6 +195,50 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 /* A single topic, and the post list on the home page: one column in the middle */
 .topic { max-width: 56rem; margin-inline: auto; }
 
+/* A tag's page: a ruled heading, its newest post large, and the next four beside it */
+.tag-view { max-width: 80rem; margin-inline: auto; container-type: inline-size; }
+.tag-view > .back { display: inline-block; margin-bottom: 0.75rem; color: var(--muted); font: 0.875rem var(--sans); text-decoration: none; }
+.section-head { display: flex; align-items: flex-end; gap: 1rem; margin-bottom: 1.5rem; }
+.section-head h1 { display: flex; align-items: center; margin: 0; font-size: 2.1rem; }
+.section-head h1 .tag-icon { width: 2.25rem; height: 2.25rem; margin-right: 0.7rem; border-radius: 8px; background: color-mix(in srgb, var(--ink) 13%, transparent); font-size: 1.45rem; }
+.section-head .rule { flex: 1; min-width: 1rem; margin-bottom: 0.45rem; border-bottom: 3px solid var(--text); }
+.see-all { flex: none; padding: 0.4rem 0.9rem; background: var(--text); color: var(--bg); font: 700 0.8125rem var(--sans); letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; }
+.see-all:hover { background: var(--accent); color: var(--bg); }
+.stories { display: grid; gap: 2.5rem; }
+.stories.beside-1 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.stories.beside-2 { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr) minmax(0, 1fr); }
+/* Hairlines between the columns, and between the two posts in one. */
+.stories .column { display: flex; flex-direction: column; gap: 1.25rem; margin-left: -1.25rem; padding-left: 1.25rem; border-left: 1px solid var(--rule); }
+.column .story + .story { padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.story-cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; background: var(--code-bg); }
+.story h2 { margin: 0.8rem 0 0.5rem; font-size: 1.2rem; font-weight: 500; line-height: 1.3; }
+.story h2 a { text-decoration: none; }
+.story.lead h2 { font-size: 1.9rem; line-height: 1.2; }
+.story p { margin: 0; }
+.story-summary { color: color-mix(in srgb, var(--text) 75%, var(--bg)); line-height: 1.55; }
+.story-meta { display: flex; flex-wrap: wrap; gap: 0 0.6rem; margin-top: 0.6rem !important; color: var(--muted); font: 0.75rem var(--sans); text-transform: uppercase; }
+.story-meta > * + *::before { content: '/'; margin-right: 0.6rem; }
+/* A tag with one post shows it across the page. */
+.stories.beside-0 .story { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); gap: 0 2rem; align-items: start; }
+.stories.beside-0 h2 { margin-top: 0; }
+@container (max-width: 52rem) {
+  .stories.beside-1, .stories.beside-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .stories > .lead { grid-column: 1 / -1; }
+  .stories.beside-1 .column { grid-column: 1 / -1; margin: 0; padding: 0; border: 0; }
+  .stories.beside-2 .column:first-of-type { margin: 0; padding: 0; border: 0; }
+}
+@container (max-width: 30rem) {
+  .stories.beside-1, .stories.beside-2 { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .stories .column { margin: 0; padding: 1.25rem 0 0; border: 0; border-top: 1px solid var(--rule); }
+  .stories.beside-2 .column:first-of-type { padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+  .section-head h1 { font-size: 1.6rem; }
+}
+/* The full list opens when asked for. */
+.every-post { display: none; max-width: 56rem; margin: 3rem auto 0; scroll-margin-top: calc(var(--header) + 1rem); }
+.every-post:target { display: block; }
+.every-post > h2 { margin: 0; padding-bottom: 0.5rem; border-bottom: 1px solid var(--rule); font-size: 1.4rem; }
+.every-post .year h2 { margin-top: 1.5rem; }
+
 /* The newest post: cover on the left, words on the right. Lines up with the cards below. */
 .hero { display: grid; gap: 1.25rem 2rem; margin-bottom: 1.25rem; }
 .hero-cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: var(--code-bg); }
@@ -443,6 +487,16 @@ html:has(.search[open]) { overflow: hidden; }
 .rail a[aria-current]::before { width: 2.5rem; height: 2px; background: var(--accent); }
 @media (min-width: 72rem) { .rail { display: grid; } }
 @media (prefers-reduced-motion: reduce) { .rail, .rail a::before { transition: none; } }
+
+/* On the tag screens the rail has its own column, and stays in view as the page scrolls. */
+.tag-rail { position: sticky; top: calc(var(--header) + 1.5rem); left: auto; transform: none; align-self: start; align-content: start; max-height: calc(100dvh - var(--header) - 3rem); overflow-y: auto; scrollbar-width: thin; gap: 0.6rem; padding: 0.5rem 0; letter-spacing: 0.08em; }
+.tag-rail a { line-height: 1.5; }
+@media (min-width: 64rem) {
+  .with-rail { display: grid; grid-template-columns: 12rem minmax(0, 1fr); column-gap: 2rem; }
+  .tag-rail { display: grid; }
+  /* The rail's "All tags" does this job. */
+  .with-rail .back { display: none; }
+}
 
 /* Projects: one box each, in a centred column */
 .projects-page { max-width: 64rem; margin-inline: auto; }

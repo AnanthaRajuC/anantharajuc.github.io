@@ -1,0 +1,30 @@
+---
+import { formatDate, readingMinutes, sizedImage, summary, type Post } from '../lib/site';
+
+interface Props {
+  post: Post;
+  /** The large one, with its summary. */
+  lead?: boolean;
+}
+
+const { post, lead = false } = Astro.props;
+const { title, date, image } = post.data;
+const url = `/${post.id}/`;
+---
+
+<article class:list={['story', { lead }]}>
+  {image && (
+    // The title links to the same place, so keyboards and screen readers skip this.
+    <a class="story-cover" href={url} tabindex="-1" aria-hidden="true">
+      <img src={sizedImage(image, lead ? 1200 : 600)} alt="" width="800" height="450" />
+    </a>
+  )}
+  <div>
+    <h2><a href={url}>{title}</a></h2>
+    {lead && <p class="story-summary">{summary(post)}</p>}
+    <p class="story-meta">
+      <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, { day: 'numeric', month: 'short', year: 'numeric' })}</time>
+      <span>{readingMinutes(post)} min read</span>
+    </p>
+  </div>
+</article>

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import TagIcon from '../../components/TagIcon.astro';
+import TagRail from '../../components/TagRail.astro';
 import { formatDate, getPosts, getTags } from '../../lib/site';
 
 const tags = (await getTags()).sort((a, b) => b.posts.length - a.posts.length || a.name.localeCompare(b.name));
@@ -11,51 +12,56 @@ const most = tags[0]?.posts.length ?? 1;
 ---
 
 <Base title="Tags" description="Browse posts by topic.">
-  <header class="page-header">
-    <h1>Tags</h1>
-    <p>{tags.length} topics across {total} posts.</p>
-  </header>
+  <div class="with-rail">
+    <TagRail />
+    <div>
+      <header class="page-header">
+        <h1>Tags</h1>
+        <p>{tags.length} topics across {total} posts.</p>
+      </header>
 
-  <div class="tag-tools" hidden>
-    <input type="search" placeholder="Filter topics…" aria-label="Filter topics" autocomplete="off" />
-    <div class="segmented" role="group" aria-label="Sort topics">
-      <button type="button" data-sort="count" aria-pressed="true">Most posts</button>
-      <button type="button" data-sort="name" aria-pressed="false">A–Z</button>
-    </div>
-  </div>
-  <p class="results" role="status"></p>
+      <div class="tag-tools" hidden>
+        <input type="search" placeholder="Filter topics…" aria-label="Filter topics" autocomplete="off" />
+        <div class="segmented" role="group" aria-label="Sort topics">
+          <button type="button" data-sort="count" aria-pressed="true">Most posts</button>
+          <button type="button" data-sort="name" aria-pressed="false">A–Z</button>
+        </div>
+      </div>
+      <p class="results" role="status"></p>
 
-  <ul class="tag-cards">
-    {major.map((tag) => (
-      <li data-name={tag.name} data-count={tag.posts.length}>
-        <h2>
-          <a href={`/tag/${tag.slug}/`}><TagIcon tag={tag.name} />{tag.name}</a>
-          <span class="count">{tag.posts.length}</span>
-        </h2>
-        <span class="meter" style={`--share: ${tag.posts.length / most}`}></span>
-        <ul>
-          {tag.posts.slice(0, 3).map((post) => (
-            <li>
-              <a href={`/${post.id}/`}>{post.data.title}</a>
-              <time datetime={post.data.date.toISOString().slice(0, 10)}>
-                {formatDate(post.data.date, { month: 'short', year: 'numeric' })}
-              </time>
-            </li>
+      <ul class="tag-cards">
+        {major.map((tag) => (
+          <li data-name={tag.name} data-count={tag.posts.length}>
+            <h2>
+              <a href={`/tag/${tag.slug}/`}><TagIcon tag={tag.name} />{tag.name}</a>
+              <span class="count">{tag.posts.length}</span>
+            </h2>
+            <span class="meter" style={`--share: ${tag.posts.length / most}`}></span>
+            <ul>
+              {tag.posts.slice(0, 3).map((post) => (
+                <li>
+                  <a href={`/${post.id}/`}>{post.data.title}</a>
+                  <time datetime={post.data.date.toISOString().slice(0, 10)}>
+                    {formatDate(post.data.date, { month: 'short', year: 'numeric' })}
+                  </time>
+                </li>
+              ))}
+            </ul>
+            {tag.posts.length > 3 && <a class="all" href={`/tag/${tag.slug}/${tag.posts.length > 5 ? '#all' : ''}`}>All {tag.posts.length} posts →</a>}
+          </li>
+        ))}
+      </ul>
+
+      <section class="tag-minor">
+        <h2>Also written about</h2>
+        <ul class="chips">
+          {minor.map((tag) => (
+            <li data-name={tag.name} data-count="1"><a href={`/tag/${tag.slug}/`}><TagIcon tag={tag.name} />{tag.name}</a></li>
           ))}
         </ul>
-        {tag.posts.length > 3 && <a class="all" href={`/tag/${tag.slug}/`}>All {tag.posts.length} posts →</a>}
-      </li>
-    ))}
-  </ul>
-
-  <section class="tag-minor">
-    <h2>Also written about</h2>
-    <ul class="chips">
-      {minor.map((tag) => (
-        <li data-name={tag.name} data-count="1"><a href={`/tag/${tag.slug}/`}><TagIcon tag={tag.name} />{tag.name}</a></li>
-      ))}
-    </ul>
-  </section>
+      </section>
+    </div>
+  </div>
 </Base>
 
 <script>
