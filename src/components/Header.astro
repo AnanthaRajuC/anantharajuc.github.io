@@ -23,7 +23,7 @@ const github = SITE.links.find(([label]) => label === 'GitHub')![1];
     ))}
   </nav>
   <div class="tools">
-    <a class="icon-button" id="search-link" href="/#search" aria-label="Search posts" title="Search posts (press /)">
+    <a class="icon-button" data-search href="/#search" aria-label="Search" title="Search (Ctrl K or /)">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
     </a>
     <a class="icon-button github" href={github} aria-label="GitHub" title="GitHub">
@@ -48,21 +48,6 @@ const github = SITE.links.find(([label]) => label === 'GitHub')![1];
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try { localStorage.setItem('theme', next); } catch {}
-  });
-
-  // Search lives on the home page. Jump to it, from here or from anywhere else.
-  const link = document.getElementById('search-link') as HTMLAnchorElement;
-  const search = () => document.querySelector<HTMLInputElement>('#search');
-  link.addEventListener('click', (event) => {
-    if (!search()) return;
-    event.preventDefault();
-    search()!.focus();
-  });
-  addEventListener('keydown', (event) => {
-    const typing = (event.target as Element).closest('input, textarea, select, [contenteditable]');
-    if (event.key !== '/' || typing || event.ctrlKey || event.metaKey || event.altKey) return;
-    event.preventDefault();
-    link.click();
   });
 
   // How far through an article you are.

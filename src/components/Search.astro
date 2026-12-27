@@ -1,0 +1,233 @@
+---
+import postIcon from 'lucide-static/icons/file-text.svg?raw';
+import topicIcon from 'lucide-static/icons/tag.svg?raw';
+import pageIcon from 'lucide-static/icons/panels-top-left.svg?raw';
+import goIcon from 'lucide-static/icons/arrow-right.svg?raw';
+
+const icons = { post: postIcon, topic: topicIcon, page: pageIcon, go: goIcon };
+---
+
+<dialog class="search" id="search-dialog" aria-label="Search">
+  <div class="search-bar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+    <input type="search" placeholder="Search posts, topics and pages…" aria-label="Search posts, topics and pages" autocomplete="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-expanded="true" aria-controls="search-results" />
+    <span class="search-count" role="status"></span>
+    <button type="button" class="key" data-close aria-label="Close search">esc</button>
+  </div>
+  <div class="search-results" id="search-results" role="listbox" aria-label="Results"></div>
+  <p class="search-keys" aria-hidden="true">
+    <span><span class="key">↵</span> open</span>
+    <span><span class="key">↑↓</span> navigate</span>
+    <span><span class="key">esc</span> close</span>
+  </p>
+  {Object.entries(icons).map(([name, svg]) => <template data-icon={name} set:html={svg} />)}
+</dialog>
+
+<script>
+  import type { Section } from '../pages/search.json';
+
+  const dialog = document.querySelector<HTMLDialogElement>('#search-dialog')!;
+  const input = dialog.querySelector('input')!;
+  const list = dialog.querySelector<HTMLElement>('.search-results')!;
+  const count = dialog.querySelector<HTMLElement>('.search-count')!;
+  const groups = { post: 'Posts', topic: 'Topics', page: 'Pages' };
+
+  type Entry = { section: Section; title: string; heading: string; text: string; all: string };
+  let index: Entry[] | undefined;
+  let request: Promise<void> | undefined;
+  let active = 0;
+
+  const words = (value: string) => value.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  // Padded with spaces, so " word" finds a word that starts that way.
+  const field = (value: string) => ` ${words(value).join(' ')} `;
+
+  const load = () =>
+    (request ??= fetch('/search.json')
+      .then((response) => {
+        if (!response.ok) throw new Error(`${response.status}`);
+        return response.json();
+      })
+      .then((data: Section[]) => {
+        index = data.map((section) => ({
+          section,
+          title: field(section.t),
+          heading: field(section.h),
+          text: field(section.x),
+          all: `${section.t} ${section.h} ${section.x}`.toLowerCase(),
+        }));
+        count.textContent = `${data.length.toLocaleString('en-US')} sections`;
+        render();
+      })
+      .catch(() => {
+        request = undefined; // try again next time
+        list.replaceChildren(note('Search could not load. Close it and try again.'));
+      }));
+
+  // Whole words count for more than beginnings; titles more than headings, headings more than text.
+  const points = (value: string, term: string, whole: number, start: number) =>
+    value.includes(` ${term} `) ? whole : value.includes(` ${term}`) ? start : 0;
+
+  const find = (query: string) => {
+    const terms = words(query);
+    const phrase = query.trim().toLowerCase();
+    const scored: { section: Section; score: number }[] = [];
+    for (const entry of index!) {
+      let score = 0;
+      let matched = 0;
+      let inTitle = 0;
+      for (const term of terms) {
+        const title = points(entry.title, term, 10, 6);
+        const found = title + points(entry.heading, term, 6, 4) + points(entry.text, term, 2, 1);
+        if (title) inTitle++;
+        if (found) matched++;
+        score += found;
+      }
+      if (!matched) continue;
+      if (matched < terms.length) score *= 0.25; // partial matches rank below full ones
+      if (terms.length > 1 && entry.all.includes(phrase)) score += 8;
+      const { section } = entry;
+      // The opening of a post whose title has every word comes before its sections.
+      if (!section.h) score += matched === terms.length && inTitle === terms.length ? 8 : 1;
+      if (section.k === 'page') score *= 0.8;
+      if (section.k === 'topic' && entry.title === ` ${terms.join(' ')} `) score += 10;
+      scored.push({ section, score });
+    }
+    // At most two sections per page, so one long post cannot fill the list.
+    const seen = new Map<string, number>();
+    return scored
+      .sort((a, b) => b.score - a.score) // ties stay newest first
+      .map(({ section }) => section)
+      .filter((section) => {
+        const page = section.u.split('#')[0];
+        seen.set(page, (seen.get(page) ?? 0) + 1);
+        return seen.get(page)! <= 2;
+      })
+      .slice(0, 30);
+  };
+
+  const element = (tag: string, className: string, ...children: (Node | string)[]) => {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.append(...children);
+    return node;
+  };
+  const note = (text: string) => element('p', 'search-empty', text);
+  const icon = (name: string) =>
+    element('span', 'icon', dialog.querySelector<HTMLTemplateElement>(`template[data-icon="${name}"]`)!.content.cloneNode(true));
+
+  // The text with each matching word beginning marked.
+  const marked = (text: string, terms: string[]) => {
+    if (!terms.length) return [text];
+    const pattern = new RegExp(`(?<![\\p{L}\\p{N}])(${terms.join('|')})`, 'giu');
+    return text.split(pattern).map((part, i) => (i % 2 ? element('mark', '', part) : part));
+  };
+
+  const excerpt = (text: string, terms: string[]) => {
+    const at = terms.length ? text.search(new RegExp(`(?<![\\p{L}\\p{N}])(${terms.join('|')})`, 'iu')) : -1;
+    const start = Math.max(0, at - 70);
+    return (start > 0 ? '…' : '') + text.slice(start, start + 180) + (start + 180 < text.length ? '…' : '');
+  };
+
+  const result = (section: Section, terms: string[], suggested = false) => {
+    const title = element('span', 'title', element('strong', '', ...marked(section.t, terms)));
+    if (section.h) title.append(element('span', 'heading', ...marked(section.h, terms)));
+    if (!suggested) title.append(element('small', '', section.c));
+    const body = element('span', 'body', title);
+    if (!suggested && section.x) body.append(element('span', 'excerpt', ...marked(excerpt(section.x, terms), terms)));
+
+    const link = element('a', 'result', icon(suggested ? 'go' : section.k), body) as HTMLAnchorElement;
+    link.href = section.u;
+    link.tabIndex = -1;
+    link.setAttribute('role', 'option');
+    link.addEventListener('click', () => dialog.close());
+    link.addEventListener('mousemove', () => select(results().indexOf(link), false));
+    return link;
+  };
+
+  const results = () => [...list.querySelectorAll<HTMLAnchorElement>('a.result')];
+
+  const select = (to: number, scroll = true) => {
+    const items = results();
+    active = items.length ? (to + items.length) % items.length : 0;
+    items.forEach((item, i) => {
+      item.id = `search-result-${i}`;
+      item.setAttribute('aria-selected', String(i === active));
+    });
+    if (!items.length) return input.removeAttribute('aria-activedescendant');
+    input.setAttribute('aria-activedescendant', items[active].id);
+    if (scroll) {
+      if (active === 0) list.scrollTop = 0; // keep the first group's name in view
+      else items[active].scrollIntoView({ block: 'nearest' });
+    }
+  };
+
+  function render() {
+    const query = input.value.trim();
+    const terms = words(query);
+    if (!index) {
+      list.replaceChildren(note('Loading…'));
+    } else if (!query) {
+      const openings = index.map((entry) => entry.section).filter((section) => !section.h);
+      const suggested = [
+        ...openings.filter((s) => s.k === 'post').slice(0, 3),
+        ...['/projects/', '/tags/', '/about/'].map((url) => openings.find((s) => s.u === url)!),
+      ];
+      list.replaceChildren(element('p', 'search-group', 'Suggested'), ...suggested.map((s) => result(s, [], true)));
+    } else {
+      const found = terms.length ? find(query) : [];
+      // Groups appear in the order of their best result.
+      const kinds = [...new Set(found.map((section) => section.k))];
+      list.replaceChildren(
+        ...(found.length
+          ? kinds.flatMap((kind) => [
+              element('p', 'search-group', groups[kind]),
+              ...found.filter((section) => section.k === kind).map((section) => result(section, terms)),
+            ])
+          : [note(`Nothing matches “${query}”. Try a shorter word or a topic name.`)]),
+      );
+    }
+    select(0);
+  }
+
+  const open = () => {
+    if (dialog.open) return;
+    dialog.showModal();
+    input.select();
+    render();
+    load();
+  };
+
+  input.addEventListener('input', render);
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      select(active + (event.key === 'ArrowDown' ? 1 : -1));
+    } else if (event.key === 'Enter' && event.target === input) {
+      event.preventDefault();
+      results()[active]?.click();
+    } else if (event.key === 'Escape') {
+      event.preventDefault(); // a search box would otherwise only clear itself
+      dialog.close();
+    }
+  });
+  dialog.addEventListener('click', (event) => {
+    // A click on the dialog element itself is a click on the dimmed page around it.
+    if (event.target === dialog || (event.target as Element).closest('[data-close]')) dialog.close();
+  });
+
+  for (const trigger of document.querySelectorAll('[data-search]')) {
+    trigger.addEventListener('click', (event) => {
+      event.preventDefault();
+      open();
+    });
+  }
+  addEventListener('keydown', (event) => {
+    const typing = (event.target as Element).closest('input, textarea, select, [contenteditable]');
+    const shortcut = (event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'k';
+    const slash = event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey;
+    if (!shortcut && !slash) return;
+    event.preventDefault();
+    open();
+  });
+  if (location.hash === '#search') open();
+</script>
