@@ -81,12 +81,12 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
   .nav-search { flex-basis: 11rem; }
   .nav-search kbd { display: none; }
 }
-@media (min-width: 50.01rem) and (max-width: 60rem) {
+@media (min-width: 52.01rem) and (max-width: 60rem) {
   .nav-search { flex: 0 0 2.25rem; justify-content: center; padding: 0; cursor: pointer; }
   .nav-search span { display: none; }
 }
 /* Too narrow for one row: the menu moves under the name. */
-@media (max-width: 50rem) {
+@media (max-width: 52rem) {
   :root { --header: 6.25rem; }
   .site-header { flex-wrap: wrap; align-content: center; gap: 0.25rem 0.5rem; }
   .site-header .tools { margin-left: auto; padding-left: 0; border: 0; }
@@ -96,7 +96,7 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
   .site-header nav a { padding: 0.35rem 0.55rem; }
 }
 @media (max-width: 30rem) {
-  .icon-button.github { display: none; }
+  .icon-button.profile { display: none; }
   .site-header nav { justify-content: space-between; margin: 0; }
   .site-header nav a { padding: 0.35rem 0.3rem; }
 }
