@@ -395,3 +395,15 @@ html:has(.search[open]) { overflow: hidden; }
   .search { margin-top: 1rem; }
   .search-count, .search-keys { display: none; }
 }
+
+/* Years down the left of the home page, where there is room beside the list */
+.year { scroll-margin-top: var(--header); }
+.rail { display: none; position: fixed; top: 50%; left: 1.75rem; z-index: 5; transform: translateY(-50%); gap: 0.8rem; font: 0.625rem var(--mono); letter-spacing: 0.14em; text-transform: uppercase; transition: opacity 0.25s, visibility 0.25s; }
+.rail.hide { visibility: hidden; opacity: 0; }
+.rail a { display: flex; align-items: center; gap: 0.75rem; color: var(--muted); text-decoration: none; }
+.rail a::before { content: ''; flex: none; width: 1.375rem; height: 1px; background: color-mix(in srgb, var(--muted) 45%, transparent); transition: width 0.25s, height 0.25s, background 0.25s; }
+.rail a:hover { color: var(--text); }
+.rail a[aria-current] { color: var(--text); font-weight: 700; }
+.rail a[aria-current]::before { width: 2.5rem; height: 2px; background: var(--accent); }
+@media (min-width: 72rem) { .rail { display: grid; } }
+@media (prefers-reduced-motion: reduce) { .rail, .rail a::before { transition: none; } }

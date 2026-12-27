@@ -13,7 +13,7 @@ for (const post of Astro.props.posts) {
 ---
 
 {[...years].map(([year, posts]) => (
-  <section class="year">
+  <section class="year" id={`y${year}`}>
     <h2>{year}</h2>
     <ul>
       {posts.map((post) => {
