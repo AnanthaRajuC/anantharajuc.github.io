@@ -21,6 +21,6 @@ const posts = await getPosts();
       <a href="/about/">More about me</a>
     </p>
   </section>
-  <Featured posts={posts.slice(0, 3)} />
+  <Featured posts={posts} />
   <PostList posts={posts} />
 </Base>
