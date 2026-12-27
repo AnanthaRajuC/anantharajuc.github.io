@@ -1,6 +1,6 @@
 ---
 import TagIcon from './TagIcon.astro';
-import { formatDate, getTags, readingMinutes, summary, tagSlug, type Post } from '../lib/site';
+import { formatDate, getTags, readingMinutes, sizedImage, summary, tagSlug, type Post } from '../lib/site';
 
 interface Props {
   /** All posts, newest first. */
@@ -12,9 +12,6 @@ const { posts } = Astro.props;
 const tags = (await getTags()).sort((a, b) => b.posts.length - a.posts.length || a.name.localeCompare(b.name));
 
 // The three newest show first; the arrows go through the rest, newest to oldest.
-// Ask Unsplash for a card-sized cover instead of the 2000px original.
-const sized = (url: string) =>
-  url.startsWith('https://images.unsplash.com/') ? url.replace(/([?&]w=)\d+/, '$1800') : url;
 ---
 
 <section class="latest" aria-label="Featured posts">
@@ -28,7 +25,7 @@ const sized = (url: string) =>
         <li data-tags={post.data.tags.map(tagSlug).join(' ')}>
           <a href={`/${post.id}/`}>
             {post.data.image
-              ? <img src={sized(post.data.image)} alt="" width="800" height="450" loading={first ? undefined : 'lazy'} />
+              ? <img src={sizedImage(post.data.image, 800)} alt="" width="800" height="450" loading={first ? undefined : 'lazy'} />
               : <span class="no-cover" />}
             <time datetime={post.data.date.toISOString().slice(0, 10)}>
               {formatDate(post.data.date, { day: 'numeric', month: 'short', year: 'numeric' })}

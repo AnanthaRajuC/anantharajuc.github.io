@@ -40,6 +40,10 @@ export async function getTags() {
 export const formatDate = (date: Date, options: Intl.DateTimeFormatOptions) =>
   date.toLocaleDateString('en-GB', { timeZone: 'UTC', ...options });
 
+/** Ask Unsplash for an image of this width instead of the 2000px original. */
+export const sizedImage = (url: string, width: number) =>
+  url.startsWith('https://images.unsplash.com/') ? url.replace(/([?&]w=)\d+/, `$1${width}`) : url;
+
 /** The post's description, or else the start of its first real paragraph. */
 export function summary(post: Post) {
   if (post.data.description) return post.data.description;
