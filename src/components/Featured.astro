@@ -1,0 +1,29 @@
+---
+import { formatDate, readingMinutes, summary, type Post } from '../lib/site';
+
+interface Props {
+  posts: Post[];
+}
+
+// Ask Unsplash for a card-sized cover instead of the 2000px original.
+const sized = (url: string) =>
+  url.startsWith('https://images.unsplash.com/') ? url.replace(/([?&]w=)\d+/, '$1800') : url;
+---
+
+<ul class="featured">
+  {Astro.props.posts.map((post) => (
+    <li>
+      <a href={`/${post.id}/`}>
+        {post.data.image
+          ? <img src={sized(post.data.image)} alt="" width="800" height="450" />
+          : <span class="no-cover" />}
+        <time datetime={post.data.date.toISOString().slice(0, 10)}>
+          {formatDate(post.data.date, { day: 'numeric', month: 'short', year: 'numeric' })}
+          · {readingMinutes(post)} min read
+        </time>
+        <h2>{post.data.title}</h2>
+        <p>{summary(post)}</p>
+      </a>
+    </li>
+  ))}
+</ul>

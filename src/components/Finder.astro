@@ -1,0 +1,135 @@
+---
+import type { getTags } from '../lib/site';
+
+interface Props {
+  tags: Awaited<ReturnType<typeof getTags>>;
+  total: number;
+}
+
+const { tags, total } = Astro.props;
+// Busiest topics first.
+const topics = [...tags].sort((a, b) => b.posts.length - a.posts.length || a.name.localeCompare(b.name));
+---
+
+<aside class="finder">
+  <input id="search" type="search" placeholder="Search posts…" aria-label="Search posts" autocomplete="off" hidden />
+  <details open>
+    <summary>Topics</summary>
+    <ul>
+      <li><a href="/" data-topic="">All posts <span>{total}</span></a></li>
+      {topics.map((tag) => (
+        <li><a href={`/tag/${tag.slug}/`} data-topic={tag.slug}>{tag.name} <span>{tag.posts.length}</span></a></li>
+      ))}
+    </ul>
+  </details>
+</aside>
+
+<script>
+  // Filter the list in place. Without JavaScript the topics are ordinary tag links.
+  const finder = document.querySelector<HTMLElement>('.finder')!;
+  const input = finder.querySelector('input')!;
+  const details = finder.querySelector('details')!;
+  const links = [...finder.querySelectorAll<HTMLAnchorElement>('a[data-topic]')];
+  const sections = [...document.querySelectorAll<HTMLElement>('.year')];
+  const featured = document.querySelector<HTMLElement>('.featured')!;
+  const status = document.querySelector<HTMLElement>('.results')!;
+  const wide = matchMedia('(min-width: 60rem)');
+
+  const params = new URLSearchParams(location.search);
+  let topic = params.get('topic') ?? '';
+  if (!links.some((a) => a.dataset.topic === topic)) topic = '';
+  input.value = params.get('q') ?? '';
+  input.hidden = false;
+  if (location.hash === '#search') input.focus();
+
+  // Post text arrives on the first search; titles, summaries and tags work before then.
+  let bodies: Record<string, { text: string; lower: string }> = {};
+  let requested = false;
+  const loadBodies = async () => {
+    if (requested) return;
+    requested = true;
+    try {
+      const response = await fetch('/search.json');
+      const index: Record<string, string> = await response.json();
+      bodies = Object.fromEntries(Object.entries(index).map(([id, text]) => [id, { text, lower: text.toLowerCase() }]));
+      apply();
+    } catch {
+      requested = false; // try again on the next keystroke
+    }
+  };
+
+  // When the match is only in the article, show that part of it in place of the summary.
+  const showMatch = (item: HTMLElement, words: string[]) => {
+    const summary = item.querySelector('p')!;
+    summary.dataset.original ??= summary.textContent ?? '';
+    const word = words.find((w) => !item.dataset.text!.includes(w));
+    const body = bodies[item.dataset.id!];
+    const at = word && body ? body.lower.indexOf(word) : -1;
+    if (at < 0) {
+      summary.textContent = summary.dataset.original;
+      return;
+    }
+    const end = at + word!.length;
+    const mark = document.createElement('mark');
+    mark.textContent = body.text.slice(at, end);
+    summary.replaceChildren(
+      (at > 60 ? '…' : '') + body.text.slice(Math.max(0, at - 60), at),
+      mark,
+      body.text.slice(end, end + 100) + (end + 100 < body.text.length ? '…' : ''),
+    );
+  };
+
+  const apply = () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const filtering = words.length > 0 || topic !== '';
+    let count = 0;
+    for (const section of sections) {
+      let visible = 0;
+      for (const item of section.querySelectorAll<HTMLElement>('li')) {
+        const match =
+          (!topic || item.dataset.tags!.split(' ').includes(topic)) &&
+          words.every((word) => item.dataset.text!.includes(word) || bodies[item.dataset.id!]?.lower.includes(word));
+        item.hidden = !match;
+        if (match) {
+          visible++;
+          showMatch(item, words);
+        }
+      }
+      section.hidden = visible === 0;
+      count += visible;
+    }
+    featured.hidden = filtering;
+    finder.parentElement!.classList.toggle('filtering', filtering);
+    status.textContent = !filtering ? '' : count === 0 ? 'No posts match.' : `${count} ${count === 1 ? 'post' : 'posts'}`;
+    for (const a of links) a.toggleAttribute('data-active', a.dataset.topic === topic);
+
+    // Remember the filter, so Back from a post returns to the same list.
+    const query = new URLSearchParams();
+    if (input.value) query.set('q', input.value);
+    if (topic) query.set('topic', topic);
+    history.replaceState(null, '', query.size ? `?${query}` : location.pathname);
+  };
+
+  const showResults = () => {
+    if (status.getBoundingClientRect().top < 60) status.scrollIntoView();
+  };
+
+  input.addEventListener('focus', loadBodies);
+  input.addEventListener('input', () => { loadBodies(); apply(); showResults(); });
+  if (input.value || location.hash === '#search') loadBodies();
+  for (const a of links) {
+    a.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      topic = a.dataset.topic!;
+      apply();
+      if (!wide.matches) details.open = false;
+      showResults();
+    });
+  }
+
+  const layout = () => (details.open = wide.matches);
+  wide.addEventListener('change', layout);
+  layout();
+  apply();
+</script>

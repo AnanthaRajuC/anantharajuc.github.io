@@ -1,0 +1,101 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Toc from '../components/Toc.astro';
+import CopyCode from '../components/CopyCode.astro';
+import Banner from '../components/Banner.astro';
+import Share from '../components/Share.astro';
+import { formatDate, getPosts, readingMinutes, relatedPosts, SITE, tagSlug, type Post } from '../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  // About has its own template in about.astro.
+  const pages = await getCollection('pages', ({ id }) => id !== 'about');
+  return [
+    ...posts.map((post, i) => ({
+      params: { slug: post.id },
+      props: { entry: post, newer: posts[i - 1], older: posts[i + 1], related: relatedPosts(post, posts) },
+    })),
+    ...pages.map((page) => ({ params: { slug: page.id }, props: { entry: page } })),
+  ];
+}
+
+const { entry, newer, older, related = [] } = Astro.props;
+const { Content, headings } = await render(entry);
+// A contents list is only useful when there is somewhere to jump to.
+const toc = entry.collection === 'posts' && headings.length > 1;
+const post = entry.collection === 'posts' ? entry.data : undefined;
+const minutes = entry.collection === 'posts' ? readingMinutes(entry as Post) : 0;
+const updated = post?.updated && post.updated > post.date ? post.updated : undefined;
+const day = (date: Date) => formatDate(date, { day: 'numeric', month: 'long', year: 'numeric' });
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const jsonLd = post && {
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.description,
+  image: post.image && new URL(post.image, Astro.site).href,
+  datePublished: post.date.toISOString(),
+  dateModified: (updated ?? post.date).toISOString(),
+  author: { '@type': 'Person', name: SITE.title, url: new URL('/about/', Astro.site).href },
+  keywords: post.tags.join(', '),
+  url,
+  mainEntityOfPage: url,
+};
+---
+
+<Base
+  title={entry.data.title}
+  description={entry.data.description}
+  image={post?.image}
+  type={post ? 'article' : 'website'}
+  sidebar={!!post}
+  jsonLd={jsonLd}
+  published={post?.date}
+  modified={updated}
+>
+  {post?.image && <Banner image={post.image} credit={post.imageCredit} />}
+  {toc && <Toc headings={headings} />}
+  <CopyCode />
+  <div class="content">
+    <article>
+      <header class="post-header">
+        <h1>{entry.data.title}</h1>
+        {post && (
+          <p class="meta">
+            <time datetime={post.date.toISOString().slice(0, 10)}>{day(post.date)}</time>
+            <span>{minutes} min read</span>
+            {updated && <span>Updated <time datetime={updated.toISOString().slice(0, 10)}>{day(updated)}</time></span>}
+          </p>
+        )}
+        {post && post.tags.length > 0 && (
+          <p class="meta post-tags">
+            {post.tags.map((tag) => <a href={`/tag/${tagSlug(tag)}/`}>{tag}</a>)}
+          </p>
+        )}
+      </header>
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+    {post && <Share title={post.title} />}
+    {related.length > 0 && (
+      <section class="related">
+        <h2>Related articles</h2>
+        <ul>
+          {related.map((item: Post) => (
+            <li>
+              <a href={`/${item.id}/`}>{item.data.title}</a>
+              <span>{day(item.data.date)} · {readingMinutes(item)} min read</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {(newer || older) && (
+      <nav class="post-nav" aria-label="More posts">
+        {older && <a class="older" href={`/${older.id}/`}><span>Older</span>{older.data.title}</a>}
+        {newer && <a class="newer" href={`/${newer.id}/`}><span>Newer</span>{newer.data.title}</a>}
+      </nav>
+    )}
+  </div>
+</Base>

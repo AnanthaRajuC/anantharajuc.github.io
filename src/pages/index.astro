@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Featured from '../components/Featured.astro';
+import Finder from '../components/Finder.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts, getTags, SITE } from '../lib/site';
+
+const posts = await getPosts();
+---
+
+<Base sidebar jsonLd={{ '@type': 'WebSite', name: SITE.title, description: SITE.tagline, url: Astro.site!.href }}>
+  <section class="intro">
+    <h1>Hi, I’m Anantha.</h1>
+    <p>
+      I’m a technical program manager and technical lead working on data platforms, backend
+      and production systems. I write about databases, data pipelines and the developer
+      tools I use.
+    </p>
+    <p class="intro-links">
+      {SITE.links.filter(([label]) => label === 'GitHub' || label === 'LinkedIn')
+        .map(([label, href]) => <a href={href}>{label}</a>)}
+      <a href="/about/">More about me</a>
+    </p>
+  </section>
+  <Finder tags={await getTags()} total={posts.length} />
+  <div class="content">
+    <p class="results" role="status"></p>
+    <Featured posts={posts.slice(0, 3)} />
+    <PostList posts={posts} />
+  </div>
+</Base>

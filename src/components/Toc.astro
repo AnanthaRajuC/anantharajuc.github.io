@@ -1,0 +1,62 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+// Posts start at different heading levels, so indent relative to the highest one.
+const top = Math.min(...headings.map((h) => h.depth));
+---
+
+<aside class="toc">
+  <details open>
+    <summary>Contents</summary>
+    <nav aria-label="Contents">
+      <ul>
+        {headings.map((h) => (
+          <li class:list={{ sub: h.depth > top }}><a href={`#${h.slug}`}>{h.text}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </details>
+</aside>
+
+<script>
+  const toc = document.querySelector<HTMLElement>('.toc')!;
+  const details = toc.querySelector('details')!;
+  const wide = matchMedia('(min-width: 60rem)');
+  const links = [...toc.querySelectorAll('a')];
+  const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+
+  // Always open as a sidebar; collapsed above the article on small screens.
+  const layout = () => (details.open = wide.matches);
+  wide.addEventListener('change', layout);
+  layout();
+  toc.addEventListener('click', (event) => {
+    if (!wide.matches && (event.target as Element).closest('a')) details.open = false;
+  });
+
+  let current: HTMLAnchorElement | undefined;
+  const highlight = () => {
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    let index = targets.findLastIndex((el) => el && el.getBoundingClientRect().top < 120);
+    if (atEnd) index = targets.length - 1;
+    const next = links[Math.max(index, 0)];
+    if (next === current) return;
+    current?.removeAttribute('aria-current');
+    next.setAttribute('aria-current', 'true');
+    current = next;
+    // Keep the highlighted entry visible in a long list without moving the page.
+    if (wide.matches) {
+      const box = toc.getBoundingClientRect();
+      const item = next.getBoundingClientRect();
+      if (item.top < box.top || item.bottom > box.bottom) {
+        toc.scrollTop += item.top - box.top - box.height / 2;
+      }
+    }
+  };
+  addEventListener('scroll', highlight, { passive: true });
+  highlight();
+</script>

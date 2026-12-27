@@ -1,0 +1,11 @@
+<a class="up-button" href="#top" aria-label="Back to top" title="Back to top" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+</a>
+
+<script>
+  // Appears once you have scrolled far enough for it to be useful.
+  const button = document.querySelector<HTMLElement>('.up-button')!;
+  const update = () => (button.hidden = scrollY < 400);
+  addEventListener('scroll', update, { passive: true });
+  update();
+</script>

@@ -1,0 +1,38 @@
+---
+interface Props {
+  title: string;
+}
+
+// Plain links: nothing is loaded from these services unless someone clicks.
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const u = encodeURIComponent(url);
+const t = encodeURIComponent(Astro.props.title);
+const targets = [
+  ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
+  ['X', `https://twitter.com/intent/tweet?url=${u}&text=${t}`],
+  ['Reddit', `https://www.reddit.com/submit?url=${u}&title=${t}`],
+  ['Email', `mailto:?subject=${t}&body=${u}`],
+];
+---
+
+<div class="share">
+  <span>Share</span>
+  <ul class="chips">
+    {targets.map(([label, href]) => <li><a href={href} target="_blank" rel="noopener">{label}</a></li>)}
+    <li><button type="button" data-url={url} hidden>Copy link</button></li>
+  </ul>
+</div>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.share button');
+  if (button) button.hidden = false;
+  button?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.dataset.url!);
+      button.textContent = 'Copied';
+    } catch {
+      prompt('Copy this link', button.dataset.url);
+    }
+    setTimeout(() => (button.textContent = 'Copy link'), 2000);
+  });
+</script>

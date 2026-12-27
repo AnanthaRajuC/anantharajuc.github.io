@@ -1,0 +1,140 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getTags, SITE, tagSlug } from '../lib/site';
+
+// All the wording on this page lives in src/content/pages/about.md.
+const about = (await getEntry('pages', 'about'))!;
+const {
+  description, role, focus, facts = [], impact = [], experience = [],
+  skills = [], projects = [], publication, university,
+} = about.data;
+
+// Skills link to their posts where a matching tag exists.
+const tags = new Set((await getTags()).map((tag) => tag.slug));
+const aliases: Record<string, string> = { 'dbt-core': 'dbt', kafka: 'apache-kafka' };
+const topic = (skill: string) => {
+  const slug = aliases[tagSlug(skill)] ?? tagSlug(skill);
+  return tags.has(slug) ? `/tag/${slug}/` : undefined;
+};
+
+const email = 'arcswdev@gmail.com';
+---
+
+<Base
+  title="About"
+  description={description}
+  jsonLd={{
+    '@type': 'ProfilePage',
+    mainEntity: {
+      '@type': 'Person',
+      name: SITE.title,
+      jobTitle: role,
+      url: new URL('/about/', Astro.site).href,
+      sameAs: SITE.links.map(([, href]) => href),
+    },
+  }}
+>
+  <header class="about-hero">
+    <h1>Anantha Raju C</h1>
+    <p>{role}</p>
+    <p class="focus">{focus}</p>
+    <div class="actions">
+      <a class="button primary" href={`mailto:${email}`}>Email me</a>
+      {SITE.links.slice(0, 2).map(([label, href]) => <a class="button" href={href}>{label}</a>)}
+    </div>
+  </header>
+
+  <ul class="facts">
+    {facts.map((fact) => <li><strong>{fact.value}</strong><span>{fact.label}</span></li>)}
+  </ul>
+
+  <section class="about-section">
+    <h2>Selected impact</h2>
+    <div class="grid">
+      {impact.map((item) => (
+        <div class="card">
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="about-section">
+    <h2>Experience</h2>
+    <ol class="timeline">
+      {experience.map((job) => (
+        <li>
+          <div class="when">
+            <strong>{job.period}</strong>
+            <span>{job.place}</span>
+          </div>
+          <div>
+            <h3>{job.role}</h3>
+            <p class="company">{job.company}</p>
+            <p>{job.summary}</p>
+            <ul>{job.points.map((point) => <li>{point}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="about-section">
+    <h2>Skills</h2>
+    <div class="grid narrow">
+      {skills.map((skill) => (
+        <div class="card">
+          <h3>{skill.group}</h3>
+          <ul class="chips">
+            {skill.items.map((item) => (
+              <li>{topic(item) ? <a href={topic(item)}>{item}</a> : <span>{item}</span>}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="about-section">
+    <h2>Open source and projects</h2>
+    <div class="grid">
+      {projects.map((project) => (
+        <div class="card">
+          <h3>{project.name}</h3>
+          <p>{project.text}</p>
+          {project.links && (
+            <p class="card-links">
+              {project.links.map((link) => <a href={link.url}>{link.label}</a>)}
+            </p>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="about-section">
+    <h2>Education and publication</h2>
+    <p>M.Tech and B.E. in Computer Science Engineering, {university}.</p>
+    <p>Published: {publication}</p>
+  </section>
+
+  <section class="about-section">
+    <h2>Get in touch</h2>
+    <p>Reach me at <a href={`mailto:${email}`}>{email}</a>, or find me elsewhere.</p>
+    <ul class="chips">
+      {SITE.links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+    </ul>
+    <a class="flair" href="https://stackoverflow.com/users/3711562/anantha-raju-c">
+      <img
+        src="https://stackoverflow.com/users/flair/3711562.png"
+        width="208"
+        height="58"
+        loading="lazy"
+        alt="Anantha Raju C on Stack Overflow"
+        onerror="this.parentElement.hidden = true"
+      />
+    </a>
+  </section>
+</Base>

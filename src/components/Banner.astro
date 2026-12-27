@@ -1,0 +1,27 @@
+---
+interface Props {
+  image: string;
+  credit?: { name: string; url: string };
+}
+
+const { image, credit } = Astro.props;
+// Unsplash resizes on request, so smaller screens can download a smaller picture.
+const unsplash = image.startsWith('https://images.unsplash.com/');
+const sized = (width: number) => image.replace(/([?&]w=)\d+/, `$1${width}`);
+---
+
+<figure class="banner">
+  <img
+    src={image}
+    srcset={unsplash ? [800, 1400, 2000].map((w) => `${sized(w)} ${w}w`).join(', ') : undefined}
+    sizes="100vw"
+    alt=""
+    fetchpriority="high"
+  />
+  {credit && (
+    <figcaption>
+      Photo by <a href={credit.url}>{credit.name}</a> /{' '}
+      <a href="https://unsplash.com/?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit">Unsplash</a>
+    </figcaption>
+  )}
+</figure>

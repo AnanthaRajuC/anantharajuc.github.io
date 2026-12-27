@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import TagIcon from '../../components/TagIcon.astro';
+import { getTags, tagSlug } from '../../lib/site';
+
+export async function getStaticPaths() {
+  return (await getTags()).map((tag) => ({ params: { tag: tag.slug }, props: { tag } }));
+}
+
+const { tag } = Astro.props;
+// Topics that share posts with this one, most shared first.
+const shared = new Map<string, number>();
+for (const post of tag.posts) {
+  for (const name of post.data.tags) {
+    if (name !== tag.name) shared.set(name, (shared.get(name) ?? 0) + 1);
+  }
+}
+const related = [...shared].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
+---
+
+<Base title={tag.name} description={`Posts tagged ${tag.name}.`}>
+  <div class="topic">
+    <header class="page-header">
+      <a class="back" href="/tags/">← All tags</a>
+      <h1><TagIcon tag={tag.name} />{tag.name}</h1>
+      <p>{tag.posts.length} {tag.posts.length === 1 ? 'post' : 'posts'}</p>
+      {related.length > 0 && (
+        <ul class="chips" aria-label="Related topics">
+          {related.map(([name]) => <li><a href={`/tag/${tagSlug(name)}/`}><TagIcon tag={name} />{name}</a></li>)}
+        </ul>
+      )}
+    </header>
+    <PostList posts={tag.posts} />
+  </div>
+</Base>

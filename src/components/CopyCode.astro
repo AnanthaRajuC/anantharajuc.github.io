@@ -1,0 +1,19 @@
+<script>
+  for (const panel of document.querySelectorAll('figure.code')) {
+    const code = panel.querySelector('pre')!;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Copy';
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = 'Press Ctrl+C';
+        getSelection()?.selectAllChildren(code);
+      }
+      setTimeout(() => (button.textContent = 'Copy'), 2000);
+    });
+    panel.querySelector('figcaption')!.append(button);
+  }
+</script>

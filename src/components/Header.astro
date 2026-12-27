@@ -1,0 +1,79 @@
+---
+import { SITE } from '../lib/site';
+
+const path = Astro.url.pathname;
+const nav = [
+  { label: 'Writing', href: '/', current: path === '/' },
+  { label: 'Tags', href: '/tags/', current: path.startsWith('/tag') },
+  { label: 'About', href: '/about/', current: path === '/about/' },
+];
+const github = SITE.links.find(([label]) => label === 'GitHub')![1];
+---
+
+<header class="site-header">
+  <a class="brand" href="/" aria-label={`${SITE.title}, home`}>
+    <img src="/favicon.svg" alt="" width="30" height="30" />
+    <span>{SITE.title}</span>
+  </a>
+  <nav aria-label="Main">
+    {nav.map((item) => (
+      <a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a>
+    ))}
+  </nav>
+  <div class="tools">
+    <a class="icon-button" id="search-link" href="/#search" aria-label="Search posts" title="Search posts (press /)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+    </a>
+    <a class="icon-button github" href={github} aria-label="GitHub" title="GitHub">
+      <svg class="filled" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+      </svg>
+    </a>
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Light or dark">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.500 8.500 0 1 0 10.500 10.500z" /></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M19.100 4.900l-1.400 1.400M6.300 17.700l-1.400 1.400" />
+      </svg>
+    </button>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+
+<script>
+  document.getElementById('theme-toggle')!.addEventListener('click', () => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
+  });
+
+  // Search lives on the home page. Jump to it, from here or from anywhere else.
+  const link = document.getElementById('search-link') as HTMLAnchorElement;
+  const search = () => document.querySelector<HTMLInputElement>('#search');
+  link.addEventListener('click', (event) => {
+    if (!search()) return;
+    event.preventDefault();
+    search()!.focus();
+  });
+  addEventListener('keydown', (event) => {
+    const typing = (event.target as Element).closest('input, textarea, select, [contenteditable]');
+    if (event.key !== '/' || typing || event.ctrlKey || event.metaKey || event.altKey) return;
+    event.preventDefault();
+    link.click();
+  });
+
+  // How far through an article you are.
+  const article = document.querySelector('.content > article');
+  const bar = document.querySelector<HTMLElement>('.site-header .progress')!;
+  if (article) {
+    const update = () => {
+      const { top, height } = article.getBoundingClientRect();
+      const done = Math.min(1, Math.max(0, -top / Math.max(1, height - innerHeight)));
+      bar.style.transform = `scaleX(${done})`;
+    };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+</script>
