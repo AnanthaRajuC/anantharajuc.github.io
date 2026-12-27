@@ -1,5 +1,5 @@
 ---
-import { formatDate, summary, tagSlug, type Post } from '../lib/site';
+import { formatDate, summary, type Post } from '../lib/site';
 
 interface Props {
   posts: Post[];
@@ -19,7 +19,7 @@ for (const post of Astro.props.posts) {
       {posts.map((post) => {
         const text = summary(post);
         return (
-          <li data-tags={post.data.tags.map(tagSlug).join(' ')}>
+          <li>
             <time datetime={post.data.date.toISOString().slice(0, 10)}>
               {formatDate(post.data.date, { day: '2-digit', month: 'short' })}
             </time>
