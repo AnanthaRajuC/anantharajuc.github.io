@@ -8,11 +8,13 @@ import { SITE } from '../lib/site';
     <p>{SITE.tagline}</p>
     <nav aria-label="Elsewhere">
       <ul>
+        {/* Logos only. The name is read out, and shows when pointed at. */}
         {SITE.links.map(([label, href]) => (
           <li>
-            <a href={href}>
-              {linkLogos[label] && <span class="link-icon" aria-hidden="true" set:html={linkLogos[label]} />}
-              {label}
+            <a href={href} aria-label={label} title={label}>
+              {linkLogos[label]
+                ? <span class="link-icon" aria-hidden="true" set:html={linkLogos[label]} />
+                : label}
             </a>
           </li>
         ))}
