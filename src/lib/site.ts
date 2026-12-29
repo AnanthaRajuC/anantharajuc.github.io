@@ -47,9 +47,22 @@ export async function getTags() {
 export const formatDate = (date: Date, options: Intl.DateTimeFormatOptions) =>
   date.toLocaleDateString('en-GB', { timeZone: 'UTC', ...options });
 
-/** Ask Unsplash for an image of this width instead of the 2000px original. */
+const fromUnsplash = (url: string) => url.startsWith('https://images.unsplash.com/');
+
+/** Ask Unsplash for an image of this width instead of the 2000px original, in AVIF or WebP where the browser takes them. */
 export const sizedImage = (url: string, width: number) =>
-  url.startsWith('https://images.unsplash.com/') ? url.replace(/([?&]w=)\d+/, `$1${width}`) : url;
+  fromUnsplash(url)
+    ? url.replace(/([?&]w=)\d+/, `$1${width}`).replace(/([?&])fm=jpg(?=&|$)/, '$1auto=format')
+    : url;
+
+/**
+ * Attributes for an <img> that let each screen download the width it needs.
+ * `sizes` says how wide the picture is shown, allowing for any cropping by `object-fit: cover`.
+ */
+export const responsiveImage = (url: string, widths: number[], sizes: string) => ({
+  src: sizedImage(url, widths.at(-1)!),
+  ...(fromUnsplash(url) && { srcset: widths.map((width) => `${sizedImage(url, width)} ${width}w`).join(', '), sizes }),
+});
 
 /** The post's description, or else the start of its first real paragraph. */
 export function summary(post: Post) {
