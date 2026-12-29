@@ -11,8 +11,12 @@
     "@astrojs/markdown-satteri": "^0.5.1",
     "@astrojs/rss": "^4.0.20",
     "@fontsource-variable/source-serif-4": "^6.0.0",
-    "astro": "^7.4.1",
+    "astro": "^7.4.7",
     "lucide-static": "^1.96.0",
     "simple-icons": "^16.41.0"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.0.0"
   }
 }
