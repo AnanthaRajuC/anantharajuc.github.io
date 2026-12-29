@@ -603,6 +603,7 @@ html:has(.search[open]) { overflow: hidden; }
 /* Command references: <div class="commands"> around a two-column table. */
 .prose .commands table { display: table; width: 100%; }
 .commands th:first-child { width: 55%; }
+.commands.short th:first-child { width: 40%; }
 .commands td code { overflow-wrap: anywhere; }
 @media (max-width: 40rem) {
   .commands thead { display: none; }
