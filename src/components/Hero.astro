@@ -1,41 +1,132 @@
 ---
-import { formatDate, readingMinutes, responsiveImage, summary, tagSlug, type Post } from '../lib/site';
+import { responsiveImage, summary, type Post } from '../lib/site';
 
 interface Props {
-  /** The newest post, shown on its own at the top of the home page. */
-  post: Post;
+  /** All posts, newest first. */
+  posts: Post[];
 }
 
-const { post } = Astro.props;
-const { title, date, image, tags } = post.data;
-const url = `/${post.id}/`;
+// The newest post, then where to send a new reader. One that has been renamed or archived drops out.
+const START = ['change-data-capture-cdc-mysql', 'change-data-capture-cdc-with-p', 'Spring_Boot_Starter_Template'];
+
+const [latest, ...older] = Astro.props.posts;
+const slides = [
+  { post: latest, label: 'Latest post' },
+  ...START.flatMap((id) => older.filter((post) => post.id === id).map((post) => ({ post, label: 'Start here' }))),
+];
 ---
 
-<section class="hero" aria-label="Latest post">
-  {image && (
-    // The title links to the same place, so keyboards and screen readers skip this.
-    <a class="hero-cover" href={url} tabindex="-1" aria-hidden="true">
-      <img
-        {...responsiveImage(
-          image,
-          [400, 640, 800, 1100, 1600],
-          '(min-width: 60rem) max(34rem, 41vw), (min-width: 40rem) calc(100vw - 8rem), calc(100vw - 2.5rem)',
+<section class="hero" aria-roledescription="carousel" aria-label="Highlighted posts">
+  <ul class="slides">
+    {slides.map(({ post, label }, i) => (
+      <li class:list={['slide', { current: i === 0 }]} aria-label={`${i + 1} of ${slides.length}`} inert={i > 0}>
+        {post.data.image && (
+          <img
+            {...responsiveImage(
+              post.data.image,
+              [640, 900, 1200, 1600, 2000],
+              '(min-width: 40rem) calc(100vw - 8rem), 36rem',
+            )}
+            alt=""
+            fetchpriority={i === 0 ? 'high' : 'low'}
+          />
         )}
-        alt=""
-        width="1100" height="619" fetchpriority="high"
-      />
-    </a>
-  )}
-  <div class="hero-text">
-    <p class="hero-label">
-      <span>Latest post</span>
-      {tags[0] && <a href={`/tag/${tagSlug(tags[0])}/`}>{tags[0]}</a>}
-    </p>
-    <h2><a href={url}>{title}</a></h2>
-    <p class="hero-summary">{summary(post)}</p>
-    <p class="hero-meta">
-      <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, { day: 'numeric', month: 'short', year: 'numeric' })}</time>
-      <span>{readingMinutes(post)} min read</span>
-    </p>
+        <div class="slide-text">
+          <p class="slide-label">
+            {post.data.tags[0] && <span class="slide-tag">{post.data.tags[0]}</span>}
+            <span>{label}</span>
+          </p>
+          <h2><a href={`/${post.id}/`}>{post.data.title}</a></h2>
+          <p class="slide-summary">{summary(post)}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+  {/* Shown by the script. Without it the newest post stays put. */}
+  <button class="slide-pause" type="button" aria-label="Pause slideshow" hidden>
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+      <path class="icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+      <path class="icon-play" d="M8 5l11 7-11 7z" />
+    </svg>
+  </button>
+  <div class="slide-dots" hidden>
+    {slides.map(({ post }, i) => (
+      <button type="button" aria-label={`Show: ${post.data.title}`} aria-current={i === 0 ? 'true' : undefined} />
+    ))}
   </div>
 </section>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('.hero')!;
+  const slides = [...hero.querySelectorAll<HTMLElement>('.slide')];
+  const dots = [...hero.querySelectorAll<HTMLButtonElement>('.slide-dots button')];
+  const pause = hero.querySelector<HTMLButtonElement>('.slide-pause')!;
+
+  let current = 0;
+  let timer = 0;
+  // Nothing moves by itself for those who ask for less motion, until they press play.
+  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pointing = false;
+
+  const show = (index: number) => {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('current', i === current);
+      slide.inert = i !== current;
+    });
+    dots.forEach((dot, i) => dot.toggleAttribute('aria-current', i === current));
+    schedule();
+  };
+
+  // Each slide gets its full time, and waits while someone is reading or using it.
+  const schedule = () => {
+    clearTimeout(timer);
+    if (paused || pointing || document.hidden || hero.querySelector(':focus-visible')) return;
+    timer = window.setTimeout(() => show(current + 1), 6000);
+  };
+
+  const label = () => {
+    hero.classList.toggle('paused', paused);
+    pause.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+  };
+
+  if (slides.length > 1) {
+    pause.hidden = false;
+    hero.querySelector<HTMLElement>('.slide-dots')!.hidden = false;
+    pause.addEventListener('click', () => {
+      paused = !paused;
+      // Pressing play means go, even with the button still under the pointer.
+      pointing = false;
+      pause.blur();
+      label();
+      schedule();
+    });
+    dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+
+    const list = hero.querySelector<HTMLElement>('.slides')!;
+    list.addEventListener('pointerenter', (event) => {
+      pointing = event.pointerType === 'mouse';
+      schedule();
+    });
+    list.addEventListener('pointerleave', () => {
+      pointing = false;
+      schedule();
+    });
+    hero.addEventListener('focusin', schedule);
+    hero.addEventListener('focusout', () => setTimeout(schedule));
+    document.addEventListener('visibilitychange', schedule);
+
+    // Swipe on touch screens.
+    let start: number | null = null;
+    list.addEventListener('touchstart', (event) => (start = event.touches[0].clientX), { passive: true });
+    list.addEventListener('touchend', (event) => {
+      if (start === null) return;
+      const moved = event.changedTouches[0].clientX - start;
+      if (Math.abs(moved) > 40) show(current + (moved < 0 ? 1 : -1));
+      start = null;
+    });
+
+    label();
+    schedule();
+  }
+</script>
