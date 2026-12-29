@@ -1,5 +1,5 @@
 ---
-import { formatDate, readingMinutes, sizedImage, summary, type Post } from '../lib/site';
+import { formatDate, readingMinutes, responsiveImage, summary, type Post } from '../lib/site';
 
 interface Props {
   post: Post;
@@ -16,7 +16,17 @@ const url = `/${post.id}/`;
   {image && (
     // The title links to the same place, so keyboards and screen readers skip this.
     <a class="story-cover" href={url} tabindex="-1" aria-hidden="true">
-      <img src={sizedImage(image, lead ? 1200 : 600)} alt="" width="800" height="450" />
+      <img
+        {...responsiveImage(
+          image,
+          [320, 480, 640, 900, 1200],
+          lead
+            ? '(min-width: 52rem) min(44vw, 38.5rem), calc(100vw - 2.5rem)'
+            : '(min-width: 52rem) min(21vw, 18.5rem), (min-width: 40rem) 50vw, calc(100vw - 2.5rem)',
+        )}
+        alt=""
+        width="800" height="450"
+      />
     </a>
   )}
   <div>

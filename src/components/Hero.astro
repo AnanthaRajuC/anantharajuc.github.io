@@ -1,5 +1,5 @@
 ---
-import { formatDate, readingMinutes, sizedImage, summary, tagSlug, type Post } from '../lib/site';
+import { formatDate, readingMinutes, responsiveImage, summary, tagSlug, type Post } from '../lib/site';
 
 interface Props {
   /** The newest post, shown on its own at the top of the home page. */
@@ -15,7 +15,15 @@ const url = `/${post.id}/`;
   {image && (
     // The title links to the same place, so keyboards and screen readers skip this.
     <a class="hero-cover" href={url} tabindex="-1" aria-hidden="true">
-      <img src={sizedImage(image, 1100)} alt="" width="1100" height="619" fetchpriority="high" />
+      <img
+        {...responsiveImage(
+          image,
+          [400, 640, 800, 1100, 1600],
+          '(min-width: 60rem) max(34rem, 41vw), (min-width: 40rem) calc(100vw - 8rem), calc(100vw - 2.5rem)',
+        )}
+        alt=""
+        width="1100" height="619" fetchpriority="high"
+      />
     </a>
   )}
   <div class="hero-text">

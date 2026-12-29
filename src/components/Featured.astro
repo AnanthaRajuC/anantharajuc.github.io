@@ -1,6 +1,6 @@
 ---
 import TagIcon from './TagIcon.astro';
-import { formatDate, getTags, readingMinutes, sizedImage, summary, tagSlug, type Post } from '../lib/site';
+import { formatDate, getTags, readingMinutes, responsiveImage, summary, tagSlug, type Post } from '../lib/site';
 
 interface Props {
   /** All posts, newest first. */
@@ -41,7 +41,15 @@ const tags = (await getTags()).sort((a, b) => b.posts.length - a.posts.length ||
         <li data-tags={post.data.tags.map(tagSlug).join(' ')} hidden={i === 0}>
           <a href={`/${post.id}/`}>
             {post.data.image
-              ? <img src={sizedImage(post.data.image, 800)} alt="" width="800" height="450" loading={first ? undefined : 'lazy'} />
+              ? <img
+                  {...responsiveImage(
+                    post.data.image,
+                    [480, 800, 1200],
+                    '(min-width: 60rem) calc(31vw - 3rem), (min-width: 40rem) calc(50vw - 5rem), calc(100vw - 8rem)',
+                  )}
+                  alt=""
+                  width="800" height="450" loading={first ? undefined : 'lazy'}
+                />
               : <span class="no-cover" />}
             <time datetime={post.data.date.toISOString().slice(0, 10)}>
               {formatDate(post.data.date, { day: 'numeric', month: 'short', year: 'numeric' })}

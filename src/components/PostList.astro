@@ -1,5 +1,5 @@
 ---
-import { formatDate, sizedImage, summary, type Post } from '../lib/site';
+import { formatDate, responsiveImage, summary, type Post } from '../lib/site';
 
 interface Props {
   posts: Post[];
@@ -43,7 +43,11 @@ for (const post of all) {
             {thumbnails && post.data.image && (
               // The title already links to the post, so keyboards and screen readers skip this.
               <a class="thumb" href={`/${post.id}/`} tabindex="-1" aria-hidden="true">
-                <img src={sizedImage(post.data.image, 400)} alt="" width="400" height="264" loading="lazy" />
+                <img
+                  {...responsiveImage(post.data.image, [240, 480], '(max-width: 40rem) 6rem, 15rem')}
+                  alt=""
+                  width="400" height="264" loading="lazy"
+                />
               </a>
             )}
           </li>
