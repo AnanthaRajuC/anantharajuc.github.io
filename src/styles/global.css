@@ -599,3 +599,14 @@ html:has(.search[open]) { overflow: hidden; }
 @media (max-width: 40rem) {
   .compare { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
 }
+
+/* Command references: <div class="commands"> around a two-column table. */
+.prose .commands table { display: table; width: 100%; }
+.commands th:first-child { width: 55%; }
+.commands td code { overflow-wrap: anywhere; }
+@media (max-width: 40rem) {
+  .commands thead { display: none; }
+  .commands tr, .commands td { display: block; }
+  .prose .commands td:first-child { padding-bottom: 0; border-bottom: 0; }
+  .prose .commands tr:not(:last-child) td:last-child { border-bottom: 1px solid var(--rule); }
+}
