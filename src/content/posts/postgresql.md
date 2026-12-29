@@ -1,6 +1,7 @@
 ---
 title: "PostgreSQL, pgAdmin on Docker"
 date: 2022-08-14
+description: "Running PostgreSQL and pgAdmin in Docker containers, connecting through pgAdmin and the terminal, and cleaning up afterwards."
 tags: ["PostgreSQL"]
 image: "https://images.unsplash.com/photo-1634735717992-9359fb05f916?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDN8fHNpbG98ZW58MHx8fHwxNjYwNDY2NDgw&ixlib=rb-1.2.1&q=80&w=2000"
 imageCredit: {"name": "David Ireland", "url": "https://unsplash.com/@davidirelandmagnetic?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}

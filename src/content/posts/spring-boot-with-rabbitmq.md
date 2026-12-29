@@ -1,6 +1,7 @@
 ---
 title: "Spring Boot with RabbitMQ (Producer)"
 date: 2022-08-07
+description: "A sample Spring Boot producer application for RabbitMQ, with the Docker command to run the broker and example requests."
 tags: ["Spring Boot"]
 image: "https://images.unsplash.com/photo-1628557960762-0d884fd31ea0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDN8fHF1ZXVlfGVufDB8fHx8MTY1OTI3NDc1OQ&ixlib=rb-1.2.1&q=80&w=2000"
 imageCredit: {"name": "Zichao Zhang", "url": "https://unsplash.com/@shakusky?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}

@@ -2,6 +2,7 @@
 title: "Useful Web Browser Plugins"
 date: 2022-08-06
 updated: 2024-05-26
+description: "Web browser plugins for general use and for developers, plus a couple of alternative browsers."
 tags: ["Tools", "Lists"]
 image: "https://images.unsplash.com/photo-1613178594694-5f96ae9b5bb0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDF8fHVzZWZ1bHxlbnwwfHx8fDE2NTk3ODk2MjM&ixlib=rb-1.2.1&q=80&w=2000"
 imageCredit: {"name": "Alejandro Piñero Amerio", "url": "https://unsplash.com/@vjgalaxy?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}

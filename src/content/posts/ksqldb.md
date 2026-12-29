@@ -2,6 +2,7 @@
 title: "Empower Real-Time Stream Processing with ksqlDB and ksql-cli"
 date: 2022-11-04
 updated: 2024-05-26
+description: "Running ksqlDB with Docker Compose and using the ksql command-line client to work with topics, streams and tables."
 tags: ["Apache Kafka"]
 image: "https://images.unsplash.com/photo-1528952686551-542043782ab9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDF8fHZlbmRvcnxlbnwwfHx8fDE2Njc1Njk2Njk&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "Tim Mossholder", "url": "https://unsplash.com/@timmossholder?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}

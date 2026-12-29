@@ -1,6 +1,7 @@
 ---
 title: "Metabase"
 date: 2023-11-12
+description: "A base setup for Metabase with MySQL: run the JAR from the command line and open the web interface on port 3000."
 tags: ["Data"]
 image: "https://images.unsplash.com/photo-1682695796954-bad0d0f59ff1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc3M3wxfDF8YWxsfDF8fHx8fHwyfHwxNjk5Nzg4Nzc2fA&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "NEOM", "url": "https://unsplash.com/@neom?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}

@@ -2,6 +2,7 @@
 title: "List: Gnome Shell Extensions, IntelliJ IDEA Plugins, Web Browser Plugins, Online IDE's, API Tools, Dev Tools, Websites"
 date: 2022-11-27
 updated: 2024-06-29
+description: "One long list of GNOME extensions, IntelliJ IDEA and browser plugins, online IDEs, API and development tools and useful websites."
 tags: ["Tools", "Linux", "Lists"]
 image: "https://images.unsplash.com/photo-1584974414562-cc750a809485?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDEwfHxFeHRlbnNpb258ZW58MHx8fHwxNjY5NTI0NjAx&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "Natálie Viklická", "url": "https://unsplash.com/@natyvikla?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
@@ -192,7 +193,7 @@ APIs (Application Programming Interfaces) and web services play a crucial role i
 | **[PostBin](https://postb.in/)** | Programatically test your API clients or webhooks with PostBin. It provides a convenient platform for sending and receiving HTTP requests, allowing you to validate and debug your API integrations effectively. |
 | **[httpbin](http://httpbin.org/)** | httpbin is a versatile HTTP request and response service designed for client testing. It offers a wide range of endpoints for testing various HTTP methods and parameters, making it an invaluable tool for API development and debugging. |
 | **[RequestBin](http://requestbin.com/)** | RequestBin provides a URL that collects requests made to it, allowing you to inspect and debug them in a human-friendly way. Use RequestBin to monitor and analyze HTTP requests sent by your clients or webhooks, facilitating effective troubleshooting and debugging. |
-| **[Mockbin](http://mockbin.com/)** | Mockbin enables you to generate custom endpoints to test, mock, and track HTTP requests and responses. It's a powerful tool for simulating different scenarios and behaviors in your API integrations, helping you ensure robustness and reliability. |
+| **Mockbin** | Mockbin enables you to generate custom endpoints to test, mock, and track HTTP requests and responses. It's a powerful tool for simulating different scenarios and behaviors in your API integrations, helping you ensure robustness and reliability. |
 | **[Statuspage](https://www.statuspage.io/)** | Statuspage is a comprehensive status and incident communication tool that enables you to keep your stakeholders informed about service availability and performance. It provides real-time status updates and incident notifications, helping you maintain transparency and trust with your users. |
 | **[Rapid API](https://rapidapi.com/)** | RapidAPI is the world’s largest API marketplace, offering a vast selection of APIs for various use cases and industries. Explore and integrate APIs seamlessly into your applications, accelerating development and unlocking new capabilities. |
 | **[APIembed](https://apiembed.com/)** | APIembed provides embeddable API code snippets in multiple programming languages for your website, blog, or API documentation. Quickly generate code examples and documentation to simplify API integration for developers. |
@@ -218,7 +219,7 @@ By incorporating API tools into your development workflow, you can streamline yo
 
 | Name | Description |
 | --- | --- |
-| **[VMware Workstation](http://www.vmware.com/in/products/player)** | VMware Workstation is a powerful desktop virtualization application that enables users to run multiple operating systems simultaneously on a single computer without the need for rebooting. |
+| **[VMware Workstation](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion)** | VMware Workstation is a powerful desktop virtualization application that enables users to run multiple operating systems simultaneously on a single computer without the need for rebooting. |
 | **[virt-manager](https://virt-manager.org/)** | virt-manager is a desktop application for managing virtual machines using the libvirt API. It supports various virtualization technologies, including KVM, Xen, and LXC. |
 
 #### Java
@@ -249,7 +250,7 @@ By incorporating API tools into your development workflow, you can streamline yo
 | **[WinSCP](https://winscp.net/eng/index.php)** | WinSCP is a free and open-source SFTP client and FTP client for Windows, enabling secure file transfers between local and remote systems. It supports various transfer protocols and offers a user-friendly interface. |
 | **[PuTTY](https://www.putty.org/)** | PuTTY is a widely-used SSH and telnet client for Windows, developed to provide secure remote access to Unix-based systems. It offers a simple yet powerful interface for managing SSH connections. |
 | **[KeyStore Explorer](http://keystore-explorer.org/index.html)** | KeyStore Explorer is a GUI tool that serves as a replacement for the Java command-line utilities keytool and jarsigner. It simplifies the management of cryptographic keys, certificates, and keystores. |
-| **[APNS/GCM Online Tester](http://apns-gcm.bryantan.info/)** | APNS/GCM Online Tester is a web-based tool for testing Apple Push Notification Service (APNS) and Google Cloud Messaging (GCM) integrations. It allows developers to send test notifications and verify their implementation. |
+| **APNS/GCM Online Tester** | APNS/GCM Online Tester is a web-based tool for testing Apple Push Notification Service (APNS) and Google Cloud Messaging (GCM) integrations. It allows developers to send test notifications and verify their implementation. |
 
 #### Data - RDBMS
 
@@ -271,7 +272,7 @@ By incorporating API tools into your development workflow, you can streamline yo
 | Name | Description |
 | --- | --- |
 | **[HOW SECURE IS MY PASSWORD?](https://howsecureismypassword.net/)** | Password strength meter. |
-| **[DevOps Bookmarks](http://www.devopsbookmarks.com/)** | Discover tools and frameworks in the DevOps landscape. |
+| **[DevOps Bookmarks](https://github.com/devopsbookmarks/devopsbookmarks.com)** | Discover tools and frameworks in the DevOps landscape. |
 | **[Lambda Test](https://www.lambdatest.com/)** | Cross Browser Testing Cloud |
 | **[Epoch Converter](https://www.epochconverter.com/)** | Epoch & Unix Timestamp Conversion Tools |
 | **[quicktype](https://github.com/quicktype/quicktype)** | Generate types and converters from JSON, Schema, and GraphQL |
@@ -281,7 +282,7 @@ By incorporating API tools into your development workflow, you can streamline yo
 
 | Name | Description |
 | --- | --- |
-| **[GitBook Editor](https://www.gitbook.com/editor)** | Expressive Markup (Markdown/Asciidoc), Advanced proofreading, Version Control |
+| **[GitBook Editor](https://www.gitbook.com/)** | Expressive Markup (Markdown/Asciidoc), Advanced proofreading, Version Control |
 | **[Laverna](https://laverna.cc/index.html)** | Markdown note taking app focused on privacy. Consider it like open source alternative to Evernote. |
 
 #### Design
@@ -328,10 +329,10 @@ Discover a curated list of websites and services that can enhance your software 
 | Name | Description |
 | --- | --- |
 | **[Dribbble](https://dribbble.com/)** | Dribbble is a community of designers sharing their work and providing inspiration to others. With its vast collection of design samples and active community, Dribbble is a valuable resource for designers looking for inspiration and feedback. |
-| **[UpLabs](http://www.uplabs.com/)** | UpLabs curates the best of design and development inspiration, resources, and freebies. With its comprehensive collection of design assets and active community, UpLabs is a valuable resource for designers and developers alike. |
+| **UpLabs** | UpLabs curates the best of design and development inspiration, resources, and freebies. With its comprehensive collection of design assets and active community, UpLabs is a valuable resource for designers and developers alike. |
 | **[MaterialUp](http://www.materialup.com/)** | MaterialUp curates the best of Material Design, Google's design language for creating intuitive and beautiful user interfaces. With its extensive collection of Material Design examples and resources, MaterialUp is a valuable resource for designers and developers working with Material Design. |
-| **[iOSUp](http://www.ios.uplabs.com/)** | iOSUp curates the best of iOS and macOS design, providing inspiration and resources for designers and developers working on Apple platforms. With its comprehensive collection of iOS and macOS design examples and resources, iOSUp is a valuable resource for Apple developers. |
-| **[SiteUp](http://www.site.uplabs.com/)** | SiteUp curates the best of web design, providing inspiration and resources for designers and developers working on web projects. With its extensive collection of web design examples and resources, SiteUp is a valuable resource for web developers. |
+| **iOSUp** | iOSUp curates the best of iOS and macOS design, providing inspiration and resources for designers and developers working on Apple platforms. With its comprehensive collection of iOS and macOS design examples and resources, iOSUp is a valuable resource for Apple developers. |
+| **SiteUp** | SiteUp curates the best of web design, providing inspiration and resources for designers and developers working on web projects. With its extensive collection of web design examples and resources, SiteUp is a valuable resource for web developers. |
 
 ## Java
 

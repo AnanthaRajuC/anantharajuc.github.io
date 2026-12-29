@@ -2,6 +2,7 @@
 title: "Airbyte"
 date: 2023-11-13
 updated: 2024-06-09
+description: "Using Airbyte to move data from a MySQL database installed locally on Ubuntu into a local JSON file, from setup to the first sync."
 tags: ["Data"]
 image: "https://images.unsplash.com/photo-1619249722898-492c571615fe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc3M3wwfDF8c2VhcmNofDl8fGNvbm5lY3RvcnN8ZW58MHx8fHwxNjk5ODgwMDc0fDA&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "James Sandbrook", "url": "https://unsplash.com/@jamesdelphi?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}

@@ -2,6 +2,7 @@
 title: "Software Development - Read & Publish"
 date: 2022-10-30
 updated: 2024-05-26
+description: "Resources for developers to read and publish with: comics, presentation sites, community platforms and documentation tools."
 tags: ["Lists"]
 image: "https://images.unsplash.com/photo-1546422904-90eab23c3d7e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDR8fG5ld3N8ZW58MHx8fHwxNjY3MDczMDQ0&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "Filip Mishevski", "url": "https://unsplash.com/@filipthedesigner?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
@@ -30,7 +31,7 @@ Explore a variety of resources that can enhance your software development journe
 | --- | --- |
 | **[DZone](https://dzone.com/)** | Join a vibrant community of software professionals on DZone. This platform publishes technical content and provides a space for developers to share knowledge, stay updated on industry trends, and enhance their skills. |
 | **[CodeProject](https://www.codeproject.com/)** | Access free source code and tutorials on CodeProject. This resource offers extensive programming help, particularly for Windows developers working with Visual Basic .NET and other .NET languages. |
-| **[ProgrammableWeb](http://www.programmableweb.com/)** | Stay informed about the API economy with ProgrammableWeb. This site is a leading source of news and information about APIs, offering a comprehensive API directory and chronicling the evolution of web services. |
+| **ProgrammableWeb** | Stay informed about the API economy with ProgrammableWeb. This site is a leading source of news and information about APIs, offering a comprehensive API directory and chronicling the evolution of web services. |
 | **[StackShare](http://stackshare.io/)** | Discover and discuss the best software tools and services on StackShare. This platform allows developers to compare tools, share experiences, and make informed decisions about the technologies they use. |
 
 ### Documentation

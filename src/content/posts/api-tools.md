@@ -2,6 +2,7 @@
 title: "Enhancing Your API Workflow: Essential Tools for Developers"
 date: 2022-10-30
 updated: 2024-05-26
+description: "A table of handy tools for working with APIs and web services, covering uptime checks, API consoles, testing and more."
 tags: ["Lists", "Tools"]
 image: "https://images.unsplash.com/photo-1659153196652-7bc7de1ff602?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDE2fHxBUEl8ZW58MHx8fHwxNjY3MTMyNjky&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "Subulu Salam", "url": "https://unsplash.com/@subulus_salam?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
@@ -19,7 +20,7 @@ APIs (Application Programming Interfaces) and web services play a crucial role i
 | **[PostBin](https://postb.in/)** | Programatically test your API clients or webhooks with PostBin. It provides a convenient platform for sending and receiving HTTP requests, allowing you to validate and debug your API integrations effectively. |
 | **[httpbin](http://httpbin.org/)** | httpbin is a versatile HTTP request and response service designed for client testing. It offers a wide range of endpoints for testing various HTTP methods and parameters, making it an invaluable tool for API development and debugging. |
 | **[RequestBin](http://requestbin.com/)** | RequestBin provides a URL that collects requests made to it, allowing you to inspect and debug them in a human-friendly way. Use RequestBin to monitor and analyze HTTP requests sent by your clients or webhooks, facilitating effective troubleshooting and debugging. |
-| **[Mockbin](http://mockbin.com/)** | Mockbin enables you to generate custom endpoints to test, mock, and track HTTP requests and responses. It's a powerful tool for simulating different scenarios and behaviors in your API integrations, helping you ensure robustness and reliability. |
+| **Mockbin** | Mockbin enables you to generate custom endpoints to test, mock, and track HTTP requests and responses. It's a powerful tool for simulating different scenarios and behaviors in your API integrations, helping you ensure robustness and reliability. |
 | **[Statuspage](https://www.statuspage.io/)** | Statuspage is a comprehensive status and incident communication tool that enables you to keep your stakeholders informed about service availability and performance. It provides real-time status updates and incident notifications, helping you maintain transparency and trust with your users. |
 | **[Rapid API](https://rapidapi.com/)** | RapidAPI is the world’s largest API marketplace, offering a vast selection of APIs for various use cases and industries. Explore and integrate APIs seamlessly into your applications, accelerating development and unlocking new capabilities. |
 | **[APIembed](https://apiembed.com/)** | APIembed provides embeddable API code snippets in multiple programming languages for your website, blog, or API documentation. Quickly generate code examples and documentation to simplify API integration for developers. |

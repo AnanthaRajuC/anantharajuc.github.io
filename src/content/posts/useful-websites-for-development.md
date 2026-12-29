@@ -2,6 +2,7 @@
 title: "Useful Websites/Services for Software Development"
 date: 2022-10-22
 updated: 2024-05-26
+description: "Websites and services for software development: free-tier hosting, data, design, Java, graphics, productivity and utilities."
 tags: ["Tools", "Lists"]
 image: "https://images.unsplash.com/photo-1648652678596-d3873bd0c157?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDE0fHxoZWxwZXJ8ZW58MHx8fHwxNjY2NDE5ODg0&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "Astrid Schaffner", "url": "https://unsplash.com/@familyschaffner?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
@@ -39,13 +40,13 @@ Discover a curated list of websites and services that can enhance your software 
 
 - **[Dribbble](https://dribbble.com/)**\
   Dribbble is a community of designers sharing their work and providing inspiration to others. With its vast collection of design samples and active community, Dribbble is a valuable resource for designers looking for inspiration and feedback.
-- **[UpLabs](http://www.uplabs.com/)**\
+- **UpLabs**\
   UpLabs curates the best of design and development inspiration, resources, and freebies. With its comprehensive collection of design assets and active community, UpLabs is a valuable resource for designers and developers alike.
 - **[MaterialUp](http://www.materialup.com/)**\
   MaterialUp curates the best of Material Design, Google's design language for creating intuitive and beautiful user interfaces. With its extensive collection of Material Design examples and resources, MaterialUp is a valuable resource for designers and developers working with Material Design.
-- **[iOSUp](http://www.ios.uplabs.com/)**\
+- **iOSUp**\
   iOSUp curates the best of iOS and macOS design, providing inspiration and resources for designers and developers working on Apple platforms. With its comprehensive collection of iOS and macOS design examples and resources, iOSUp is a valuable resource for Apple developers.
-- **[SiteUp](http://www.site.uplabs.com/)**\
+- **SiteUp**\
   SiteUp curates the best of web design, providing inspiration and resources for designers and developers working on web projects. With its extensive collection of web design examples and resources, SiteUp is a valuable resource for web developers.
 
 ## Java

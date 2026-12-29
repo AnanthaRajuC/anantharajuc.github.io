@@ -32,7 +32,7 @@ imageCredit: {"name": "Mohammad Metri", "url": "https://unsplash.com/@mohammadme
 
 ### Podcasts featuring Blockchain and Crypto related topics and news.
 
-**[Unchained](http://unchainedpodcast.co/)**\
+**[Unchained](https://unchainedcrypto.com/)**\
 **Host(s):** [Laura Shin](https://twitter.com/laurashin?lang=en) **| Topic:** Blockchain & Cryptocurrency\
 **Description:** Host Laura Shin talks with industry pioneers across tech, financial services, healthcare, government, and other sectors about how blockchain and cryptocurrency will open up new opportunities for incumbents, startups, and everyday people to interact more efficiently, directly, and globally.
 
@@ -100,11 +100,11 @@ imageCredit: {"name": "Mohammad Metri", "url": "https://unsplash.com/@mohammadme
 **Host(s):** Sara Chipps, Paul Ford, Ben Popper **| Topic:** Stack Overflow\
 **Description:** A weekly conversation about working in software development, learning to code, and the art and culture of computer programming.
 
-**[Lightbend](https://soundcloud.com/lightbend)**\
+**Lightbend**\
 **Host(s):** [lightbend](https://twitter.com/lightbend) **| Topic:** Lightbend\
 **Description:** Lightbend is leading the enterprise transformation toward real-time, cloud-native applications.
 
-**[Code[ish]](https://www.heroku.com/podcasts/codeish)**\
+**[Code[ish]](https://www.heroku.com/codeish-podcasts/)**\
 **Host(s):** [heroku](https://twitter.com/heroku) **| Topic:** Software Engineering\
 **Description:** Code[ish] is a podcast from the team at Heroku, exploring code, technology, tools, tips, and the life of the developer.
 
@@ -120,7 +120,7 @@ imageCredit: {"name": "Mohammad Metri", "url": "https://unsplash.com/@mohammadme
 **Host(s)::** [Keith Townsend](https://twitter.com/@CTOAdvisor) **| Topic:** Infrastructure, Future Technologies\
 **Description:** A conversation geared toward the CTO or Infrastructure Architect, focusing on future technologies and aligning today's infrastructure with business requirements.
 
-**[StartupCTO.io](https://startupcto.io/)**\
+**StartupCTO.io**\
 **Host(s):s:** [Owocki](https://twitter.com/owocki), [Miles Matthias](https://twitter.com/miles_matthias) **| Topic:** Startup Engineering, Leadership\
 **Description:** Startup engineering leadership podcast; because your CS degree didn't teach you to lead.
 

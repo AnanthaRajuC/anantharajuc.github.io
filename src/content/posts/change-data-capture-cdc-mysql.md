@@ -2,6 +2,7 @@
 title: "Change Data Capture (CDC) - MySQL"
 date: 2022-10-24
 updated: 2024-06-15
+description: "Setting up Change Data Capture for MySQL with Docker Compose, Debezium, Kafka and ksqlDB, ending with a Kafka sink back into MySQL."
 tags: []
 image: "https://images.unsplash.com/photo-1440288736878-766bd5839edb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDN8fGNhdGNofGVufDB8fHx8MTY2NjYxMjk1OA&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "Leo Rivas", "url": "https://unsplash.com/@leorivas?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}

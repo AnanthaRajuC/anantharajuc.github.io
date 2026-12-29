@@ -267,7 +267,7 @@ docker run --rm -p 8080:8080 -e SPRING_PROFILES_ACTIVE=test spring-boot-applicat
 
 The integration tests start the whole application on H2 and cover the web login and CSRF protection, JWT and role checks on the API, refresh token rotation, rate limiting, login throttling, RBAC user creation and the sign-up and verification lifecycle. GitHub Actions runs `./mvnw verify` and a Docker image build on every pull request.
 
-A [Postman collection](https://documenter.getpostman.com/view/2449187/TVCe1UAk) is available online and in the repository's `documents` folder.
+A [Postman collection](https://github.com/AnanthaRajuC/Spring-Boot-Application-Template/blob/master/documents/Spring%20Boot%20Application%20Template.postman_collection.json) is available in the repository's `documents` folder.
 
 #### Project structure
 

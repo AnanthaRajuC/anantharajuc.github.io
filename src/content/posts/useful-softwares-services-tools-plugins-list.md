@@ -29,7 +29,7 @@ Living document containing a list of free and Open-source software's, Tools, Plu
 
 | Name | Description |
 | --- | --- |
-| **[GitBook Editor](https://www.gitbook.com/editor)** | Expressive Markup (Markdown/Asciidoc), Advanced proofreading, Version Control |
+| **[GitBook Editor](https://www.gitbook.com/)** | Expressive Markup (Markdown/Asciidoc), Advanced proofreading, Version Control |
 | **[Laverna](https://laverna.cc/index.html)** | Markdown note taking app focused on privacy. Consider it like open source alternative to Evernote. |
 
 ##### Others
@@ -37,7 +37,7 @@ Living document containing a list of free and Open-source software's, Tools, Plu
 | Name | Description |
 | --- | --- |
 | **[HOW SECURE IS MY PASSWORD?](https://howsecureismypassword.net/)** | Password strength meter. |
-| **[DevOps Bookmarks](http://www.devopsbookmarks.com/)** | Discover tools and frameworks in the DevOps landscape. |
+| **[DevOps Bookmarks](https://github.com/devopsbookmarks/devopsbookmarks.com)** | Discover tools and frameworks in the DevOps landscape. |
 | **[Lambda Test](https://www.lambdatest.com/)** | Cross Browser Testing Cloud |
 | **[Epoch Converter](https://www.epochconverter.com/)** | Epoch & Unix Timestamp Conversion Tools |
 | **[quicktype](https://github.com/quicktype/quicktype)** | Generate types and converters from JSON, Schema, and GraphQL |

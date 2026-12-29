@@ -2,6 +2,7 @@
 title: "MySQL Event Scheduler"
 date: 2022-07-31
 updated: 2024-06-29
+description: "Using the MySQL Event Scheduler: enable it, list events, and create one-time, delayed and recurring events with examples."
 tags: ["MySQL"]
 image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDJ8fHNjaGVkdWxlfGVufDB8fHx8MTY1OTI3MjA4Ng&ixlib=rb-1.2.1&q=80&w=2000"
 imageCredit: {"name": "Estée Janssens", "url": "https://unsplash.com/@esteejanssens?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}

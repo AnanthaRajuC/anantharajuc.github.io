@@ -2,6 +2,7 @@
 title: "Useful Software Tool's for Software Development"
 date: 2022-08-06
 updated: 2024-05-26
+description: "Software for development work, in tables: version control, virtualization, Java, IDEs, project management and SQL and NoSQL databases."
 tags: ["Lists"]
 image: "https://images.unsplash.com/photo-1581166397057-235af2b3c6dd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDd8fHRvb2xzfGVufDB8fHx8MTY1OTc5MDUwNQ&ixlib=rb-1.2.1&q=80&w=2000"
 imageCredit: {"name": "Elena Rouame", "url": "https://unsplash.com/@roum?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
@@ -18,7 +19,7 @@ imageCredit: {"name": "Elena Rouame", "url": "https://unsplash.com/@roum?utm_sou
 
 | Name | Description |
 | --- | --- |
-| **[VMware Workstation](http://www.vmware.com/in/products/player)** | VMware Workstation is a powerful desktop virtualization application that enables users to run multiple operating systems simultaneously on a single computer without the need for rebooting. |
+| **[VMware Workstation](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion)** | VMware Workstation is a powerful desktop virtualization application that enables users to run multiple operating systems simultaneously on a single computer without the need for rebooting. |
 | **[virt-manager](https://virt-manager.org/)** | virt-manager is a desktop application for managing virtual machines using the libvirt API. It supports various virtualization technologies, including KVM, Xen, and LXC. |
 
 ### Java
@@ -49,7 +50,7 @@ imageCredit: {"name": "Elena Rouame", "url": "https://unsplash.com/@roum?utm_sou
 | **[WinSCP](https://winscp.net/eng/index.php)** | WinSCP is a free and open-source SFTP client and FTP client for Windows, enabling secure file transfers between local and remote systems. It supports various transfer protocols and offers a user-friendly interface. |
 | **[PuTTY](https://www.putty.org/)** | PuTTY is a widely-used SSH and telnet client for Windows, developed to provide secure remote access to Unix-based systems. It offers a simple yet powerful interface for managing SSH connections. |
 | **[KeyStore Explorer](http://keystore-explorer.org/index.html)** | KeyStore Explorer is a GUI tool that serves as a replacement for the Java command-line utilities keytool and jarsigner. It simplifies the management of cryptographic keys, certificates, and keystores. |
-| **[APNS/GCM Online Tester](http://apns-gcm.bryantan.info/)** | APNS/GCM Online Tester is a web-based tool for testing Apple Push Notification Service (APNS) and Google Cloud Messaging (GCM) integrations. It allows developers to send test notifications and verify their implementation. |
+| **APNS/GCM Online Tester** | APNS/GCM Online Tester is a web-based tool for testing Apple Push Notification Service (APNS) and Google Cloud Messaging (GCM) integrations. It allows developers to send test notifications and verify their implementation. |
 
 ### Data - RDBMS
 

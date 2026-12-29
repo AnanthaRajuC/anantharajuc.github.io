@@ -2,6 +2,7 @@
 title: "Change Data Capture (CDC) with PostgreSQL and Debezium"
 date: 2022-08-14
 updated: 2024-05-26
+description: "Capturing PostgreSQL changes with Debezium and Kafka using Docker Compose, then watching inserts, updates and deletes arrive on a topic."
 tags: ["Change Data Capture", "Docker", "PostgreSQL"]
 image: "https://images.unsplash.com/photo-1508423134147-addf71308178?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDMwfHxsZW5zfGVufDB8fHx8MTY2MDQ3MjIxMA&ixlib=rb-1.2.1&q=80&w=2000"
 imageCredit: {"name": "Dan Gold", "url": "https://unsplash.com/@danielcgold?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
