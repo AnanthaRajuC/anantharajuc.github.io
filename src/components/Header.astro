@@ -62,6 +62,12 @@ const link = (name: string) => SITE.links.find(([label]) => label === name)![1];
   // Show the Mac form of the search shortcut on a Mac.
   if (/Mac|iPhone|iPad/.test(navigator.userAgent)) document.querySelector('.nav-search kbd')!.textContent = '⌘ K';
 
+  // Over a cover image the header is see-through until the page scrolls.
+  const header = document.querySelector('.site-header')!;
+  const solid = () => header.classList.toggle('scrolled', scrollY > 10);
+  addEventListener('scroll', solid, { passive: true });
+  solid();
+
   // How far through an article you are.
   const article = document.querySelector('.content > article');
   const bar = document.querySelector<HTMLElement>('.site-header .progress')!;

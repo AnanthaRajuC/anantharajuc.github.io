@@ -10,7 +10,7 @@ const unsplash = image.startsWith('https://images.unsplash.com/');
 const sized = (width: number) => image.replace(/([?&]w=)\d+/, `$1${width}`);
 ---
 
-<figure class="banner">
+<div class="banner">
   <img
     src={image}
     srcset={unsplash ? [800, 1400, 2000].map((w) => `${sized(w)} ${w}w`).join(', ') : undefined}
@@ -18,10 +18,13 @@ const sized = (width: number) => image.replace(/([?&]w=)\d+/, `$1${width}`);
     alt=""
     fetchpriority="high"
   />
+  <div class="banner-text">
+    <slot />
+  </div>
   {credit && (
-    <figcaption>
+    <p class="banner-credit">
       Photo by <a href={credit.url}>{credit.name}</a> /{' '}
       <a href="https://unsplash.com/?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit">Unsplash</a>
-    </figcaption>
+    </p>
   )}
-</figure>
+</div>

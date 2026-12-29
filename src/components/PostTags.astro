@@ -1,0 +1,17 @@
+---
+import { tagSlug } from '../lib/site';
+
+interface Props {
+  tags: string[];
+  /** Tags that have a page of their own. */
+  known: Set<string>;
+}
+
+const { tags, known } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <p class="meta post-tags">
+    {tags.map((tag) => (known.has(tagSlug(tag)) ? <a href={`/tag/${tagSlug(tag)}/`}>{tag}</a> : <span>{tag}</span>))}
+  </p>
+)}
