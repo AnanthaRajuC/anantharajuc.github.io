@@ -2,6 +2,7 @@
 title: "Exploratory data analysis with sweetviz"
 date: 2023-11-03
 updated: 2024-05-26
+description: "Exploratory data analysis in Python with Sweetviz: install it, load a dataset, generate an HTML report and view it in the browser."
 tags: ["Data", "Python"]
 image: "https://images.unsplash.com/photo-1682687220509-61b8a906ca19?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc3M3wxfDF8YWxsfDF8fHx8fHwyfHwxNjk5MDI1Njg5fA&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "NEOM", "url": "https://unsplash.com/@neom?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}

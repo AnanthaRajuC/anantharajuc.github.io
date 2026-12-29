@@ -2,6 +2,7 @@
 title: "Elevate Your Linux Experience: Essential Utilities for Ubuntu"
 date: 2022-08-06
 updated: 2024-05-26
+description: "Five handy command-line utilities for Ubuntu: cpufetch, neofetch, bpytop, bat and Speedtest CLI."
 tags: ["Linux", "Tools"]
 image: "https://images.unsplash.com/photo-1599153066743-08810dc8a419?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDJ8fHVidW50dXxlbnwwfHx8fDE2NTk3NTc1OTg&ixlib=rb-1.2.1&q=80&w=2000"
 imageCredit: {"name": "Alex Kulikov", "url": "https://unsplash.com/@burntime?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}

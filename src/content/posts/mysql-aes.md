@@ -2,6 +2,7 @@
 title: "MySQL Data Encryption with AES_ENCRYPT() and Decryption in Java"
 date: 2022-04-25
 updated: 2024-06-29
+description: "Encrypting data with MySQL's AES_ENCRYPT() function, decrypting it in SQL and in Java, and the related MySQL settings."
 tags: ["MySQL", "Spring Boot"]
 image: "https://images.unsplash.com/photo-1633265486064-086b219458ec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDJ8fGVuY3J5cHRpb258ZW58MHx8fHwxNjUwODU2ODQ5&ixlib=rb-1.2.1&q=80&w=2000"
 imageCredit: {"name": "Towfiqu barbhuiya", "url": "https://unsplash.com/@towfiqu999999?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}

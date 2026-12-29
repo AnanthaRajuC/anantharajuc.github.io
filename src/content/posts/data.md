@@ -2,6 +2,7 @@
 title: "Data"
 date: 2023-11-12
 updated: 2023-11-13
+description: "Notes on data engineering: batch and real-time processing, OLTP and OLAP, data mesh, common tools and the main roles that work with data."
 tags: ["Data"]
 image: "https://images.unsplash.com/photo-1698571090063-0758fa13fa86?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc3M3wwfDF8YWxsfDIyfHx8fHx8Mnx8MTY5OTc4ODc3Nnw&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "Nick Andréka", "url": "https://unsplash.com/@nickandreka?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}

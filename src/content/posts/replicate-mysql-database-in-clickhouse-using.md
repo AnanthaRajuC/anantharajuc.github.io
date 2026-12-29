@@ -2,6 +2,7 @@
 title: "Replicate MySQL database in ClickHouse with [experimental] MaterializedMySQL Database Engine"
 date: 2023-12-25
 updated: 2024-05-26
+description: "Replicating a MySQL database into ClickHouse with the experimental MaterializedMySQL engine, including the server configuration."
 tags: ["Data", "MySQL", "ClickHouse"]
 image: "https://images.unsplash.com/photo-1472017053394-b29fded587cd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc3M3wwfDF8c2VhcmNofDI4fHx0d2lufGVufDB8fHx8MTcwMzQ4OTU2N3ww&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "Vlad Shapochnikov", "url": "https://unsplash.com/@vladshap?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}

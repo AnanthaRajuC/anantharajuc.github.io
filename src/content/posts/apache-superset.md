@@ -2,6 +2,7 @@
 title: "Unlocking Data Visualization Brilliance with Apache Superset"
 date: 2022-11-13
 updated: 2024-05-26
+description: "Setting up Apache Superset with Docker, connecting it to a locally installed MySQL database and opening the web interface to explore data."
 tags: ["Data"]
 image: "https://images.unsplash.com/photo-1593806967876-4ad6cd0c5759?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDF8fG1hbmRhbGF8ZW58MHx8fHwxNjY4MzQ4Nzk1&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "Swati H. Das", "url": "https://unsplash.com/@swat_creations?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}

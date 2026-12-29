@@ -2,6 +2,7 @@
 title: "Automating Your Ubuntu Setup: A Post-Installation Shell Script"
 date: 2022-12-03
 updated: 2024-05-26
+description: "A shell script that installs essential software and settings on a fresh Ubuntu system, and how to run and customize it."
 tags: ["Linux"]
 image: "https://images.unsplash.com/photo-1605791767308-46f38113f418?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDF8fGFmdGVyfGVufDB8fHx8MTY3MDA1MjA0Mw&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "Artem Maltsev", "url": "https://unsplash.com/@art_maltsev?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}

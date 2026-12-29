@@ -28,7 +28,7 @@ Select compilation of articles and books on Software Development and its related
 | Name | Description |
 | --- | --- |
 | [How to write a good software design doc](https://medium.freecodecamp.org/how-to-write-a-good-software-design-document-66fcf019569c) | This article is an attempt at describing what makes a design document great. |
-| [The Webflow Tech Lead Guide](https://github.com/webflow/leadership/blob/master/tech_lead.md) | A guide to understand the various aspects of being a Tech Lead. |
+| [The Webflow Tech Lead Guide](https://web.archive.org/web/20220122175114/https://github.com/webflow/leadership/blob/master/tech_lead.md) | A guide to understand the various aspects of being a Tech Lead. |
 | [How To Be A Programmer](https://github.com/braydie/HowToBeAProgrammer) | An attempt to summarize as concisely as possible those things that the author of the article wishes someone had explained to him/her when he/she was twenty-one. |
 
 #### Articles - Technical
@@ -45,7 +45,7 @@ Select compilation of articles and books on Software Development and its related
 | --- | --- |
 | [A successful Git branching model](https://nvie.com/posts/a-successful-git-branching-model/) | A popular branching model for the git version control system by [Vincent Driessen.](https://nvie.com/about/) |
 | [Flight rules for Git](https://github.com/k88hudson/git-flight-rules) | A guide for programmers using Git about what to do when things go wrong. |
-| [Pro Git](https://git-scm.com/book/en/v2) | Book by [Scott Chacon](http://scottchacon.com/about.html) and Ben Straub is available to read online for free and download (PDF, EPUB, MOBI). |
+| [Pro Git](https://git-scm.com/book/en/v2) | Book by [Scott Chacon](https://scottchacon.com/) and Ben Straub is available to read online for free and download (PDF, EPUB, MOBI). |
 | [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) | A specification for adding human and machine readable meaning to commit messages. |
 | [How to Write a Git Commit Message](https://chris.beams.io/posts/git-commit/) |  |
 | [A Note About Git Commit Messages](https://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html) |  |
