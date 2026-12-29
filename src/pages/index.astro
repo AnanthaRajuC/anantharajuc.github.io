@@ -5,17 +5,23 @@ import Hero from '../components/Hero.astro';
 import Intro from '../components/Intro.astro';
 import PostList from '../components/PostList.astro';
 import Rail from '../components/Rail.astro';
+import Recent from '../components/Recent.astro';
 import { getPosts, SITE } from '../lib/site';
 
 const posts = await getPosts();
+// The newest posts have their own panel, so the cards below start after them.
+const RECENT = 4;
 const years = [...new Set(posts.map((post) => post.data.date.getUTCFullYear()))];
 ---
 
 <Base jsonLd={{ '@type': 'WebSite', name: SITE.title, description: SITE.tagline, url: Astro.site!.href }}>
   <h1 class="visually-hidden">{SITE.title}: {SITE.tagline}</h1>
   <Intro />
-  <Hero posts={posts} />
-  <Featured posts={posts} />
+  <div class="highlights">
+    <Hero posts={posts} />
+    <Recent posts={posts.slice(0, RECENT)} />
+  </div>
+  <Featured posts={posts} recent={RECENT} />
   <Rail label="Years" items={years.map((year) => ({ id: `y${year}`, name: String(year) }))} beside=".home-list" />
   <div class="home-list">
     <PostList posts={posts} thumbnails />

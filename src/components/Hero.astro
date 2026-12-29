@@ -6,26 +6,24 @@ interface Props {
   posts: Post[];
 }
 
-// The newest post, then where to send a new reader. One that has been renamed or archived drops out.
+// Where to send a new reader. One that has been renamed or archived drops out.
 const START = ['change-data-capture-cdc-mysql', 'change-data-capture-cdc-with-p', 'Spring_Boot_Starter_Template'];
 
-const [latest, ...older] = Astro.props.posts;
-const slides = [
-  { post: latest, label: 'Latest post' },
-  ...START.flatMap((id) => older.filter((post) => post.id === id).map((post) => ({ post, label: 'Start here' }))),
-];
+const { posts } = Astro.props;
+const chosen = START.flatMap((id) => posts.filter((post) => post.id === id));
+const slides = chosen.length > 0 ? chosen : posts.slice(0, 1);
 ---
 
 <section class="hero" aria-roledescription="carousel" aria-label="Highlighted posts">
   <ul class="slides">
-    {slides.map(({ post, label }, i) => (
+    {slides.map((post, i) => (
       <li class:list={['slide', { current: i === 0 }]} aria-label={`${i + 1} of ${slides.length}`} inert={i > 0}>
         {post.data.image && (
           <img
             {...responsiveImage(
               post.data.image,
               [640, 900, 1200, 1600, 2000],
-              '(min-width: 40rem) calc(100vw - 8rem), 36rem',
+              '(min-width: 60rem) calc(100vw - 28rem), (min-width: 40rem) calc(100vw - 8rem), 36rem',
             )}
             alt=""
             fetchpriority={i === 0 ? 'high' : 'low'}
@@ -34,7 +32,7 @@ const slides = [
         <div class="slide-text">
           <p class="slide-label">
             {post.data.tags[0] && <span class="slide-tag">{post.data.tags[0]}</span>}
-            <span>{label}</span>
+            <span>Start here</span>
           </p>
           <h2><a href={`/${post.id}/`}>{post.data.title}</a></h2>
           <p class="slide-summary">{summary(post)}</p>
@@ -61,7 +59,7 @@ const slides = [
     </svg>
   </button>
   <div class="slide-dots" hidden>
-    {slides.map(({ post }, i) => (
+    {slides.map((post, i) => (
       <button type="button" aria-label={`Show: ${post.data.title}`} aria-current={i === 0 ? 'true' : undefined} />
     ))}
   </div>

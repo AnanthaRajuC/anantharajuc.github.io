@@ -243,8 +243,18 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 /* What the blog covers, in a line above the highlights. */
 .intro { margin: 0 0 0.75rem; }
 
-/* Highlighted posts, one at a time over their covers. Lines up with the cards below. */
-.hero { position: relative; margin-bottom: 1.25rem; }
+/* Highlighted posts one at a time, with the newest listed beside them. Lines up with the cards below. */
+.highlights { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-bottom: 1.25rem; }
+.hero { position: relative; min-width: 0; }
+.recent { display: flex; flex-direction: column; min-width: 0; padding: 0.75rem 1rem 0.25rem; border: 1px solid var(--rule); border-radius: 10px; }
+.recent h2 { margin: 0; color: var(--muted); font: 700 0.75rem/1.6 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; }
+.recent ul { flex: 1; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.recent li { flex: 1; display: flex; align-items: center; min-height: 0; padding-block: 0.25rem; }
+.recent li + li { border-top: 1px solid var(--rule); }
+.recent a { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+.recent img, .recent .no-cover { flex: none; width: 3rem; height: 3rem; object-fit: cover; border-radius: 4px; background: var(--code-bg); }
+.recent-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font: 700 0.875rem/1.3 var(--sans); }
+.recent a:hover .recent-title { color: var(--accent); }
 .slides { display: grid; height: 22rem; margin: 0; padding: 0; overflow: hidden; border-radius: 10px; background: #1c1815; list-style: none; touch-action: pan-y; }
 .slide { grid-area: 1 / 1; position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; min-height: 0; overflow: hidden; color: #fff; opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0.6s; }
 .slide.current { opacity: 1; visibility: visible; }
@@ -275,21 +285,28 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .slide-dots button[aria-current]::before { width: 1.5rem; background: #fff; }
 @media (prefers-reduced-motion: reduce) { .slide, .slide-dots button::before { transition: none; } }
 @media (min-width: 40rem) {
-  .intro, .hero { padding-inline: 2.75rem; }
+  .intro, .highlights { padding-inline: 2.75rem; }
   /* Room for an arrow either side of the words. */
   .slide-text { padding-inline: 4.25rem; padding-bottom: 1.5rem; max-width: 50rem; }
   .slide-arrow { display: grid; }
-  .slide-arrow[data-step='-1'] { left: 3.5rem; }
-  .slide-arrow[data-step='1'] { right: 3.5rem; }
-  .slide-pause { right: 3.5rem; }
-  .slide-dots { right: 3.5rem; }
+  .slide-arrow[data-step='-1'] { left: 0.75rem; }
+  .slide-arrow[data-step='1'] { right: 0.75rem; }
 }
 @media (min-width: 60rem) {
   /* The covers give up height on short windows, so the three cards
      below and their summaries show without scrolling. */
   .latest, .hero { --cover: max(8rem, 24dvh); }
-  .slides { height: clamp(15rem, calc(100dvh - var(--cover) - 25rem), 22rem); }
+  .highlights { grid-template-columns: minmax(0, 1fr) clamp(16rem, 24vw, 22rem); }
+  .slides { height: clamp(15rem, calc(100dvh - var(--cover) - 26.75rem), 22rem); }
+  /* The panel takes the carousel's height and never adds to it. */
+  .recent { container-type: size; }
   .featured img, .featured .no-cover { max-height: var(--cover); }
+}
+/* A short panel: smaller pictures and two-line titles, so all four fit. */
+@container (max-height: 20rem) {
+  .recent li { padding-block: 0; }
+  .recent img, .recent .no-cover { width: 2.5rem; height: 2.5rem; }
+  .recent-title { -webkit-line-clamp: 2; font-size: 0.8125rem; }
 }
 /* The home page list: date, then title and summary, then the cover */
 .home-list { max-width: 65rem; margin: 3rem auto 0; border-top: 1px solid var(--rule); }
@@ -371,7 +388,7 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 @media (min-width: 60rem) and (max-height: 52rem) {
   body:has(.hero) .site-header { margin-bottom: 1.25rem; }
   .latest, .hero { --cover: max(7rem, 20dvh); }
-  .hero { margin-bottom: 0.75rem; }
+  .highlights { margin-bottom: 0.75rem; }
   .intro { margin-bottom: 0.5rem; }
   .slides { height: clamp(13.5rem, calc(100dvh - var(--cover) - 23rem), 22rem); }
   .slide h2 { margin: 0.35rem 0; font-size: 1.5rem; }
