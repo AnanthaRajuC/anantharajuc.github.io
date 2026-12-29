@@ -1,0 +1,18 @@
+---
+import { formatDate } from '../lib/site';
+
+interface Props {
+  date: Date;
+  updated?: Date;
+  minutes: number;
+}
+
+const { date, updated, minutes } = Astro.props;
+const day = (value: Date) => formatDate(value, { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<p class="meta">
+  <time datetime={date.toISOString().slice(0, 10)}>{day(date)}</time>
+  <span>{minutes} min read</span>
+  {updated && <span>Updated <time datetime={updated.toISOString().slice(0, 10)}>{day(updated)}</time></span>}
+</p>

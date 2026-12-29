@@ -71,7 +71,7 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .nav-search span { flex: 1; overflow: hidden; white-space: nowrap; }
 .nav-search kbd { flex: none; padding: 0 0.4rem; border: 1px solid var(--rule); border-radius: 4px; background: var(--bg); font: 0.7rem/1.6 var(--mono); }
 .site-header nav { display: flex; gap: 0.25rem; margin-left: auto; }
-.site-header nav a { padding: 0.35rem 0.8rem; border-radius: 6px; color: var(--muted); text-decoration: none; }
+.site-header nav a { padding: 0.35rem 0.8rem; border-radius: 6px; color: var(--muted); font-weight: 600; text-decoration: none; }
 .site-header nav a:hover { color: var(--text); }
 .site-header nav a[aria-current] { background: var(--code-bg); color: var(--accent); font-weight: 600; }
 .tools { display: flex; gap: 0.15rem; padding-left: 0.75rem; border-left: 1px solid var(--rule); }
@@ -106,7 +106,8 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 @media (max-width: 30rem) {
   .icon-button.profile { display: none; }
   .site-header nav { justify-content: space-between; gap: 0; margin: 0; }
-  .site-header nav a { padding: 0.35rem 0.3rem; }
+  /* Semi-bold is too wide for a phone, so the links are a size smaller and medium there. */
+  .site-header nav a { padding: 0.35rem 0.3rem; font-size: 0.875rem; font-weight: 500; }
 }
 @media (max-width: 22.5rem) {
   /* Six links only just fit, so they reach a little into the page margins. */
@@ -352,12 +353,28 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
   .featured p { -webkit-line-clamp: 2; }
 }
 
-/* Article banner: edge to edge, directly under the header */
-.banner { margin: -2.5rem calc(-1 * var(--pad)) 2.5rem; min-width: 0; }
-.banner img { display: block; width: 100%; height: clamp(12rem, min(55vh, 55vw), 31rem); object-fit: cover; background: var(--code-bg); }
-.banner figcaption { padding: 0.75rem var(--pad) 0; color: var(--muted); font: 0.8125rem var(--sans); text-align: center; }
+/* Article cover: the picture fills the top of the page, behind the header, with the title on it */
+.banner { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; min-height: clamp(20rem, 60svh, 32rem); margin: calc(-2.5rem - var(--header)) calc(-1 * var(--pad)) 2.5rem; padding: calc(var(--header) + 2rem) var(--pad) 3rem; background: #1c1815; color: #fff; }
+.banner > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+/* Two fades keep the words readable on a bright picture: one darkens the top and
+   bottom, the other the side the text is on. */
+.banner::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(14 10 8 / 0.62), rgb(14 10 8 / 0.55) 42%, rgb(14 10 8 / 0) 85%), linear-gradient(rgb(14 10 8 / 0.7), rgb(14 10 8 / 0.35) 28%, rgb(14 10 8 / 0.62) 62%, rgb(14 10 8 / 0.9)); }
+/* On narrow windows the text runs the full width. */
+@media (max-width: 60rem) {
+  .banner::after { background: linear-gradient(rgb(14 10 8 / 0.75), rgb(14 10 8 / 0.62) 28%, rgb(14 10 8 / 0.75) 62%, rgb(14 10 8 / 0.92)); }
+}
+.banner { text-shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 0 18px rgb(0 0 0 / 0.35); }
+.banner-text { max-width: 48rem; }
+.banner h1 { margin: 0.6rem 0 0.9rem; font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.12; letter-spacing: -0.01em; }
+.banner .summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-width: 40rem; margin: 0 0 1.25rem; color: rgb(255 255 255 / 0.9); font-size: 1.2rem; line-height: 1.55; }
+.banner .meta, .banner .meta > time { color: rgb(255 255 255 / 0.85); }
+.banner .meta.post-tags { margin: 0; color: #fff; font-weight: 600; }
+.banner-credit { align-self: flex-end; margin: 1rem 0 -2rem; color: rgb(255 255 255 / 0.7); font: 0.75rem var(--sans); }
+/* At the top of the page the header is see-through, so it needs light colours. */
+@media (scripting: enabled) {
+  body:has(.banner) .site-header:not(.scrolled) { --bg: transparent; --text: #fff; --muted: rgb(255 255 255 / 0.85); --rule: rgb(255 255 255 / 0.25); --code-bg: rgb(255 255 255 / 0.16); --accent: #fff; border-color: transparent; background: none; backdrop-filter: none; color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / 0.45); }
+}
 
-/* Posts */
 .post-header { margin-bottom: 2.5rem; }
 .meta { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; margin: 0; color: var(--muted); font: 0.875rem var(--sans); }
 .meta > time { color: var(--text); }

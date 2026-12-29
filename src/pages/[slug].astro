@@ -6,9 +6,11 @@ import Toc from '../components/Toc.astro';
 import CopyCode from '../components/CopyCode.astro';
 import Banner from '../components/Banner.astro';
 import Books from '../components/Books.astro';
+import Meta from '../components/PostMeta.astro';
+import Topics from '../components/PostTags.astro';
 import Share from '../components/Share.astro';
 import { SHELVES } from '../lib/books';
-import { formatDate, getAllPosts, getPosts, getTags, isArchived, readingMinutes, relatedPosts, SITE, tagSlug, type Post } from '../lib/site';
+import { formatDate, getAllPosts, getPosts, getTags, isArchived, readingMinutes, relatedPosts, SITE, type Post } from '../lib/site';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -74,34 +76,31 @@ const jsonLd = post && {
   published={post?.date}
   modified={updated}
 >
-  {post?.image && <Banner image={post.image} credit={post.imageCredit} />}
+  {post?.image && (
+    <Banner image={post.image} credit={post.imageCredit}>
+      <Topics tags={post.tags} known={topics} />
+      <h1>{entry.data.title}</h1>
+      {post.description && <p class="summary">{post.description}</p>}
+      <Meta date={post.date} updated={updated} minutes={minutes} />
+    </Banner>
+  )}
   {toc && <Toc headings={headings} />}
   <CopyCode />
   {sections.length > 0 && <Rail label="Sections" items={sections.map(({ slug, text }) => ({ id: slug, name: text }))} />}
   <div class:list={['content', { page: !post }]}>
     <article data-minutes={post ? minutes : undefined}>
-      <header class="post-header">
-        <h1>{entry.data.title}</h1>
-        {post && (
-          <p class="meta">
-            <time datetime={post.date.toISOString().slice(0, 10)}>{day(post.date)}</time>
-            <span>{minutes} min read</span>
-            {updated && <span>Updated <time datetime={updated.toISOString().slice(0, 10)}>{day(updated)}</time></span>}
-          </p>
-        )}
-        {post && post.tags.length > 0 && (
-          <p class="meta post-tags">
-            {post.tags.map((tag) =>
-              topics.has(tagSlug(tag)) ? <a href={`/tag/${tagSlug(tag)}/`}>{tag}</a> : <span>{tag}</span>,
-            )}
-          </p>
-        )}
-        {archived && (
-          <p class="archived-note">
-            This post is in the <a href="/archive/">archive</a> and may be out of date.
-          </p>
-        )}
-      </header>
+      {!post?.image && (
+        <header class="post-header">
+          <h1>{entry.data.title}</h1>
+          {post && <Meta date={post.date} updated={updated} minutes={minutes} />}
+          {post && <Topics tags={post.tags} known={topics} />}
+        </header>
+      )}
+      {archived && (
+        <p class="archived-note">
+          This post is in the <a href="/archive/">archive</a> and may be out of date.
+        </p>
+      )}
       <div class="prose">
         <Content />
         {books && <Books books={books} />}
