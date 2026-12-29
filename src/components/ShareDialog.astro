@@ -1,0 +1,105 @@
+---
+import moreIcon from 'lucide-static/icons/ellipsis.svg?raw';
+import closeIcon from 'lucide-static/icons/x.svg?raw';
+import { shareTargets } from '../lib/share';
+import { responsiveImage, SITE } from '../lib/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+}
+
+const { title, description, image } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const { facebook, x, linkedin, reddit, email } = shareTargets(url, title);
+---
+
+<dialog class="share-dialog" aria-labelledby="share-dialog-title">
+  <div class="share-body">
+    <div class="share-head">
+      <h2 id="share-dialog-title">Share this article</h2>
+      <button type="button" class="share-close" aria-label="Close" set:html={closeIcon} />
+    </div>
+
+    <div class="share-preview">
+      {image && <img {...responsiveImage(image, [480, 800], '22rem')} alt="" width="480" height="270" loading="lazy" />}
+      <p class="share-title">{title}</p>
+      {description && <p class="share-text">{description}</p>}
+      <p class="share-site">{SITE.title}</p>
+    </div>
+
+    <ul class="share-round">
+      {[facebook, x, linkedin].map(({ label, colour, icon, href }) => (
+        <li>
+          <a href={href} target="_blank" rel="noopener">
+            <span class="share-circle" style={`--circle: ${colour}`} aria-hidden="true" set:html={icon} />{label}
+          </a>
+        </li>
+      ))}
+      <li>
+        <button type="button" class="share-more" aria-expanded="false">
+          <span class="share-circle plain" aria-hidden="true" set:html={moreIcon} />More
+        </button>
+      </li>
+    </ul>
+    {/* For browsers without a share sheet of their own. */}
+    <ul class="share-round share-rest" hidden>
+      {[reddit, email].map(({ label, colour, icon, href }) => (
+        <li>
+          <a href={href} target="_blank" rel="noopener">
+            <span class="share-circle" style={`--circle: ${colour}`} aria-hidden="true" set:html={icon} />{label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="share-link">
+      <input type="text" value={url} readonly aria-label="Link to this article" />
+      <button type="button" class="share-copy" aria-live="polite">Copy</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const open = document.querySelector<HTMLButtonElement>('.share-open');
+  const dialog = document.querySelector<HTMLDialogElement>('.share-dialog');
+
+  if (open && dialog) {
+    const field = dialog.querySelector('input')!;
+    const copy = dialog.querySelector<HTMLButtonElement>('.share-copy')!;
+    const more = dialog.querySelector<HTMLButtonElement>('.share-more')!;
+    const rest = dialog.querySelector<HTMLElement>('.share-rest')!;
+
+    open.hidden = false;
+    open.addEventListener('click', () => dialog.showModal());
+    dialog.querySelector('.share-close')!.addEventListener('click', () => dialog.close());
+    // The dialog has no padding, so a click that lands on it itself is on the backdrop.
+    dialog.addEventListener('click', (event) => event.target === dialog && dialog.close());
+
+    // The device's own share sheet where there is one, the other links where there isn't.
+    if (navigator.share) more.removeAttribute('aria-expanded');
+    more.addEventListener('click', () => {
+      if (navigator.share) {
+        // Closing the sheet without choosing rejects the promise. Nothing to do then.
+        navigator.share({ title: document.title, url: field.value }).catch(() => {});
+      } else {
+        rest.hidden = !rest.hidden;
+        more.setAttribute('aria-expanded', String(!rest.hidden));
+      }
+    });
+
+    let timer = 0;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(field.value);
+        copy.textContent = 'Copied';
+      } catch {
+        // No clipboard access: select the link so it can be copied by hand.
+        field.select();
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => (copy.textContent = 'Copy'), 2000);
+    });
+  }
+</script>

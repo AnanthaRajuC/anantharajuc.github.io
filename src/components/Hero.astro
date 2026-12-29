@@ -1,41 +1,150 @@
 ---
-import { formatDate, readingMinutes, responsiveImage, summary, tagSlug, type Post } from '../lib/site';
+import { responsiveImage, summary, type Post } from '../lib/site';
 
 interface Props {
-  /** The newest post, shown on its own at the top of the home page. */
-  post: Post;
+  /** All posts, newest first. */
+  posts: Post[];
 }
 
-const { post } = Astro.props;
-const { title, date, image, tags } = post.data;
-const url = `/${post.id}/`;
+// Where to send a new reader. One that has been renamed or archived drops out.
+const START = ['change-data-capture-cdc-mysql', 'change-data-capture-cdc-with-p', 'Spring_Boot_Starter_Template'];
+
+const { posts } = Astro.props;
+const chosen = START.flatMap((id) => posts.filter((post) => post.id === id));
+const slides = chosen.length > 0 ? chosen : posts.slice(0, 1);
 ---
 
-<section class="hero" aria-label="Latest post">
-  {image && (
-    // The title links to the same place, so keyboards and screen readers skip this.
-    <a class="hero-cover" href={url} tabindex="-1" aria-hidden="true">
-      <img
-        {...responsiveImage(
-          image,
-          [400, 640, 800, 1100, 1600],
-          '(min-width: 60rem) max(34rem, 41vw), (min-width: 40rem) calc(100vw - 8rem), calc(100vw - 2.5rem)',
+<section class="hero" aria-roledescription="carousel" aria-label="Highlighted posts">
+  <ul class="slides">
+    {slides.map((post, i) => (
+      <li class:list={['slide', { current: i === 0 }]} aria-label={`${i + 1} of ${slides.length}`} inert={i > 0}>
+        {post.data.image && (
+          <img
+            {...responsiveImage(
+              post.data.image,
+              [640, 900, 1200, 1600, 2000],
+              '(min-width: 60rem) calc(100vw - 28rem), (min-width: 40rem) calc(100vw - 8rem), 36rem',
+            )}
+            alt=""
+            fetchpriority={i === 0 ? 'high' : 'low'}
+          />
         )}
-        alt=""
-        width="1100" height="619" fetchpriority="high"
-      />
-    </a>
-  )}
-  <div class="hero-text">
-    <p class="hero-label">
-      <span>Latest post</span>
-      {tags[0] && <a href={`/tag/${tagSlug(tags[0])}/`}>{tags[0]}</a>}
-    </p>
-    <h2><a href={url}>{title}</a></h2>
-    <p class="hero-summary">{summary(post)}</p>
-    <p class="hero-meta">
-      <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, { day: 'numeric', month: 'short', year: 'numeric' })}</time>
-      <span>{readingMinutes(post)} min read</span>
-    </p>
+        <div class="slide-text">
+          <p class="slide-label">
+            {post.data.tags[0] && <span class="slide-tag">{post.data.tags[0]}</span>}
+            <span>Start here</span>
+          </p>
+          <h2><a href={`/${post.id}/`}>{post.data.title}</a></h2>
+          <p class="slide-summary">{summary(post)}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+  {/* Shown by the script. Without it the newest post stays put. */}
+  <button class="slide-arrow" type="button" data-step="-1" aria-label="Previous slide" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+  </button>
+  <button class="slide-arrow" type="button" data-step="1" aria-label="Next slide" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+  </button>
+  <button class="slide-pause" type="button" aria-label="Pause slideshow" hidden>
+    {/* Fills up over the slide's time. */}
+    <svg class="slide-ring" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <circle cx="18" cy="18" r="16.5" />
+      <circle class="slide-time" cx="18" cy="18" r="16.5" pathLength="100" />
+    </svg>
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+      <path class="icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+      <path class="icon-play" d="M8 5l11 7-11 7z" />
+    </svg>
+  </button>
+  <div class="slide-dots" hidden>
+    {slides.map((post, i) => (
+      <button type="button" aria-label={`Show: ${post.data.title}`} aria-current={i === 0 ? 'true' : undefined} />
+    ))}
   </div>
 </section>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('.hero')!;
+  const slides = [...hero.querySelectorAll<HTMLElement>('.slide')];
+  const dots = [...hero.querySelectorAll<HTMLButtonElement>('.slide-dots button')];
+  const pause = hero.querySelector<HTMLButtonElement>('.slide-pause')!;
+
+  const arrows = [...hero.querySelectorAll<HTMLButtonElement>('.slide-arrow')];
+  const ring = hero.querySelector<SVGCircleElement>('.slide-time')!;
+
+  let current = 0;
+  // The ring's animation is also the clock, so a pause keeps the time that is left.
+  let time: Animation;
+  // Nothing moves by itself for those who ask for less motion, until they press play.
+  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pointing = false;
+
+  // Wait while someone is reading or using the slides.
+  const run = () => {
+    const focused = hero.querySelector(':focus-visible');
+    if (paused || pointing || document.hidden || (focused && focused !== pause)) time.pause();
+    else time.play();
+  };
+
+  const restart = () => {
+    time?.cancel();
+    time = ring.animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: 6000, fill: 'forwards' });
+    time.onfinish = () => show(current + 1);
+    run();
+  };
+
+  const show = (index: number) => {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('current', i === current);
+      slide.inert = i !== current;
+    });
+    dots.forEach((dot, i) => dot.toggleAttribute('aria-current', i === current));
+    restart();
+  };
+
+  const label = () => {
+    hero.classList.toggle('paused', paused);
+    pause.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+  };
+
+  if (slides.length > 1) {
+    for (const control of [...arrows, pause, hero.querySelector<HTMLElement>('.slide-dots')!]) control.hidden = false;
+    pause.addEventListener('click', () => {
+      paused = !paused;
+      label();
+      run();
+    });
+    for (const arrow of arrows) arrow.addEventListener('click', () => show(current + Number(arrow.dataset.step)));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+
+    // A mouse anywhere on the slides holds them, except on the pause button, so that play is seen to work.
+    hero.addEventListener('pointerover', (event) => {
+      pointing = event.pointerType === 'mouse' && !pause.contains(event.target as Node);
+      run();
+    });
+    hero.addEventListener('pointerleave', () => {
+      pointing = false;
+      run();
+    });
+    hero.addEventListener('focusin', run);
+    hero.addEventListener('focusout', () => setTimeout(run));
+    document.addEventListener('visibilitychange', run);
+
+    const list = hero.querySelector<HTMLElement>('.slides')!;
+    // Swipe on touch screens.
+    let start: number | null = null;
+    list.addEventListener('touchstart', (event) => (start = event.touches[0].clientX), { passive: true });
+    list.addEventListener('touchend', (event) => {
+      if (start === null) return;
+      const moved = event.changedTouches[0].clientX - start;
+      if (Math.abs(moved) > 40) show(current + (moved < 0 ? 1 : -1));
+      start = null;
+    });
+
+    label();
+    restart();
+  }
+</script>

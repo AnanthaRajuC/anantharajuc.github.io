@@ -49,19 +49,27 @@ export const formatDate = (date: Date, options: Intl.DateTimeFormatOptions) =>
 
 const fromUnsplash = (url: string) => url.startsWith('https://images.unsplash.com/');
 
-/** Ask Unsplash for an image of this width instead of the 2000px original, in AVIF or WebP where the browser takes them. */
-export const sizedImage = (url: string, width: number) =>
-  fromUnsplash(url)
-    ? url.replace(/([?&]w=)\d+/, `$1${width}`).replace(/([?&])fm=jpg(?=&|$)/, '$1auto=format')
-    : url;
+/**
+ * Ask Unsplash for an image of this width instead of the 2000px original, in AVIF or WebP where the browser takes them.
+ * With a `ratio` (height over width) it also crops to that shape, so nothing is downloaded only to be cut off.
+ */
+export const sizedImage = (url: string, width: number, ratio?: number) => {
+  if (!fromUnsplash(url)) return url;
+  const sized = url.replace(/([?&]w=)\d+/, `$1${width}`).replace(/([?&])fm=jpg(?=&|$)/, '$1auto=format');
+  if (!ratio) return sized;
+  return `${sized.replace(/([?&])fit=[^&]*&?/, '$1').replace(/&$/, '')}&fit=crop&h=${Math.round(width * ratio)}`;
+};
 
 /**
  * Attributes for an <img> that let each screen download the width it needs.
  * `sizes` says how wide the picture is shown, allowing for any cropping by `object-fit: cover`.
  */
-export const responsiveImage = (url: string, widths: number[], sizes: string) => ({
-  src: sizedImage(url, widths.at(-1)!),
-  ...(fromUnsplash(url) && { srcset: widths.map((width) => `${sizedImage(url, width)} ${width}w`).join(', '), sizes }),
+export const responsiveImage = (url: string, widths: number[], sizes: string, ratio?: number) => ({
+  src: sizedImage(url, widths.at(-1)!, ratio),
+  ...(fromUnsplash(url) && {
+    srcset: widths.map((width) => `${sizedImage(url, width, ratio)} ${width}w`).join(', '),
+    sizes,
+  }),
 });
 
 /** The post's description, or else the start of its first real paragraph. */

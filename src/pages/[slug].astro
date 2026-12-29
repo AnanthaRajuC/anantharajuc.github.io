@@ -8,9 +8,10 @@ import Banner from '../components/Banner.astro';
 import Books from '../components/Books.astro';
 import Meta from '../components/PostMeta.astro';
 import Topics from '../components/PostTags.astro';
-import Share from '../components/Share.astro';
+import ShareButton from '../components/ShareButton.astro';
+import ShareDialog from '../components/ShareDialog.astro';
 import { SHELVES } from '../lib/books';
-import { formatDate, getAllPosts, getPosts, getTags, isArchived, readingMinutes, relatedPosts, SITE, type Post } from '../lib/site';
+import { formatDate, getAllPosts, getPosts, getTags, isArchived, readingMinutes, relatedPosts, responsiveImage, SITE, type Post } from '../lib/site';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -21,7 +22,7 @@ export async function getStaticPaths() {
   return [
     ...everything.map((post) => ({
       params: { slug: post.id },
-      props: { entry: post, related: relatedPosts(post, posts) },
+      props: { entry: post, related: relatedPosts(post, posts, 4) },
     })),
     ...pages.map((page) => ({ params: { slug: page.id }, props: { entry: page } })),
   ];
@@ -81,7 +82,10 @@ const jsonLd = post && {
       <Topics tags={post.tags} known={topics} />
       <h1>{entry.data.title}</h1>
       {post.description && <p class="summary">{post.description}</p>}
-      <Meta date={post.date} updated={updated} minutes={minutes} />
+      <div class="banner-row">
+        <Meta date={post.date} updated={updated} minutes={minutes} />
+        <ShareButton />
+      </div>
     </Banner>
   )}
   {toc && <Toc headings={headings} />}
@@ -94,6 +98,7 @@ const jsonLd = post && {
           <h1>{entry.data.title}</h1>
           {post && <Meta date={post.date} updated={updated} minutes={minutes} />}
           {post && <Topics tags={post.tags} known={topics} />}
+          {post && <ShareButton />}
         </header>
       )}
       {archived && (
@@ -106,19 +111,31 @@ const jsonLd = post && {
         {books && <Books books={books} />}
       </div>
     </article>
-    {post && <Share title={post.title} />}
-    {related.length > 0 && (
-      <section class="related">
-        <h2>Related articles</h2>
-        <ul>
-          {related.map((item: Post) => (
-            <li>
-              <a href={`/${item.id}/`}>{item.data.title}</a>
-              <span>{day(item.data.date)} · {readingMinutes(item)} min read</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
+    {post && <ShareDialog title={post.title} description={post.description} image={post.image} />}
   </div>
+  {related.length > 0 && (
+    <section class="related" slot="after">
+      <h2>Related articles</h2>
+      <ul>
+        {related.map((item: Post) => (
+          <li>
+            <a href={`/${item.id}/`}>
+              {item.data.image
+                ? <img
+                    {...responsiveImage(item.data.image, [320, 480, 640, 900], '(min-width: 60rem) 23vw, 46vw', 3 / 4)}
+                    alt=""
+                    width="640"
+                    height="480"
+                    loading="lazy"
+                  />
+                : <span class="no-cover" />}
+              {item.data.tags[0] && <span class="related-tag">{item.data.tags[0]}</span>}
+              <h3>{item.data.title}</h3>
+              <span class="related-meta">{day(item.data.date)} · {readingMinutes(item)} min read</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </Base>

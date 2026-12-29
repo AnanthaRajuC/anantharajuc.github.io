@@ -5,21 +5,23 @@ import { formatDate, getTags, readingMinutes, responsiveImage, summary, tagSlug,
 interface Props {
   /** All posts, newest first. */
   posts: Post[];
+  /** How many of the newest are already listed above. */
+  recent: number;
 }
 
-const { posts } = Astro.props;
+const { posts, recent } = Astro.props;
 // Busiest topics first.
 const tags = (await getTags()).sort((a, b) => b.posts.length - a.posts.length || a.name.localeCompare(b.name));
 
-// The newest post has its own place above this row, so "Latest" starts at the one after.
+// The newest posts are listed above this row, so "More" starts at the one after them.
 // A tag shows all of its posts. The arrows go through them, newest to oldest.
 ---
 
-<section class="latest" aria-label="Featured posts">
+<section class="latest" aria-label="More posts">
   <div class="scroll-row tag-row">
     <button class="icon-button" type="button" data-scroll="-1" aria-label="Earlier tags">‹</button>
     <ul class="chips">
-      <li><a href="/" data-tag="" aria-current="true">Latest</a></li>
+      <li><a href="/" data-tag="" aria-current="true">More</a></li>
       {tags.map((tag) => (
         <li>
           <a href={`/tag/${tag.slug}/`} data-tag={tag.slug} data-name={tag.name} data-count={tag.posts.length}>
@@ -36,9 +38,9 @@ const tags = (await getTags()).sort((a, b) => b.posts.length - a.posts.length ||
     <ul class="featured">
     {posts.map((post, i) => {
       // Covers further along are fetched only when scrolled to.
-      const first = i > 0 && i <= 3;
+      const first = i >= recent && i < recent + 3;
       return (
-        <li data-tags={post.data.tags.map(tagSlug).join(' ')} hidden={i === 0}>
+        <li data-tags={post.data.tags.map(tagSlug).join(' ')} data-recent={i < recent ? '' : undefined} hidden={i < recent}>
           <a href={`/${post.id}/`}>
             {post.data.image
               ? <img
@@ -185,9 +187,9 @@ const tags = (await getTags()).sort((a, b) => b.posts.length - a.posts.length ||
   addEventListener('resize', remeasure);
   document.fonts.ready.then(hold);
 
-  // "Latest" leaves out the newest post, which is already shown above.
+  // "More" leaves out the newest posts, which are already listed above.
   const matches = (card: HTMLElement, tag: string) =>
-    tag ? card.dataset.tags!.split(' ').includes(tag) : card !== cards[0];
+    tag ? card.dataset.tags!.split(' ').includes(tag) : !('recent' in card.dataset);
 
   /** Fetch the covers about to be seen, but don't keep anyone waiting on a slow one. */
   const covers = (tag: string) => {

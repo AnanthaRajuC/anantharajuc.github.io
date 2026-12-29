@@ -1,0 +1,26 @@
+---
+import { responsiveImage, type Post } from '../lib/site';
+
+interface Props {
+  /** The newest few posts. */
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+<aside class="recent" aria-labelledby="recent-title">
+  <h2 id="recent-title">Latest</h2>
+  <ul>
+    {posts.map((post) => (
+      <li>
+        <a href={`/${post.id}/`}>
+          {post.data.image
+            ? <img {...responsiveImage(post.data.image, [120, 240], '6rem')} alt="" width="48" height="48" />
+            : <span class="no-cover" />}
+          <span class="recent-title">{post.data.title}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</aside>

@@ -65,6 +65,8 @@ const path = Astro.url.pathname;
     <main id="main">
       <slot />
     </main>
+    {/* Below the columns of `main`, so a sticky sidebar stops before it. */}
+    <slot name="after" />
     <Footer />
     <ToTop />
     <Search />
