@@ -587,3 +587,15 @@ html:has(.search[open]) { overflow: hidden; }
 .shelf .who { flex: 1 1 11rem; color: var(--muted); font: 0.875rem/1.7 var(--sans); }
 .shelf .what .by { color: var(--muted); font: 0.875rem var(--sans); }
 .shelf .mark { margin-left: 0.6rem; color: var(--accent); font-weight: 500; }
+
+/* Two ways of doing the same thing, side by side: <div class="compare"> with two <div data-label="…">. */
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
+.compare > div { display: flex; flex-direction: column; min-width: 0; }
+.compare > div::before { content: attr(data-label); margin-bottom: 0.4rem; color: var(--muted); font: 600 0.875rem var(--sans); }
+.compare > div > * { flex: 1; margin: 0; }
+.prose .compare pre { height: 100%; white-space: pre-wrap; }
+.prose .compare pre code { white-space: pre-wrap; }
+.compare > div > p { display: grid; place-items: center; min-height: 3.5rem; border: 1px dashed var(--rule); border-radius: 6px; color: var(--muted); font: 0.875rem var(--sans); }
+@media (max-width: 40rem) {
+  .compare { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+}
