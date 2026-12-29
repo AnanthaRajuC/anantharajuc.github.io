@@ -43,7 +43,18 @@ const slides = [
     ))}
   </ul>
   {/* Shown by the script. Without it the newest post stays put. */}
+  <button class="slide-arrow" type="button" data-step="-1" aria-label="Previous slide" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+  </button>
+  <button class="slide-arrow" type="button" data-step="1" aria-label="Next slide" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+  </button>
   <button class="slide-pause" type="button" aria-label="Pause slideshow" hidden>
+    {/* Fills up over the slide's time. */}
+    <svg class="slide-ring" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <circle cx="18" cy="18" r="16.5" />
+      <circle class="slide-time" cx="18" cy="18" r="16.5" pathLength="100" />
+    </svg>
     <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
       <path class="icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
       <path class="icon-play" d="M8 5l11 7-11 7z" />
@@ -62,11 +73,29 @@ const slides = [
   const dots = [...hero.querySelectorAll<HTMLButtonElement>('.slide-dots button')];
   const pause = hero.querySelector<HTMLButtonElement>('.slide-pause')!;
 
+  const arrows = [...hero.querySelectorAll<HTMLButtonElement>('.slide-arrow')];
+  const ring = hero.querySelector<SVGCircleElement>('.slide-time')!;
+
   let current = 0;
-  let timer = 0;
+  // The ring's animation is also the clock, so a pause keeps the time that is left.
+  let time: Animation;
   // Nothing moves by itself for those who ask for less motion, until they press play.
   let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let pointing = false;
+
+  // Wait while someone is reading or using the slides.
+  const run = () => {
+    const focused = hero.querySelector(':focus-visible');
+    if (paused || pointing || document.hidden || (focused && focused !== pause)) time.pause();
+    else time.play();
+  };
+
+  const restart = () => {
+    time?.cancel();
+    time = ring.animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: 6000, fill: 'forwards' });
+    time.onfinish = () => show(current + 1);
+    run();
+  };
 
   const show = (index: number) => {
     current = (index + slides.length) % slides.length;
@@ -75,14 +104,7 @@ const slides = [
       slide.inert = i !== current;
     });
     dots.forEach((dot, i) => dot.toggleAttribute('aria-current', i === current));
-    schedule();
-  };
-
-  // Each slide gets its full time, and waits while someone is reading or using it.
-  const schedule = () => {
-    clearTimeout(timer);
-    if (paused || pointing || document.hidden || hero.querySelector(':focus-visible')) return;
-    timer = window.setTimeout(() => show(current + 1), 6000);
+    restart();
   };
 
   const label = () => {
@@ -91,31 +113,29 @@ const slides = [
   };
 
   if (slides.length > 1) {
-    pause.hidden = false;
-    hero.querySelector<HTMLElement>('.slide-dots')!.hidden = false;
+    for (const control of [...arrows, pause, hero.querySelector<HTMLElement>('.slide-dots')!]) control.hidden = false;
     pause.addEventListener('click', () => {
       paused = !paused;
-      // Pressing play means go, even with the button still under the pointer.
-      pointing = false;
-      pause.blur();
       label();
-      schedule();
+      run();
     });
+    for (const arrow of arrows) arrow.addEventListener('click', () => show(current + Number(arrow.dataset.step)));
     dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
 
-    const list = hero.querySelector<HTMLElement>('.slides')!;
-    list.addEventListener('pointerenter', (event) => {
-      pointing = event.pointerType === 'mouse';
-      schedule();
+    // A mouse anywhere on the slides holds them, except on the pause button, so that play is seen to work.
+    hero.addEventListener('pointerover', (event) => {
+      pointing = event.pointerType === 'mouse' && !pause.contains(event.target as Node);
+      run();
     });
-    list.addEventListener('pointerleave', () => {
+    hero.addEventListener('pointerleave', () => {
       pointing = false;
-      schedule();
+      run();
     });
-    hero.addEventListener('focusin', schedule);
-    hero.addEventListener('focusout', () => setTimeout(schedule));
-    document.addEventListener('visibilitychange', schedule);
+    hero.addEventListener('focusin', run);
+    hero.addEventListener('focusout', () => setTimeout(run));
+    document.addEventListener('visibilitychange', run);
 
+    const list = hero.querySelector<HTMLElement>('.slides')!;
     // Swipe on touch screens.
     let start: number | null = null;
     list.addEventListener('touchstart', (event) => (start = event.touches[0].clientX), { passive: true });
@@ -127,6 +147,6 @@ const slides = [
     });
 
     label();
-    schedule();
+    restart();
   }
 </script>
