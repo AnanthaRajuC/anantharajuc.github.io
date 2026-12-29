@@ -1,4 +1,5 @@
 import { getEntry } from 'astro:content';
+import { SHELVES } from '../lib/books';
 import { formatDate, getAllPosts, getProjects, getTags, isArchived, plainText, summary, type Post } from '../lib/site';
 
 // Everything the search popup looks through, fetched the first time it is opened.
@@ -38,6 +39,11 @@ function sections(post: Post): Section[] {
   for (let i = 1; i < parts.length; i += 2) {
     const id = parts[i].match(/\sid="([^"]*)"/)![1];
     list.push({ ...base, h: toText(parts[i]), u: `/${post.id}/#${id}`, x: toText(parts[i + 1]) });
+  }
+  // The books are data rather than text, so they are added shelf by shelf.
+  for (const [id, name] of SHELVES) {
+    const books = post.data.books?.filter((book) => book.shelf === id) ?? [];
+    if (books.length) list.push({ ...base, h: name, u: `/${post.id}/#shelf-${id}`, x: books.map((b) => `${b.title}, ${b.author}`).join('. ') });
   }
   return list;
 }

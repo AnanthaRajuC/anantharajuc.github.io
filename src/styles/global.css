@@ -557,3 +557,16 @@ html:has(.search[open]) { overflow: hidden; }
 .cloth-ochre { background: #d9b25f; color: #24221f; }
 .cloth-plum { background: #5b3a4e; color: #fdfcfa; }
 .cloth-teal { background: #2f5d62; color: #fdfcfa; }
+/* Every book, filtered by shelf */
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.25rem; }
+.filters button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--rule); border-radius: 999px; background: none; color: var(--text); font: 0.9375rem var(--sans); cursor: pointer; }
+.filters button:hover { border-color: var(--accent); }
+.filters button[aria-pressed='true'] { border-color: var(--text); background: var(--text); color: var(--bg); }
+.shelf { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--text); }
+.prose .shelf h6 { flex: 1 1 9rem; margin: 0; padding-top: 0.5rem; font-size: 1.2rem; line-height: 1.25; }
+.prose .shelf ul { flex: 999 1 26rem; min-width: min(100%, 18rem); margin: 0; padding: 0; list-style: none; }
+.prose .shelf li { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); }
+.shelf .what { flex: 999 1 16rem; line-height: 1.4; }
+.shelf .who { flex: 1 1 11rem; color: var(--muted); font: 0.875rem/1.7 var(--sans); }
+.shelf .what .by { color: var(--muted); font: 0.875rem var(--sans); }
+.shelf .mark { margin-left: 0.6rem; color: var(--accent); font-weight: 500; }

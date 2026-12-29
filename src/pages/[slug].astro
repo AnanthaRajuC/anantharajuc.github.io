@@ -5,7 +5,9 @@ import Base from '../layouts/Base.astro';
 import Toc from '../components/Toc.astro';
 import CopyCode from '../components/CopyCode.astro';
 import Banner from '../components/Banner.astro';
+import Books from '../components/Books.astro';
 import Share from '../components/Share.astro';
+import { SHELVES } from '../lib/books';
 import { formatDate, getAllPosts, getPosts, getTags, isArchived, readingMinutes, relatedPosts, SITE, tagSlug, type Post } from '../lib/site';
 
 export async function getStaticPaths() {
@@ -24,7 +26,18 @@ export async function getStaticPaths() {
 }
 
 const { entry, related = [] } = Astro.props;
-const { Content, headings } = await render(entry);
+const { Content, headings: written } = await render(entry);
+const books = entry.collection === 'posts' ? entry.data.books : undefined;
+// Sections drawn from the book list are not headings in the Markdown, so add them.
+const headings = [...written];
+if (books) {
+  headings.push(
+    { depth: 5, slug: 'start-with', text: 'Start with these six' },
+    { depth: 5, slug: 'every-book', text: 'Every book' },
+    ...SHELVES.map(([id, name]) => ({ depth: 6, slug: `shelf-${id}`, text: name })),
+    { depth: 5, slug: 'resources', text: 'Resources' },
+  );
+}
 // A contents list is only useful when there is somewhere to jump to.
 const toc = entry.collection === 'posts' && headings.length > 1;
 // Other pages list their sections in the rail instead.
@@ -91,6 +104,7 @@ const jsonLd = post && {
       </header>
       <div class="prose">
         <Content />
+        {books && <Books books={books} />}
       </div>
     </article>
     {post && <Share title={post.title} />}

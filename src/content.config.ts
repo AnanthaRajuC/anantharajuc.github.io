@@ -3,6 +3,7 @@ import { basename, dirname, join } from 'node:path';
 import { defineCollection } from 'astro:content';
 import { glob, type Loader } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { CLOTHS } from './lib/books';
 
 // The file name is the URL, kept exactly as written (including capitals).
 const markdown = (base: string, pattern = '*.md') =>
@@ -36,6 +37,20 @@ const posts = defineCollection({
     image: z.string().optional(),
     imageCredit: z.object({ name: z.string(), url: z.string() }).optional(),
     draft: z.boolean().default(false),
+    // Used by the Bookshelf post (src/components/Books.astro).
+    books: z
+      .array(
+        z.object({
+          title: z.string(),
+          author: z.string(),
+          shelf: z.enum(['tech', 'biz', 'lives', 'fiction', 'sci']),
+          cloth: z.enum(CLOTHS).optional(),
+          favourite: z.boolean().default(false),
+          verdict: z.string().optional(),
+          note: z.string().optional(),
+        }),
+      )
+      .optional(),
   }),
 });
 
