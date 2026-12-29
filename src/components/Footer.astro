@@ -1,15 +1,17 @@
 ---
 import { linkLogos } from '../lib/icons';
 import { SITE } from '../lib/site';
+
+const links = [...SITE.links, ['RSS feed', '/rss.xml']];
 ---
 
 <footer class="site-footer">
   <div class="columns">
     <p>{SITE.tagline}</p>
-    <nav aria-label="Elsewhere">
+    <nav aria-label="Elsewhere and feed">
       <ul>
         {/* Logos only. The name is read out, and shows when pointed at. */}
-        {SITE.links.map(([label, href]) => (
+        {links.map(([label, href]) => (
           <li>
             <a href={href} aria-label={label} title={label}>
               {linkLogos[label]

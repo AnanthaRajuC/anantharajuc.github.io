@@ -1,4 +1,4 @@
-import { siDevdotto, siGithub, siMedium, siStackoverflow, siX } from 'simple-icons';
+import { siDevdotto, siGithub, siMedium, siRss, siStackoverflow, siX } from 'simple-icons';
 
 // simple-icons no longer ships LinkedIn's mark. Drawn on a 16×16 grid.
 export const linkedinPath =
@@ -16,4 +16,6 @@ export const linkLogos: Record<string, string> = {
   Medium: logo(siMedium.path),
   'dev.to': logo(siDevdotto.path),
   'Stack Overflow': logo(siStackoverflow.path, 24, '#f58025'),
+  // The feed, which the footer lists after the profiles.
+  'RSS feed': logo(siRss.path, 24, '#e8720c'),
 };
