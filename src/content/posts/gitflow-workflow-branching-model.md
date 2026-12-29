@@ -16,13 +16,13 @@ Read more about the model here, <https://nvie.com/posts/a-successful-git-branchi
 
 ![](/content/images/2022/03/git-model@2x.png)
 
-#### Introduction
+### Introduction
 
 **Git** is software for tracking changes in any set of files, usually used for coordinating work among programmers collaboratively developing source code during software development. Its goals include speed, data integrity, and support for distributed, non-linear workflows.
 
 **Gitflow Workflow** is a Git strategy that helps with continuous software development and implementing DevOps practices. It was first published and made popular by Vincent Driessen at nvie. The Gitflow Workflow defines a strict branching model designed around the project release. This provides a robust framework for managing larger projects.
 
-#### Goals
+### Goals
 
 1. Clone a remote git repository
 2. Create **DEVELOP** branch
@@ -31,54 +31,73 @@ Read more about the model here, <https://nvie.com/posts/a-successful-git-branchi
 5. Release code from **develop** branch
 6. Create a tag representing the release
 
-#### Minimum Software Requirements
+### Minimum Software Requirements
 
 - [Git](https://git-scm.com/)
 
-##### **STEP 1 - clone a remote git repository**
+### 1. Clone a remote git repository
 
-- **git clone** \
-  clone a remote git repository to a local system.\
-  example - **`git clone https -//github.com/username/repository.git`**
+```bash
+# clone a remote git repository to a local system
+git clone https://github.com/username/repository.git
+```
 
-##### **STEP 2 - create **DEVELOP** branch - This is the main code-line**
+### 2. Create the DEVELOP branch
 
-1. **git checkout -b develop**\
-   create and switch to a branch called **develop**
-2. **git push -u origin develop**\
-   links local **develop** branch with remote corresponding **develop** branch\
-   push local branch to remote repository for the first time (first time only)
+This is the main code-line.
 
-##### **STEP 3 - create/checkout **FEATURE** branch**
+```bash
+# create and switch to a branch called develop
+git checkout -b develop
 
-1. **git checkout -b featureBranch**\
-   create and switch to a branch called featureBranch
+# first time only: push the local branch to the remote repository,
+# linking local develop with the corresponding remote develop branch
+git push -u origin develop
+```
 
-   1.1 **git add .**\
-   add or modify files
+### 3. Create or check out a FEATURE branch
 
-   1.2 **git commit -m "ADD/MODIFY File/s"**\
-   commit changes
-2. **git push -u origin featureBranch**\
-   links local branchName with remote corresponding branch
+```bash
+# create and switch to a branch called featureBranch
+git checkout -b featureBranch
 
-##### **STEP 4 - integrate featureBranch branch with the main code-line i.e., the **DEVELOP** branch**
+# add or modify files
+git add .
 
-1. **git checkout develop**
-2. **git pull**
-3. **git merge featureBranch**
-4. **git push**
+# commit changes
+git commit -m "ADD/MODIFY File/s"
 
-##### **STEP 5 - release code from **develop** branch (Normally code is released from a dedicated **release** branch taken from **develop**). In this case assume develop contains valid releaseable code.**
+# link the local branch with the corresponding remote branch
+git push -u origin featureBranch
+```
 
-1. **git checkout main**
-2. **git pull**
-3. **git merge develop**
-4. **git push**
+### 4. Integrate featureBranch with the DEVELOP branch
 
-##### **STEP 6 - create a tag representing the release**
+The **develop** branch is the main code-line.
 
-A **tag** is a special branch which can be setup to read only, giving us the certainity to always have a branch we can go back to in-order to reproduce releaseable code
+```bash
+git checkout develop
+git pull
+git merge featureBranch
+git push
+```
 
-1. **git tag "1.0.0.RELEASE" -m "Releasing version 1.0.0"**
-2. **git push --tags**
+### 5. Release code from the develop branch
+
+Normally code is released from a dedicated **release** branch taken from **develop**. In this case assume develop contains valid releasable code.
+
+```bash
+git checkout main
+git pull
+git merge develop
+git push
+```
+
+### 6. Create a tag representing the release
+
+A **tag** is a fixed label on one particular commit. It gives us the certainty of always having a point we can go back to in order to reproduce releasable code.
+
+```bash
+git tag "1.0.0.RELEASE" -m "Releasing version 1.0.0"
+git push --tags
+```
