@@ -543,3 +543,17 @@ html:has(.search[open]) { overflow: hidden; }
 .project-links a { display: flex; align-items: center; gap: 0.4rem; }
 .project-links a.primary:hover { color: var(--bg); }
 .project-links svg { width: 0.95rem; height: 0.95rem; }
+
+/* The favourites on the Bookshelf post */
+.prose .favourites { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: 1.75rem; margin: 1.5rem 0 2.5rem; }
+.favourites article { display: flex; gap: 1rem; }
+.favourites .cover { flex: 0 0 6.5rem; height: 9.75rem; padding: 0.75rem 0.6rem; border-radius: 2px 4px 4px 2px; font-size: 1.05rem; line-height: 1.15; overflow-wrap: break-word; }
+.prose .favourites p { margin: 0; }
+.prose .favourites .title { font-weight: 600; line-height: 1.3; }
+.prose .favourites .by { margin-top: 0.3rem; color: var(--muted); font: 0.875rem/1.5 var(--sans); }
+.cloth-rust { background: #9a3b1f; color: #fdfcfa; }
+.cloth-ink { background: #2f3a44; color: #fdfcfa; }
+.cloth-green { background: #3f5a45; color: #fdfcfa; }
+.cloth-ochre { background: #d9b25f; color: #24221f; }
+.cloth-plum { background: #5b3a4e; color: #fdfcfa; }
+.cloth-teal { background: #2f5d62; color: #fdfcfa; }

@@ -16,6 +16,19 @@ A selective list of books (Technical, Non-Technical, Others) I've read over the 
 | --- | --- |
 | *Harry Potter and the Chamber of Secrets* | J. K. Rowling |
 
+##### Start with these six
+
+The ones I’d hand to a friend.
+
+<div class="favourites">
+<article><div class="cover cloth-rust" aria-hidden="true">The Systems Bible</div><div><p class="title">The Systems Bible</p><p class="by">John Gall</p></div></article>
+<article><div class="cover cloth-plum" aria-hidden="true">Invent and Wander</div><div><p class="title">Invent and Wander</p><p class="by">Jeff Bezos</p></div></article>
+<article><div class="cover cloth-green" aria-hidden="true">Zero to One</div><div><p class="title">Zero to One</p><p class="by">Peter Thiel, Blake Masters</p></div></article>
+<article><div class="cover cloth-ink" aria-hidden="true">The Almanack of Naval Ravikant</div><div><p class="title">The Almanack of Naval Ravikant</p><p class="by">Eric Jorgenson</p></div></article>
+<article><div class="cover cloth-teal" aria-hidden="true">Principles</div><div><p class="title">Principles</p><p class="by">Ray Dalio</p></div></article>
+<article><div class="cover cloth-ochre" aria-hidden="true">Milk and Honey</div><div><p class="title">Milk and Honey</p><p class="by">Rupi Kaur</p></div></article>
+</div>
+
 ##### Technical
 
 | Book | Author |
