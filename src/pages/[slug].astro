@@ -8,7 +8,8 @@ import Banner from '../components/Banner.astro';
 import Books from '../components/Books.astro';
 import Meta from '../components/PostMeta.astro';
 import Topics from '../components/PostTags.astro';
-import Share from '../components/Share.astro';
+import ShareButton from '../components/ShareButton.astro';
+import ShareDialog from '../components/ShareDialog.astro';
 import { SHELVES } from '../lib/books';
 import { formatDate, getAllPosts, getPosts, getTags, isArchived, readingMinutes, relatedPosts, SITE, type Post } from '../lib/site';
 
@@ -81,7 +82,10 @@ const jsonLd = post && {
       <Topics tags={post.tags} known={topics} />
       <h1>{entry.data.title}</h1>
       {post.description && <p class="summary">{post.description}</p>}
-      <Meta date={post.date} updated={updated} minutes={minutes} />
+      <div class="banner-row">
+        <Meta date={post.date} updated={updated} minutes={minutes} />
+        <ShareButton />
+      </div>
     </Banner>
   )}
   {toc && <Toc headings={headings} />}
@@ -94,6 +98,7 @@ const jsonLd = post && {
           <h1>{entry.data.title}</h1>
           {post && <Meta date={post.date} updated={updated} minutes={minutes} />}
           {post && <Topics tags={post.tags} known={topics} />}
+          {post && <ShareButton />}
         </header>
       )}
       {archived && (
@@ -106,7 +111,7 @@ const jsonLd = post && {
         {books && <Books books={books} />}
       </div>
     </article>
-    {post && <Share title={post.title} />}
+    {post && <ShareDialog title={post.title} description={post.description} image={post.image} />}
     {related.length > 0 && (
       <section class="related">
         <h2>Related articles</h2>
