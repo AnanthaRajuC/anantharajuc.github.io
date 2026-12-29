@@ -337,17 +337,44 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .up-button:hover :is(.done, path) { stroke: var(--accent); }
 
 /* After an article: share links and related posts */
-.share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
-.share > span { color: var(--muted); font: 600 0.875rem var(--sans); }
-.share button { display: flex; padding: 0.3rem 0.8rem; border: 1px solid var(--rule); border-radius: 999px; background: none; color: inherit; font: 0.875rem var(--sans); cursor: pointer; }
-.share button:hover { border-color: var(--accent); }
-.share .chips a, .share button { display: flex; align-items: center; gap: 0.45rem; }
-.share-icon, .share-icon > span, .link-icon { display: flex; }
+/* The Share button on a post's cover, and the pop-up it opens. */
+.share-open { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.1rem; border: 0; border-radius: 999px; background: var(--code-bg); color: var(--text); font: 600 0.875rem var(--sans); cursor: pointer; }
+.share-open[hidden] { display: none; }
+.share-open span, .share-open svg { display: block; width: 1rem; height: 1rem; }
+.share-open:hover { color: var(--accent); }
+.banner .share-open { background: rgb(255 255 255 / 0.92); color: #1c1815; text-shadow: none; }
+.banner .share-open:hover { background: #fff; }
+.post-header .share-open { margin-top: 1rem; }
+.share-dialog { width: min(24rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 1px solid var(--rule); border-radius: 18px; background: var(--bg); color: var(--text); box-shadow: 0 20px 60px rgb(0 0 0 / 0.3); }
+.share-dialog::backdrop { background: rgb(14 10 8 / 0.45); backdrop-filter: blur(6px); }
+body:has(.share-dialog[open]) { overflow: hidden; }
+.share-body { padding: 1rem; font-family: var(--sans); }
+.share-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+.share-head h2 { margin: 0; padding: 0; border: 0; font: 700 1rem var(--sans); }
+.share-close { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: 50%; background: var(--code-bg); color: var(--muted); cursor: pointer; }
+.share-close svg { width: 1.1rem; height: 1.1rem; }
+.share-preview { padding-bottom: 0.9rem; border-bottom: 1px solid var(--rule); }
+.share-preview img { display: block; width: 100%; height: auto; margin: 0 0 0.75rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: var(--code-bg); }
+.share-preview p { margin: 0; }
+.share-preview .share-title { font-weight: 700; line-height: 1.35; }
+.share-preview .share-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 0.35rem; color: var(--muted); font-size: 0.8125rem; line-height: 1.5; }
+.share-preview .share-site { margin-top: 0.5rem; color: var(--muted); font-size: 0.75rem; }
+.share-dialog .share-round { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 0.9rem 0 0; padding: 0; list-style: none; text-align: center; }
+.share-dialog .share-round[hidden] { display: none; }
+.share-round li { margin: 0; }
+.share-round a, .share-round button { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; width: 100%; padding: 0; border: 0; background: none; color: var(--muted); font: 0.75rem var(--sans); text-decoration: none; cursor: pointer; }
+.share-circle { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid rgb(255 255 255 / 0.12); border-radius: 50%; background: var(--circle); color: #fff; }
+.share-circle.plain { border-color: var(--rule); background: var(--code-bg); color: var(--text); }
+/* White on a coloured circle, whatever colour the logo has elsewhere. */
+.share-circle svg { width: 1.25rem; height: 1.25rem; color: inherit; }
+.share-round a:hover .share-circle, .share-round button:hover .share-circle { filter: brightness(1.12); }
+.share-link { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; padding: 0.35rem 0.35rem 0.35rem 0.9rem; border-radius: 999px; background: var(--code-bg); }
+.share-link input { flex: 1; min-width: 0; border: 0; background: none; color: var(--muted); font: 0.8125rem var(--sans); text-overflow: ellipsis; }
+.share-copy { flex: none; padding: 0.4rem 1rem; border: 0; border-radius: 999px; background: var(--accent); color: var(--bg); font: 600 0.8125rem var(--sans); cursor: pointer; }
+
+.link-icon { display: flex; }
 /* Brand colours are blended with the text colour so they read in light and dark. */
-.share-icon svg, .link-icon svg { width: 0.95rem; height: 0.95rem; color: color-mix(in srgb, var(--brand, var(--text)) 80%, var(--text)); }
-.share-icon svg[fill='none'] { --brand: var(--accent); }
-.share button .done, .share button.copied .idle { display: none; }
-.share button.copied .done { display: flex; }
+.link-icon svg { width: 0.95rem; height: 0.95rem; color: color-mix(in srgb, var(--brand, var(--text)) 80%, var(--text)); }
 .related { margin-top: 3rem; }
 .related h2 { margin: 0 0 1rem; font-size: 1.3rem; }
 .related ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
@@ -409,7 +436,9 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
   .banner::after { background: linear-gradient(rgb(14 10 8 / 0.75), rgb(14 10 8 / 0.62) 28%, rgb(14 10 8 / 0.75) 62%, rgb(14 10 8 / 0.92)); }
 }
 .banner { text-shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 0 18px rgb(0 0 0 / 0.35); }
-.banner-text { max-width: 48rem; }
+.banner h1, .banner .summary { max-width: 48rem; }
+/* The date on the left, Share on the right. */
+.banner-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; }
 .banner h1 { margin: 0.6rem 0 0.9rem; font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.12; letter-spacing: -0.01em; }
 .banner .summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-width: 40rem; margin: 0 0 1.25rem; color: rgb(255 255 255 / 0.9); font-size: 1.2rem; line-height: 1.55; }
 .banner .meta, .banner .meta > time { color: rgb(255 255 255 / 0.85); }
