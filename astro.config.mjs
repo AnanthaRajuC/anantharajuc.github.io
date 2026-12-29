@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
-import { codePanel, httpBadges } from './src/lib/markdown.mjs';
+import { codePanel, emphasis, httpBadges } from './src/lib/markdown.mjs';
 
 const lazyImages = {
   name: 'lazy-images',
@@ -20,7 +20,7 @@ export default defineConfig({
     ...Object.fromEntries([2, 3, 4, 5, 6].map((n) => [`/page/${n}/`, '/'])),
   },
   markdown: {
-    processor: satteri({ hastPlugins: [lazyImages, httpBadges] }),
+    processor: satteri({ hastPlugins: [lazyImages, httpBadges, emphasis] }),
     shikiConfig: {
       // Code sits on a dark panel in both light and dark mode.
       theme: 'github-dark',
