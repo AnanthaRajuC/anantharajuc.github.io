@@ -1,0 +1,61 @@
+---
+// Product logos where one exists, a matching symbol otherwise.
+import {
+  siApachekafka, siApachemaven, siClickhouse, siDocker, siGit, siGithub, siLinux,
+  siMongodb, siMysql, siPostgresql, siPython, siSpringboot,
+} from 'simple-icons';
+import {
+  AppWindow, ChartColumn, Cloud, Coffee, Database, Hash, Infinity, Layers, List, Monitor,
+  RefreshCw, Rocket, Terminal, User, Workflow, Wrench,
+} from 'lucide-static';
+import { tagSlug } from '../lib/site';
+
+interface Props {
+  tag: string;
+}
+
+const logos = {
+  'apache-kafka': siApachekafka,
+  'apache-maven': siApachemaven,
+  clickhouse: siClickhouse,
+  docker: siDocker,
+  git: siGit,
+  github: siGithub,
+  linux: siLinux,
+  mongodb: siMongodb,
+  mysql: siMysql,
+  postgresql: siPostgresql,
+  python: siPython,
+  'spring-boot': siSpringboot,
+};
+
+// A tag with no entry in either table gets a "#".
+const symbols: Record<string, string> = {
+  aws: Cloud,
+  'change-data-capture': RefreshCw,
+  'ci-cd': Infinity,
+  cli: Terminal,
+  dagster: Workflow,
+  data: ChartColumn,
+  database: Database,
+  dbt: Layers,
+  heroku: Rocket,
+  java: Coffee,
+  lists: List,
+  personal: User,
+  tools: Wrench,
+  windows: AppWindow,
+  'windows-subsystem-for-linux': Monitor,
+};
+
+const slug = tagSlug(Astro.props.tag);
+const logo = logos[slug as keyof typeof logos];
+// Java's logo is close to the Linux penguin at this size, so it uses a coffee cup.
+const hex = logo?.hex ?? (slug === 'java' ? 'E76F00' : undefined);
+---
+
+<span class="tag-icon" style={hex && `--brand: #${hex}`} aria-hidden="true">
+  {logo
+    ? <svg viewBox="0 0 24 24" fill="currentColor"><path d={logo.path} /></svg>
+    : <Fragment set:html={symbols[slug] ?? Hash} />}
+</span>

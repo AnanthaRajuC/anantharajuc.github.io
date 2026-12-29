@@ -1,0 +1,248 @@
+---
+import TagIcon from './TagIcon.astro';
+import { formatDate, getTags, readingMinutes, sizedImage, summary, tagSlug, type Post } from '../lib/site';
+
+interface Props {
+  /** All posts, newest first. */
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+// Busiest topics first.
+const tags = (await getTags()).sort((a, b) => b.posts.length - a.posts.length || a.name.localeCompare(b.name));
+
+// The newest post has its own place above this row, so "Latest" starts at the one after.
+// A tag shows all of its posts. The arrows go through them, newest to oldest.
+---
+
+<section class="latest" aria-label="Featured posts">
+  <div class="scroll-row tag-row">
+    <button class="icon-button" type="button" data-scroll="-1" aria-label="Earlier tags">‹</button>
+    <ul class="chips">
+      <li><a href="/" data-tag="" aria-current="true">Latest</a></li>
+      {tags.map((tag) => (
+        <li>
+          <a href={`/tag/${tag.slug}/`} data-tag={tag.slug} data-name={tag.name} data-count={tag.posts.length}>
+            <TagIcon tag={tag.name} />{tag.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <button class="icon-button" type="button" data-scroll="1" aria-label="More tags">›</button>
+  </div>
+
+  <div class="scroll-row cards">
+    <button class="icon-button" type="button" data-scroll="-1" aria-label="Newer posts">‹</button>
+    <ul class="featured">
+    {posts.map((post, i) => {
+      // Covers further along are fetched only when scrolled to.
+      const first = i > 0 && i <= 3;
+      return (
+        <li data-tags={post.data.tags.map(tagSlug).join(' ')} hidden={i === 0}>
+          <a href={`/${post.id}/`}>
+            {post.data.image
+              ? <img src={sizedImage(post.data.image, 800)} alt="" width="800" height="450" loading={first ? undefined : 'lazy'} />
+              : <span class="no-cover" />}
+            <time datetime={post.data.date.toISOString().slice(0, 10)}>
+              {formatDate(post.data.date, { day: 'numeric', month: 'short', year: 'numeric' })}
+              · {readingMinutes(post)} min read
+            </time>
+            <h2>{post.data.title}</h2>
+            <p>{summary(post)}</p>
+          </a>
+        </li>
+      );
+    })}
+    </ul>
+    <button class="icon-button" type="button" data-scroll="1" aria-label="Older posts">›</button>
+  </div>
+  <p class="tag-all" role="status"><a hidden></a></p>
+</section>
+
+<script>
+  // Both rows scroll sideways, with arrows for mice, and the tags drift round by themselves.
+  // Without JavaScript the tags are ordinary links.
+  const section = document.querySelector<HTMLElement>('.latest')!;
+  const posts = section.querySelector<HTMLElement>('.featured')!;
+  const cards = [...posts.querySelectorAll<HTMLElement>(':scope > li')];
+  const row = section.querySelector<HTMLElement>('.tag-row ul')!;
+  const all = section.querySelector<HTMLAnchorElement>('.tag-all a')!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // A second copy of the tags follows the first, so the row can go round without running out.
+  // Keyboards and screen readers only meet the first.
+  const originals = [...row.children] as HTMLElement[];
+  const copies = originals.map((item) => {
+    const copy = item.cloneNode(true) as HTMLElement;
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelector('a')!.tabIndex = -1;
+    return copy;
+  });
+  row.append(...copies);
+  const chips = [...row.querySelectorAll<HTMLAnchorElement>('a[data-tag]')];
+
+  /** Wire the arrows either side of a scrolling list. Returns a function that refreshes them. */
+  const arrows = (list: HTMLElement, after?: () => void) => {
+    const [back, forward] = list.parentElement!.querySelectorAll<HTMLButtonElement>(':scope > [data-scroll]');
+    const update = () => {
+      const end = list.scrollWidth - list.clientWidth;
+      // Hidden but still taking up room, so the cards keep their size from tag to tag.
+      back.style.visibility = forward.style.visibility = end <= 1 ? 'hidden' : '';
+      back.disabled = list.scrollLeft <= 1;
+      forward.disabled = list.scrollLeft >= end - 1;
+      after?.();
+    };
+    for (const button of [back, forward]) {
+      button.addEventListener('click', () => {
+        const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+        // One screenful: the visible width inside the padding, plus the gap to the next item.
+        list.scrollBy({ left: Number(button.dataset.scroll) * (list.clientWidth - 6 + gap), behavior: 'smooth' });
+      });
+    }
+    list.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(list);
+    return update;
+  };
+
+  // Cards scrolled out of sight are skipped by the Tab key and screen readers.
+  const updatePosts = arrows(posts, () => {
+    const view = posts.getBoundingClientRect();
+    for (const card of cards) {
+      const { left, width } = card.getBoundingClientRect();
+      card.inert = left + width / 2 < view.left || left + width / 2 > view.right;
+    }
+  });
+
+  /** How far round one full set of tags is. */
+  const lap = () => copies[0].offsetLeft - originals[0].offsetLeft;
+  const tagRow = row.parentElement!;
+  let pointing = false;
+  let restUntil = 0;
+  const rest = (ms: number) => (restUntil = performance.now() + ms);
+
+  for (const button of tagRow.querySelectorAll<HTMLButtonElement>(':scope > [data-scroll]')) {
+    button.addEventListener('click', () => {
+      const way = Number(button.dataset.scroll);
+      const step = row.clientWidth * 0.8;
+      // Near either end, first hop a whole lap. The two look the same.
+      if (way < 0 && row.scrollLeft < step) row.scrollLeft += lap();
+      else if (way > 0 && row.scrollLeft >= lap()) row.scrollLeft -= lap();
+      row.scrollBy({ left: way * step, behavior: still.matches ? 'auto' : 'smooth' });
+      rest(4000);
+    });
+  }
+  tagRow.addEventListener('pointerenter', (event) => (pointing = event.pointerType === 'mouse'));
+  tagRow.addEventListener('pointerleave', () => (pointing = false));
+  for (const type of ['touchstart', 'touchmove', 'wheel']) tagRow.addEventListener(type, () => rest(3000), { passive: true });
+
+  // Drift along, except while the row is in use or a tag has been picked.
+  let position = 0;
+  let drifting = false;
+  let before = performance.now();
+  const drift = (now: number) => {
+    const seconds = Math.min(0.1, Math.max(0, now - before) / 1000);
+    before = now;
+    const picked = row.querySelector<HTMLElement>('[aria-current]')?.dataset.tag;
+    if (still.matches || pointing || picked || now < restUntil || tagRow.querySelector(':focus-visible')) {
+      drifting = false;
+    } else {
+      // Kept here because the browser rounds scrollLeft.
+      if (!drifting) position = row.scrollLeft;
+      drifting = true;
+      position = (position + 25 * seconds) % lap();
+      row.scrollLeft = position;
+    }
+    requestAnimationFrame(drift);
+  };
+  requestAnimationFrame(drift);
+
+  // Titles differ in length, so hold the row at the height of its tallest card.
+  // Then the tags and the list below stay put from tag to tag.
+  const hold = () => {
+    const hidden = cards.filter((card) => card.hidden);
+    for (const card of hidden) card.hidden = false;
+    posts.style.minHeight = '';
+    posts.style.minHeight = `${posts.offsetHeight}px`;
+    for (const card of hidden) card.hidden = true;
+  };
+  // Card height follows the window's height as well as its width.
+  let size = '';
+  const remeasure = () => {
+    const now = `${posts.clientWidth} ${innerHeight}`;
+    if (now === size) return;
+    size = now;
+    hold();
+  };
+  new ResizeObserver(remeasure).observe(posts);
+  addEventListener('resize', remeasure);
+  document.fonts.ready.then(hold);
+
+  // "Latest" leaves out the newest post, which is already shown above.
+  const matches = (card: HTMLElement, tag: string) =>
+    tag ? card.dataset.tags!.split(' ').includes(tag) : card !== cards[0];
+
+  /** Fetch the covers about to be seen, but don't keep anyone waiting on a slow one. */
+  const covers = (tag: string) => {
+    const images = cards
+      .filter((card) => matches(card, tag))
+      .slice(0, 3)
+      .flatMap((card) => card.querySelector('img') ?? []);
+    const loaded = images.map((image) => {
+      image.loading = 'eager';
+      return image.decode().catch(() => {});
+    });
+    return Promise.race([Promise.all(loaded), new Promise((resolve) => setTimeout(resolve, 600))]);
+  };
+
+  const select = (chip: HTMLAnchorElement) => {
+    for (const other of chips) other.toggleAttribute('aria-current', other.dataset.tag === chip.dataset.tag);
+  };
+
+  const show = (chip: HTMLAnchorElement) => {
+    const tag = chip.dataset.tag!;
+    for (const card of cards) card.hidden = !matches(card, tag);
+    posts.scrollLeft = 0;
+    updatePosts();
+    select(chip);
+
+    // A link to the whole list, when there is more than one screenful.
+    const total = Number(chip.dataset.count ?? 0);
+    all.hidden = total <= 3;
+    all.href = `${chip.href}${total > 5 ? '#all' : ''}`;
+    all.textContent = `All ${total} ${chip.dataset.name} posts →`;
+
+    // Remember the choice, so Back from a post shows the same cards.
+    history.replaceState(null, '', tag ? `?tag=${tag}` : location.pathname);
+  };
+
+  // Fade the old cards out, swap them, and fade the new ones in.
+  let latest = 0;
+  const change = async (chip: HTMLAnchorElement) => {
+    const click = ++latest;
+    select(chip); // the chip answers at once
+    const ready = covers(chip.dataset.tag!);
+    if (!still.matches) {
+      section.classList.add('changing');
+      await new Promise((resolve) => setTimeout(resolve, 160));
+    }
+    await ready;
+    if (click !== latest) return; // another tag was picked meanwhile
+    show(chip);
+    section.classList.remove('changing');
+  };
+
+  for (const chip of chips) {
+    chip.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      change(chip);
+    });
+  }
+
+  const wanted = new URLSearchParams(location.search).get('tag');
+  const chip = wanted && chips.find((c) => c.dataset.tag === wanted);
+  if (chip) {
+    show(chip);
+    row.scrollLeft = chip.offsetLeft - row.clientWidth / 2;
+  }
+</script>

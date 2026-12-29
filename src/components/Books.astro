@@ -1,0 +1,101 @@
+---
+import { CLOTHS, SHELVES } from '../lib/books';
+import type { Post } from '../lib/site';
+
+interface Props {
+  books: NonNullable<Post['data']['books']>;
+}
+
+const { books } = Astro.props;
+const favourites = books.filter((book) => book.favourite);
+const shelves = SHELVES.map(([id, name]) => ({ id, name, books: books.filter((book) => book.shelf === id) })).filter(
+  (shelf) => shelf.books.length,
+);
+const chips = [
+  { id: 'all', name: 'All', count: books.length },
+  { id: 'fav', name: 'Favourites', count: favourites.length },
+  ...shelves.map((shelf) => ({ id: shelf.id, name: shelf.name, count: shelf.books.length })),
+];
+const words = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+---
+
+{favourites.length > 0 && (
+  <h5 id="start-with">Start with these {words[favourites.length] ?? favourites.length}</h5>
+  <p>The ones I’d hand to a friend.</p>
+  <div class="favourites">
+    {favourites.map((book, i) => (
+      <article>
+        <div class={`cover cloth-${book.cloth ?? CLOTHS[i % CLOTHS.length]}`} aria-hidden="true">{book.title.split(':')[0]}</div>
+        <div>
+          <p class="title">{book.title.split(':')[0]}</p>
+          <p class="by">{book.author}</p>
+          {book.note && <p>{book.note}</p>}
+        </div>
+      </article>
+    ))}
+  </div>
+)}
+
+<div class="every-book">
+  <h5 id="every-book">Every book</h5>
+  <div class="filters" role="group" aria-label="Filter by shelf" hidden>
+    {chips.map((chip) => (
+      <button type="button" data-pick={chip.id} aria-pressed={chip.id === 'all' ? 'true' : 'false'}>
+        {chip.name} {chip.count}
+      </button>
+    ))}
+  </div>
+
+  {shelves.map((shelf) => (
+    <div class="shelf">
+      <h6 id={`shelf-${shelf.id}`}>{shelf.name}</h6>
+      <ul>
+        {shelf.books.map((book) => (
+          <li data-shelf={book.shelf} data-fav={book.favourite ? '' : undefined}>
+            <div class="what">
+              <div>{book.title}</div>
+              {book.verdict && <div class="by">{book.verdict}</div>}
+            </div>
+            <div class="who">
+              {book.author}
+              {book.favourite && <span class="mark">Favourite</span>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>
+
+<h5 id="resources">Resources</h5>
+<table>
+  <thead>
+    <tr><th>Name</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><a href="https://bookauthority.org/">Book Authority</a></td><td>Book recommendations by thought leaders.</td></tr>
+    <tr><td><a href="https://www.goodreads.com/">Good Reads</a></td><td>Site for readers and book recommendations.</td></tr>
+    <tr><td><a href="https://calibre-ebook.com/">Calibre</a></td><td>E-book management.</td></tr>
+  </tbody>
+</table>
+
+<script>
+  // Picking a shelf lists only its books.
+  const list = document.querySelector<HTMLElement>('.every-book');
+  if (list) {
+    const filters = list.querySelector<HTMLElement>('.filters')!;
+    const buttons = [...filters.querySelectorAll('button')];
+    const rows = [...list.querySelectorAll<HTMLElement>('.shelf li')];
+    const shelves = [...list.querySelectorAll<HTMLElement>('.shelf')];
+    filters.hidden = false;
+
+    const show = (pick: string) => {
+      for (const row of rows) {
+        row.hidden = !(pick === 'all' || (pick === 'fav' ? row.dataset.fav !== undefined : row.dataset.shelf === pick));
+      }
+      for (const shelf of shelves) shelf.hidden = !shelf.querySelector('li:not([hidden])');
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.pick === pick));
+    };
+    for (const button of buttons) button.addEventListener('click', () => show(button.dataset.pick!));
+  }
+</script>

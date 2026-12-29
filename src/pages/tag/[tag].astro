@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import Story from '../../components/Story.astro';
+import TagIcon from '../../components/TagIcon.astro';
+import TagRail from '../../components/TagRail.astro';
+import { getTags } from '../../lib/site';
+
+export async function getStaticPaths() {
+  return (await getTags()).map((tag) => ({ params: { tag: tag.slug }, props: { tag } }));
+}
+
+const { tag } = Astro.props;
+// The newest five: one large, then up to two columns of two. The rest are under "See all".
+const [lead, ...others] = tag.posts.slice(0, 5);
+const split = others.length > 2 ? 2 : 1;
+const columns = [others.slice(0, split), others.slice(split)].filter((column) => column.length);
+const more = tag.posts.length > 5;
+---
+
+<Base title={tag.name} description={`Posts tagged ${tag.name}.`}>
+  <div class="with-rail">
+    <TagRail current={tag.slug} />
+    <div>
+      <div class="tag-view">
+        <a class="back" href="/tags/">← All tags</a>
+        <header class="section-head">
+          <h1><TagIcon tag={tag.name} />{tag.name}</h1>
+          <span class="rule"></span>
+          {more && <a class="see-all" href="#all">See all {tag.posts.length} ›</a>}
+        </header>
+
+        <div class:list={['stories', `beside-${columns.length}`]}>
+          <Story post={lead} lead />
+          {columns.map((column) => (
+            <div class="column">
+              {column.map((post) => <Story post={post} />)}
+            </div>
+          ))}
+        </div>
+
+        {more && (
+          <section id="all" class="every-post">
+            <h2>All {tag.posts.length} posts</h2>
+            <PostList posts={tag.posts} />
+          </section>
+        )}
+      </div>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,54 @@
+---
+import { formatDate, sizedImage, summary, type Post } from '../lib/site';
+
+interface Props {
+  posts: Post[];
+  /** Larger rows, each with its cover image, as on the home page. */
+  thumbnails?: boolean;
+}
+
+const { posts: all, thumbnails = false } = Astro.props;
+
+const years = new Map<number, Post[]>();
+for (const post of all) {
+  const year = post.data.date.getUTCFullYear();
+  years.set(year, [...(years.get(year) ?? []), post]);
+}
+---
+
+{[...years].map(([year, posts]) => (
+  <section class="year" id={`y${year}`}>
+    {/* The dates in the larger rows carry the year, so the heading is only read out. */}
+    <h2 class:list={{ 'visually-hidden': thumbnails }}>{year}</h2>
+    <ul>
+      {posts.map((post) => {
+        const text = summary(post);
+        return (
+          <li>
+            <time datetime={post.data.date.toISOString().slice(0, 10)}>
+              {thumbnails ? (
+                <>
+                  <span>{post.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' })}</span>
+                  <span>{year}</span>
+                </>
+              ) : (
+                formatDate(post.data.date, { day: '2-digit', month: 'short' })
+              )}
+            </time>
+            <div>
+              <a href={`/${post.id}/`}>{post.data.title}</a>
+              <p>{text}</p>
+              <span class="tags">{post.data.tags.join(' · ')}</span>
+            </div>
+            {thumbnails && post.data.image && (
+              // The title already links to the post, so keyboards and screen readers skip this.
+              <a class="thumb" href={`/${post.id}/`} tabindex="-1" aria-hidden="true">
+                <img src={sizedImage(post.data.image, 400)} alt="" width="400" height="264" loading="lazy" />
+              </a>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+))}

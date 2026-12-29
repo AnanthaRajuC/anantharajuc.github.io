@@ -1,0 +1,125 @@
+---
+import { getCollection, render } from 'astro:content';
+import Rail from '../components/Rail.astro';
+import Base from '../layouts/Base.astro';
+import Toc from '../components/Toc.astro';
+import CopyCode from '../components/CopyCode.astro';
+import Banner from '../components/Banner.astro';
+import Books from '../components/Books.astro';
+import Share from '../components/Share.astro';
+import { SHELVES } from '../lib/books';
+import { formatDate, getAllPosts, getPosts, getTags, isArchived, readingMinutes, relatedPosts, SITE, tagSlug, type Post } from '../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const everything = await getAllPosts();
+  // These pages have their own templates.
+  const own = ['contact', 'projects'];
+  const pages = await getCollection('pages', ({ id }) => !own.includes(id));
+  return [
+    ...everything.map((post) => ({
+      params: { slug: post.id },
+      props: { entry: post, related: relatedPosts(post, posts) },
+    })),
+    ...pages.map((page) => ({ params: { slug: page.id }, props: { entry: page } })),
+  ];
+}
+
+const { entry, related = [] } = Astro.props;
+const { Content, headings: written } = await render(entry);
+const books = entry.collection === 'posts' ? entry.data.books : undefined;
+// Sections drawn from the book list are not headings in the Markdown, so add them.
+const headings = [...written];
+if (books) {
+  headings.push(
+    { depth: 5, slug: 'start-with', text: 'Start with these six' },
+    { depth: 5, slug: 'every-book', text: 'Every book' },
+    ...SHELVES.map(([id, name]) => ({ depth: 6, slug: `shelf-${id}`, text: name })),
+    { depth: 5, slug: 'resources', text: 'Resources' },
+  );
+}
+// A contents list is only useful when there is somewhere to jump to.
+const toc = entry.collection === 'posts' && headings.length > 1;
+// Other pages list their sections in the rail instead.
+const sections = entry.collection === 'pages' ? headings.filter((heading) => heading.depth === 2) : [];
+const post = entry.collection === 'posts' ? entry.data : undefined;
+const minutes = entry.collection === 'posts' ? readingMinutes(entry as Post) : 0;
+const updated = post?.updated && post.updated > post.date ? post.updated : undefined;
+const day = (date: Date) => formatDate(date, { day: 'numeric', month: 'long', year: 'numeric' });
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const archived = entry.collection === 'posts' && isArchived(entry as Post);
+// A tag used only by archived posts has no page of its own.
+const topics = new Set((await getTags()).map((tag) => tag.slug));
+const jsonLd = post && {
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.description,
+  image: post.image && new URL(post.image, Astro.site).href,
+  datePublished: post.date.toISOString(),
+  dateModified: (updated ?? post.date).toISOString(),
+  author: { '@type': 'Person', name: SITE.title, url: new URL('/about/', Astro.site).href },
+  keywords: post.tags.join(', '),
+  url,
+  mainEntityOfPage: url,
+};
+---
+
+<Base
+  title={entry.data.title}
+  description={entry.data.description}
+  image={post?.image}
+  type={post ? 'article' : 'website'}
+  sidebar={!!post}
+  jsonLd={jsonLd}
+  published={post?.date}
+  modified={updated}
+>
+  {post?.image && <Banner image={post.image} credit={post.imageCredit} />}
+  {toc && <Toc headings={headings} />}
+  <CopyCode />
+  {sections.length > 0 && <Rail label="Sections" items={sections.map(({ slug, text }) => ({ id: slug, name: text }))} />}
+  <div class:list={['content', { page: !post }]}>
+    <article data-minutes={post ? minutes : undefined}>
+      <header class="post-header">
+        <h1>{entry.data.title}</h1>
+        {post && (
+          <p class="meta">
+            <time datetime={post.date.toISOString().slice(0, 10)}>{day(post.date)}</time>
+            <span>{minutes} min read</span>
+            {updated && <span>Updated <time datetime={updated.toISOString().slice(0, 10)}>{day(updated)}</time></span>}
+          </p>
+        )}
+        {post && post.tags.length > 0 && (
+          <p class="meta post-tags">
+            {post.tags.map((tag) =>
+              topics.has(tagSlug(tag)) ? <a href={`/tag/${tagSlug(tag)}/`}>{tag}</a> : <span>{tag}</span>,
+            )}
+          </p>
+        )}
+        {archived && (
+          <p class="archived-note">
+            This post is in the <a href="/archive/">archive</a> and may be out of date.
+          </p>
+        )}
+      </header>
+      <div class="prose">
+        <Content />
+        {books && <Books books={books} />}
+      </div>
+    </article>
+    {post && <Share title={post.title} />}
+    {related.length > 0 && (
+      <section class="related">
+        <h2>Related articles</h2>
+        <ul>
+          {related.map((item: Post) => (
+            <li>
+              <a href={`/${item.id}/`}>{item.data.title}</a>
+              <span>{day(item.data.date)} · {readingMinutes(item)} min read</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+</Base>

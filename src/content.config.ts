@@ -1,0 +1,93 @@
+import { existsSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
+import { defineCollection } from 'astro:content';
+import { glob, type Loader } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { CLOTHS } from './lib/books';
+
+// The file name is the URL, kept exactly as written (including capitals).
+const markdown = (base: string, pattern = '*.md') =>
+  glob({ base, pattern, generateId: ({ entry }) => entry.replace(/^archive\//, '').replace(/\.md$/, '') });
+
+/**
+ * Under `npm run dev`, a post moved into or out of archive/ is dropped, because both
+ * places share its id. Once the old file has gone, have the new one read again.
+ */
+const movable = (loader: Loader): Loader => ({
+  ...loader,
+  async load(context) {
+    await loader.load(context);
+    context.watcher?.on('unlink', (path) => {
+      const folder = dirname(path);
+      const other = join(basename(folder) === 'archive' ? dirname(folder) : join(folder, 'archive'), basename(path));
+      setTimeout(() => existsSync(other) && context.watcher!.emit('change', other), 200);
+    });
+  },
+});
+
+const posts = defineCollection({
+  // Posts moved into archive/ keep their URL.
+  loader: movable(markdown('./src/content/posts', '{*.md,archive/*.md}')),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    description: z.string().optional(),
+    tags: z.array(z.string()).default([]),
+    image: z.string().optional(),
+    imageCredit: z.object({ name: z.string(), url: z.string() }).optional(),
+    draft: z.boolean().default(false),
+    // Used by the Bookshelf post (src/components/Books.astro).
+    books: z
+      .array(
+        z.object({
+          title: z.string(),
+          author: z.string(),
+          shelf: z.enum(['tech', 'biz', 'lives', 'fiction', 'sci']),
+          cloth: z.enum(CLOTHS).optional(),
+          favourite: z.boolean().default(false),
+          verdict: z.string().optional(),
+          note: z.string().optional(),
+        }),
+      )
+      .optional(),
+  }),
+});
+
+const pages = defineCollection({
+  loader: markdown('./src/content/pages'),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional(),
+    projects: z
+      .array(
+        z.object({
+          name: z.string(),
+          text: z.string(),
+          kind: z.string().optional(),
+          icon: z.enum(['gateway', 'spring', 'pipeline', 'crop']).optional(),
+          stats: z.string().optional(),
+          flow: z.array(z.string()).optional(),
+          install: z.string().optional(),
+          points: z.array(z.string()).optional(),
+          stack: z.array(z.string()).optional(),
+          links: z.array(z.object({ label: z.string(), url: z.string() })).optional(),
+        }),
+      )
+      .optional(),
+    // Used by the Contact page (src/pages/contact.astro).
+    ways: z
+      .array(
+        z.object({
+          icon: z.enum(['bug', 'post', 'together']),
+          name: z.string(),
+          text: z.string(),
+          subject: z.string().optional(),
+          links: z.array(z.object({ label: z.string(), url: z.string() })),
+        }),
+      )
+      .optional(),
+  }),
+});
+
+export const collections = { posts, pages };

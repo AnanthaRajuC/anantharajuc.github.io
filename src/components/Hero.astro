@@ -1,0 +1,33 @@
+---
+import { formatDate, readingMinutes, sizedImage, summary, tagSlug, type Post } from '../lib/site';
+
+interface Props {
+  /** The newest post, shown on its own at the top of the home page. */
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { title, date, image, tags } = post.data;
+const url = `/${post.id}/`;
+---
+
+<section class="hero" aria-label="Latest post">
+  {image && (
+    // The title links to the same place, so keyboards and screen readers skip this.
+    <a class="hero-cover" href={url} tabindex="-1" aria-hidden="true">
+      <img src={sizedImage(image, 1100)} alt="" width="1100" height="619" fetchpriority="high" />
+    </a>
+  )}
+  <div class="hero-text">
+    <p class="hero-label">
+      <span>Latest post</span>
+      {tags[0] && <a href={`/tag/${tagSlug(tags[0])}/`}>{tags[0]}</a>}
+    </p>
+    <h2><a href={url}>{title}</a></h2>
+    <p class="hero-summary">{summary(post)}</p>
+    <p class="hero-meta">
+      <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, { day: 'numeric', month: 'short', year: 'numeric' })}</time>
+      <span>{readingMinutes(post)} min read</span>
+    </p>
+  </div>
+</section>

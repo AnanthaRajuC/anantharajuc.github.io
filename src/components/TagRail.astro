@@ -1,0 +1,25 @@
+---
+import { getTags } from '../lib/site';
+
+interface Props {
+  /** Slug of the tag being read. Left out on the overview of all tags. */
+  current?: string;
+}
+
+const { current } = Astro.props;
+const tags = (await getTags()).sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<nav class="rail tag-rail" aria-label="Topics">
+  <a href="/tags/" aria-current={current ? undefined : 'page'}><span>All tags</span></a>
+  {tags.map((tag) => (
+    <a href={`/tag/${tag.slug}/`} aria-current={tag.slug === current ? 'page' : undefined}><span>{tag.name}</span></a>
+  ))}
+</nav>
+
+<script>
+  // On short windows the rail scrolls by itself, so bring the current tag into its view.
+  const rail = document.querySelector<HTMLElement>('.tag-rail')!;
+  const current = rail.querySelector<HTMLElement>('[aria-current]');
+  if (current) rail.scrollTop = current.offsetTop - rail.offsetTop - rail.clientHeight / 2;
+</script>

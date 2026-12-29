@@ -1,0 +1,70 @@
+---
+interface Props {
+  /** What the rail lists, for screen readers. */
+  label: string;
+  /** The parts of the page, in order: the id to jump to and the word shown. */
+  items: { id: string; name: string }[];
+  /** Show the rail only while this element is beside it. */
+  beside?: string;
+}
+
+const { label, items, beside } = Astro.props;
+---
+
+<nav class:list={['rail', { hide: beside }]} aria-label={label} data-beside={beside}>
+  <a href="#top"><span>Start</span></a>
+  {items.map((item) => <a href={`#${item.id}`}><span>{item.name}</span></a>)}
+</nav>
+
+<script>
+  // Marks the part of the page you are reading.
+  const rail = document.querySelector<HTMLElement>('.rail')!;
+  const links = [...rail.querySelectorAll('a')];
+  const parts = links.slice(1).map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))!);
+  const beside = rail.dataset.beside ? document.querySelector<HTMLElement>(rail.dataset.beside) : null;
+  let chosen: HTMLAnchorElement | undefined;
+
+  const update = () => {
+    if (beside) {
+      const box = rail.getBoundingClientRect();
+      const around = beside.getBoundingClientRect();
+      rail.classList.toggle('hide', around.top > box.top || around.bottom < box.bottom);
+    }
+
+    // Each part takes over as it nears the top. Those too close to the end of the page
+    // ever to get there share out the last stretch of scrolling.
+    const header = document.querySelector<HTMLElement>('.site-header')!.offsetHeight;
+    const end = document.documentElement.scrollHeight - innerHeight;
+    const starts = parts.map((part) => part.getBoundingClientRect().top + scrollY - header - 80);
+    const first = starts.findIndex((start) => start > end);
+    if (first >= 0) {
+      const from = Math.max(0, starts[first - 1] ?? 0);
+      for (let i = first; i < starts.length; i++) starts[i] = from + ((end - from) * (i - first + 1)) / (starts.length - first);
+    }
+    const index = end < 1 ? -1 : starts.findLastIndex((start) => scrollY >= start - 1);
+    const current = chosen ?? links[index + 1];
+    for (const link of links) link.toggleAttribute('aria-current', link === current);
+  };
+
+  // A part you click stays marked until you scroll yourself.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const link of links) {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      chosen = link;
+      // Glide there. "#top" is the page itself.
+      const target = link.hash === '#top' ? document.body : document.getElementById(decodeURIComponent(link.hash.slice(1)))!;
+      target.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
+      update();
+    });
+  }
+  for (const type of ['wheel', 'touchstart', 'keydown', 'mousedown']) {
+    addEventListener(type, (event) => {
+      if (!(event.target instanceof Node && rail.contains(event.target))) chosen = undefined;
+    }, { passive: true });
+  }
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+</script>
