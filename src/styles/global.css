@@ -478,6 +478,34 @@ body:has(.share-dialog[open]) { overflow: hidden; }
 .prose :not(pre) > code { color: var(--code-ink); }
 .prose a code { color: inherit; }
 
+/* Posts: give a long read some landmarks. Pages such as About are left plain. */
+article[data-minutes] .prose > p:first-child:not([class]) { font-size: 1.3em; line-height: 1.55; }
+article[data-minutes] .prose h2 { margin: 4rem 0 1.1rem; font-size: 1.75rem; }
+article[data-minutes] .prose h2::before { content: ''; display: block; width: 2.5rem; height: 3px; margin-bottom: 1rem; border-radius: 2px; background: var(--accent); }
+article[data-minutes] .prose > h2:first-child { margin-top: 0; }
+article[data-minutes] .prose li::marker { color: var(--accent); }
+
+.prose .finding { margin: 1rem 0; padding: 1.1rem 1.35rem; border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 8px; background: var(--code-bg); }
+.prose .finding > strong:first-child { display: block; margin-bottom: 0.3rem; font: 700 1.0625rem/1.4 var(--sans); }
+.prose .finding :not(pre) > code { background: var(--bg); }
+.prose .takeaway { margin: 2.5rem 0; padding: 0.25rem 0 0.25rem 1.5rem; border-left: 4px solid var(--accent); font-size: 1.4em; line-height: 1.45; text-wrap: balance; }
+
+.prose .checklist { margin: 1.5rem 0; padding: 0; list-style: none; counter-reset: check; }
+.prose .checklist li { position: relative; margin: 0.6rem 0; padding: 0.85rem 1.1rem 0.85rem 3.9rem; border: 1px solid var(--rule); border-radius: 8px; counter-increment: check; }
+.prose .checklist li::before { content: counter(check); position: absolute; left: 1rem; top: 0.95rem; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--accent); color: var(--bg); font: 700 0.875rem var(--sans); }
+
+article[data-minutes] .prose p:has(> img:only-child) { margin: 2rem 0; text-align: center; }
+article[data-minutes] .prose p > img:only-child[src^='/content/images/'] { border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.35); }
+/* Wide windows have a blank column on the right; let pictures use some of it. */
+@media (min-width: 80rem) {
+  article[data-minutes] .prose > p:has(> img:only-child) { margin-inline: -2.5rem; }
+}
+
+article[data-minutes] .prose table:not(.gist *) { margin: 2rem 0; font-variant-numeric: tabular-nums; box-shadow: 0 10px 30px -22px rgb(0 0 0 / 0.4); }
+article[data-minutes] .prose :is(th, td):not(.gist *) { padding: 0.7rem 1.1rem; }
+article[data-minutes] .prose th:not(.gist *) { border-bottom: 2px solid var(--accent); }
+article[data-minutes] .prose tbody tr:nth-child(even):not(.gist *) { background: color-mix(in srgb, var(--code-bg) 55%, transparent); }
+
 /* Code blocks: a dark panel with a language label and copy button */
 .code { margin: 1.5rem 0; border: 1px solid #30363d; border-radius: 8px; overflow: hidden; background: #0d1117; }
 .code figcaption { display: flex; justify-content: space-between; align-items: center; min-height: 2.25rem; padding: 0 0.5rem 0 1.15rem; border-bottom: 1px solid #30363d; background: #161b22; color: #9da7b3; font: 600 0.75rem var(--sans); }

@@ -63,3 +63,41 @@ export const httpBadges = {
     },
   ],
 };
+
+const isLeadIn = (node) => node?.type === 'element' && node.tagName === 'strong';
+
+/**
+ * Picks out what a writer already stresses in bold, so it can be styled:
+ * a paragraph opening with a bold sentence (a finding), a paragraph that is one
+ * bold sentence (a takeaway), and a numbered list of bold questions (a checklist).
+ */
+export const emphasis = {
+  name: 'emphasis',
+  element: [
+    {
+      filter: ['p'],
+      visit(node, ctx) {
+        const [first] = node.children;
+        if (!isLeadIn(first)) return;
+        // Bold lines ending in a colon or starting with a number are used as headings; leave them.
+        const lead = ctx.textContent(first).trim();
+        // A space before the full stop means a command, as in `docker build .`.
+        if (!/\S[.?]$/.test(lead) || /^\d/.test(lead)) return;
+        const rest = ctx.textContent(node).trim().length - lead.length;
+        if (rest > 60) ctx.setProperty(node, 'className', ['finding']);
+        else if (rest === 0 && lead.length > 40) ctx.setProperty(node, 'className', ['takeaway']);
+      },
+    },
+    {
+      filter: ['ol'],
+      visit(node, ctx) {
+        const items = node.children.filter((child) => child.type === 'element');
+        const asks = (item) => {
+          const [first] = item.children;
+          return isLeadIn(first) && ctx.textContent(item).includes('?');
+        };
+        if (items.length > 2 && items.every(asks)) ctx.setProperty(node, 'className', ['checklist']);
+      },
+    },
+  ],
+};
