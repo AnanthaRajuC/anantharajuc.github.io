@@ -3,8 +3,8 @@ title: "Moving a hot path from Python to Rust without changing behaviour"
 date: 2026-12-06
 description: "Putting a Rust data plane in front of a Python server without changing its answers: forward when in doubt, keep security rules in one place, and compare."
 tags: ["Python", "Rust"]
-image: "https://images.unsplash.com/photo-1633419983774-c140f6f425b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDI5fHxidWxsZXQlMjB0cmFpbnxlbnwwfHx8fDE2NTAxMjA2ODU&ixlib=rb-1.2.1&q=80&w=2000"
-imageCredit: {"name": "logojackmowo Yao", "url": "https://unsplash.com/@logojackmowo?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
+image: "https://images.unsplash.com/photo-1713244433542-4c6205d09d97?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=2000"
+imageCredit: {"name": "Feodor Chistyakov", "url": "https://unsplash.com/@feodorchistyakov"}
 ---
 
 I maintain [QueryAPIGate](https://github.com/AnanthaRajuC/QueryAPIGate), a gateway that turns saved SQL into REST

@@ -3,8 +3,8 @@ title: "Storing 250 million audit records"
 date: 2026-11-04
 description: "When recording API calls couldn’t keep up, I added an optional ClickHouse store for run records. The table design, the reads that failed, and how to plan for deletion."
 tags: ["ClickHouse", "Data"]
-image: "https://images.unsplash.com/photo-1494264274944-1ba7d9b73135?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDR8fGNvbnRyb2x8ZW58MHx8fHwxNjQ2NjI2MzE1&ixlib=rb-1.2.1&q=80&w=2000"
-imageCredit: {"name": "Chris Leipelt", "url": "https://unsplash.com/@cleipelt?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
+image: "https://images.unsplash.com/photo-1762627105132-f6ed848a23bf?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=2000"
+imageCredit: {"name": "Luke Caunt", "url": "https://unsplash.com/@lukec1778"}
 ---
 
 I maintain [QueryAPIGate](https://github.com/AnanthaRajuC/QueryAPIGate), a gateway that turns saved SQL into REST

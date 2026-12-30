@@ -3,8 +3,8 @@ title: "Superset reports from a REST API"
 date: 2026-12-15
 description: "Charts, dashboards and emailed reports in Apache Superset from published APIs only, using DuckDB in the middle, plus the traps that give wrong totals."
 tags: ["Data", "PostgreSQL"]
-image: "https://images.unsplash.com/photo-1593806967876-4ad6cd0c5759?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDF8fG1hbmRhbGF8ZW58MHx8fHwxNjY4MzQ4Nzk1&ixlib=rb-4.0.3&q=80&w=2000"
-imageCredit: {"name": "Swati H. Das", "url": "https://unsplash.com/@swat_creations?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
+image: "https://images.unsplash.com/photo-1762427354397-854a52e0ded7?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=2000"
+imageCredit: {"name": "Cht Gsml", "url": "https://unsplash.com/@karepesinde"}
 ---
 
 I maintain [QueryAPIGate](https://github.com/AnanthaRajuC/QueryAPIGate), a gateway that turns saved SQL into REST
