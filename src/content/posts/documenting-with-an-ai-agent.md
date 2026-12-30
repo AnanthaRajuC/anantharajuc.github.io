@@ -3,8 +3,8 @@ title: "Documenting an inherited estate with an AI agent"
 date: 2026-12-30
 description: "What it’s genuinely good at, and where it needs a leash."
 tags: ["Tools"]
-image: "https://images.unsplash.com/photo-1602086232396-bdff9b31bc7d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDI1fHxleGNhdmF0aW9ufGVufDB8fHx8MTY0Njk2NTkxOA&ixlib=rb-1.2.1&q=80&w=2000"
-imageCredit: {"name": "Alexander Schimmeck", "url": "https://unsplash.com/@alschim?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
+image: "https://images.unsplash.com/photo-1702753390015-d4abffb87306?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=2000"
+imageCredit: {"name": "Afonso Azevedo Neves", "url": "https://unsplash.com/@ofotografoportugues"}
 ---
 
 Most writing about coding agents is either marketing or dismissal. This is neither: it's an account of using one for several months on a specific, unglamorous job — documenting an infrastructure estate that nobody had ever documented, which one person operates, and for which no handover exists.

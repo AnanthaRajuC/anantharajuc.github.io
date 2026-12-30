@@ -3,8 +3,8 @@ title: "Deploying without a registry"
 date: 2026-12-17
 description: "How to get container images onto hosts that cannot reach the internet — and how to work out that egress is what you’re missing."
 tags: ["Docker", "Linux"]
-image: "https://images.unsplash.com/photo-1601631547344-1b6948ea55c2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDE2fHxsb2FkaW5nfGVufDB8fHx8MTY0Njc0NDgyMw&ixlib=rb-1.2.1&q=80&w=2000"
-imageCredit: {"name": "Bernd Dittrich", "url": "https://unsplash.com/@hdbernd?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
+image: "https://images.unsplash.com/photo-1759272840538-ae4b07214c71?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=2000"
+imageCredit: {"name": "Haris Illahi", "url": "https://unsplash.com/@harisillahi"}
 ---
 
 A deployment I did recently started as a routine version bump and turned into an afternoon of network forensics, two self-inflicted outages, and a `docker save | ssh | docker load` pipeline. The useful part was not the deployment. It was discovering that a fleet I had been pulling images to for months had quietly lost its outbound internet, and that nothing in the stack was built to notice.

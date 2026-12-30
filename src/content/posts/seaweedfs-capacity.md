@@ -3,8 +3,8 @@ title: "SeaweedFS capacity is not a disk-usage problem"
 date: 2026-12-18
 description: "Why df tells you almost nothing about whether your object store can still accept a write."
 tags: ["Data", "Linux"]
-image: "https://images.unsplash.com/photo-1634735717992-9359fb05f916?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDN8fHNpbG98ZW58MHx8fHwxNjYwNDY2NDgw&ixlib=rb-1.2.1&q=80&w=2000"
-imageCredit: {"name": "David Ireland", "url": "https://unsplash.com/@davidirelandmagnetic?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
+image: "https://images.unsplash.com/photo-1745917784526-fbad88531db1?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=2000"
+imageCredit: {"name": "Erick Morales Oyola", "url": "https://unsplash.com/@ejmoralesoyola"}
 ---
 
 SeaweedFS is an excellent fit for a particular shape of workload: millions of small objects, written once, read occasionally, with an S3 interface in front. It is also unusual enough in its capacity model that the instincts you bring from a filesystem or from S3 will mislead you — in a specific direction, and usually at the worst moment.

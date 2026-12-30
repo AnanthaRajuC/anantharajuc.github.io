@@ -3,8 +3,8 @@ title: "Shipping a release people can verify, from a one-person project"
 date: 2026-12-16
 description: "Tag checks, no stored publishing tokens, signatures, provenance and pinned builds: how a one-person project can ship releases that users can check."
 tags: ["CI/CD", "GitHub", "Docker"]
-image: "https://images.unsplash.com/photo-1605745341112-85968b19335b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDF8fGRvY2tlcnxlbnwwfHx8fDE2NDY1NzQxODE&ixlib=rb-1.2.1&q=80&w=2000"
-imageCredit: {"name": "Ian Taylor", "url": "https://unsplash.com/@carrier_lost?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
+image: "https://images.unsplash.com/photo-1609089792638-46f7c2743060?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=2000"
+imageCredit: {"name": "Paolo Chiabrando", "url": "https://unsplash.com/@chiabra"}
 ---
 
 I maintain [QueryAPIGate](https://github.com/AnanthaRajuC/QueryAPIGate), a gateway that turns saved SQL into REST
