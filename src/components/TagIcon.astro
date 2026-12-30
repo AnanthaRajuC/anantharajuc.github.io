@@ -2,7 +2,7 @@
 // Product logos where one exists, a matching symbol otherwise.
 import {
   siApachekafka, siApachemaven, siClickhouse, siDocker, siGit, siGithub, siLinux,
-  siMongodb, siMysql, siPostgresql, siPython, siSpringboot,
+  siMongodb, siMysql, siPostgresql, siPython, siRust, siSpringboot,
 } from 'simple-icons';
 import {
   AppWindow, ChartColumn, Cloud, Coffee, Database, Hash, Infinity, Layers, List, Monitor,
@@ -26,6 +26,7 @@ const logos = {
   mysql: siMysql,
   postgresql: siPostgresql,
   python: siPython,
+  rust: siRust,
   'spring-boot': siSpringboot,
 };
 
@@ -51,7 +52,9 @@ const symbols: Record<string, string> = {
 const slug = tagSlug(Astro.props.tag);
 const logo = logos[slug as keyof typeof logos];
 // Java's logo is close to the Linux penguin at this size, so it uses a coffee cup.
-const hex = logo?.hex ?? (slug === 'java' ? 'E76F00' : undefined);
+// Rust's logo is black, which would vanish on the dark theme, so it is tinted.
+const tints: Record<string, string> = { java: 'E76F00', rust: 'CE412B' };
+const hex = tints[slug] ?? logo?.hex;
 ---
 
 <span class="tag-icon" style={hex && `--brand: #${hex}`} aria-hidden="true">
