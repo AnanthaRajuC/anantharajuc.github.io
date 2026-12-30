@@ -631,7 +631,7 @@ html:has(.search[open]) { overflow: hidden; }
 /* On the tag screens the rail has its own column, and stays in view as the page scrolls. */
 /* The rows close up to suit the window's height, so the whole list shows without
    scrolling. About 38 rows fit in the space under the header. */
-.tag-rail { --row: clamp(0.8rem, calc((100dvh - var(--header) - 3.5rem) / 38), 1.45rem); position: sticky; top: calc(var(--header) + 1.5rem); left: auto; transform: none; align-self: start; align-content: start; max-height: calc(100dvh - var(--header) - 3rem); overflow-y: auto; scrollbar-width: thin; gap: 0; padding: 0.25rem 0; letter-spacing: 0.08em; }
+.tag-rail { --row: clamp(0.8rem, calc((100dvh - var(--header) - 3.5rem) / 39), 1.45rem); position: sticky; top: calc(var(--header) + 1.5rem); left: auto; transform: none; align-self: start; align-content: start; max-height: calc(100dvh - var(--header) - 3rem); overflow-y: auto; scrollbar-width: thin; gap: 0; padding: 0.25rem 0; letter-spacing: 0.08em; }
 .tag-rail a, .tag-rail p { line-height: var(--row); }
 /* The subject each run of tags belongs to. */
 .tag-rail p { margin: calc(var(--row) * 0.35) 0 0; color: var(--text); font-weight: 700; }

@@ -5,7 +5,7 @@
 export const CATEGORIES: { name: string; tags: string[] }[] = [
   { name: 'Data Engineering', tags: ['Apache Kafka', 'Change Data Capture', 'dbt', 'Dagster', 'Data', 'Python'] },
   { name: 'Databases', tags: ['MySQL', 'PostgreSQL', 'ClickHouse', 'MongoDB', 'Database'] },
-  { name: 'Backend Development', tags: ['Java', 'Spring Boot', 'Apache Maven'] },
+  { name: 'Backend Development', tags: ['Java', 'Spring Boot', 'Apache Maven', 'Rust'] },
   { name: 'DevOps & Cloud', tags: ['Docker', 'CI/CD', 'AWS', 'Heroku'] },
   { name: 'Developer Productivity', tags: ['Git', 'GitHub', 'Linux', 'Windows', 'Windows Subsystem for Linux', 'CLI', 'Tools', 'Lists'] },
   { name: 'Personal', tags: ['Personal'] },
