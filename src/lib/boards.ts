@@ -37,7 +37,6 @@ export const BOARDS: Record<string, Board> = {
           airbyte: 'From install to a first sync, MySQL to a local JSON file.',
           'change-data-capture-cdc-mysql': 'MySQL changes through Debezium, Kafka and ksqlDB, with a sink back into MySQL.',
           'change-data-capture-cdc-with-p': 'PostgreSQL changes through Debezium and Kafka with Docker Compose.',
-          'installing-confluent-kafka-on-ubuntu-wsl-running-on-windows-10-os': 'Confluent Kafka community edition on Ubuntu under WSL.',
         },
       },
       {
@@ -263,7 +262,6 @@ export const BOARDS: Record<string, Board> = {
           'gnome-shell-extensions': 'GNOME Shell, IntelliJ IDEA and browser plugins, with what each one does.',
           'enabling-windows-subsystem-for-linux-on-windows-10-with-ubuntu-via-cli': 'WSL on Windows 10, from the command line.',
           'enabling-windows-subsystem-for-linux-on-windows-10-with-ubuntu-via-settings-gui': 'WSL on Windows 10, through Settings.',
-          'installing-confluent-kafka-on-ubuntu-wsl-running-on-windows-10-os': 'Confluent Kafka community edition on Ubuntu under WSL.',
         },
       },
       {
