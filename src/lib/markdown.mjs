@@ -101,3 +101,63 @@ export const emphasis = {
     },
   ],
 };
+
+const CLOTHS = ['rust', 'ink', 'green', 'ochre', 'plum', 'teal'];
+const SKIP = new Set(['the', 'a', 'an', 'with', 'by', 'and', 'on']);
+
+/** Two letters to stand in for a show's artwork. */
+const initials = (name) =>
+  name.split(/[\s-]+/).filter((word) => /^[A-Za-z]/.test(word) && !SKIP.has(word.toLowerCase()))
+    .slice(0, 2).map((word) => word[0].toUpperCase()).join('');
+
+/**
+ * Lays out a podcast as a horizontal card. A card is one paragraph: the show's name in bold,
+ * then bold "Host(s):", "Topic:" and "Description:" labels, each followed by its value.
+ */
+export const podcastCards = {
+  name: 'podcast-cards',
+  element: {
+    filter: ['p'],
+    visit(node, ctx) {
+      const [first, ...rest] = node.children;
+      if (!isLeadIn(first)) return;
+      const fields = {};
+      let field;
+      for (const child of rest) {
+        const label = isLeadIn(child) && /(Host|Topic|Description)/.exec(ctx.textContent(child));
+        if (label) field = fields[label[1]] = [];
+        else if (field && child.tagName !== 'br') field.push(child);
+      }
+      const { Host: host, Topic: topic, Description: about } = fields;
+      if (!topic || !about) return;
+
+      const name = ctx.textContent(first).trim();
+      const plain = (nodes = []) => nodes.map((n) => ctx.textContent(n)).join('').trim();
+      // Copy the text and links across, dropping the line-break backslashes around them.
+      const inline = (nodes) =>
+        nodes.map((n) =>
+          n.tagName === 'a'
+            ? element('a', { href: n.properties.href }, [text(ctx.textContent(n))])
+            : text(ctx.textContent(n)),
+        );
+      const link = first.children.find((child) => child.tagName === 'a');
+      const colour = [...name].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % CLOTHS.length;
+      const topics = plain(topic).split(',').map((t) => t.trim()).filter(Boolean);
+
+      return element('div', { class: 'podcast' }, [
+        element('span', { class: `podcast-art cloth-${CLOTHS[colour]}`, 'aria-hidden': 'true' }, [text(initials(name))]),
+        element('div', { class: 'podcast-body' }, [
+          element('p', { class: 'podcast-name' }, [
+            link ? element('a', { href: link.properties.href }, [text(name)]) : text(name),
+          ]),
+          // A dash means no host was recorded.
+          ...(plain(host) && plain(host) !== '-'
+            ? [element('p', { class: 'podcast-host' }, [text('Hosted by '), ...inline(host)])]
+            : []),
+          element('p', { class: 'podcast-about' }, inline(about)),
+          element('p', { class: 'podcast-topics' }, topics.map((t) => element('span', {}, [text(t)]))),
+        ]),
+      ]);
+    },
+  },
+};
