@@ -3,8 +3,8 @@ title: "The Git commands I use in a release cycle"
 date: 2026-12-29
 description: "The Git commands for one release on a protected main branch: the feature, the release, the tag and the follow-up."
 tags: ["Git"]
-image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDZ8fG5ldHdvcmt8ZW58MHx8fHwxNjQ2NjI0MDU3&ixlib=rb-1.2.1&q=80&w=2000"
-imageCredit: {"name": "Jordan Harrison", "url": "https://unsplash.com/@jordanharrison?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
+image: "https://images.unsplash.com/photo-1517976487492-5750f3195933?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&q=80&w=2000"
+imageCredit: {"name": "SpaceX", "url": "https://unsplash.com/@spacex"}
 ---
 
 My `main` branch is protected, so nothing is committed to it directly. Every change goes through a branch and a

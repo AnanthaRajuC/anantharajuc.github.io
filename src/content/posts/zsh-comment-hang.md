@@ -3,8 +3,8 @@ title: "Why pasting a # comment hung my zsh"
 date: 2026-10-30
 description: "At an interactive prompt, zsh reads # as ordinary text, so a pasted comment can stall the shell or run a command. One option fixes it."
 tags: ["CLI", "Linux"]
-image: "https://images.unsplash.com/photo-1605791767308-46f38113f418?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDF8fGFmdGVyfGVufDB8fHx8MTY3MDA1MjA0Mw&ixlib=rb-4.0.3&q=80&w=2000"
-imageCredit: {"name": "Artem Maltsev", "url": "https://unsplash.com/@art_maltsev?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
+image: "https://images.unsplash.com/photo-1501139083538-0139583c060f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&q=80&w=2000"
+imageCredit: {"name": "Aron Visuals", "url": "https://unsplash.com/@aronvisuals"}
 ---
 
 I pasted a command with a note after it, pressed Enter, and got this instead of a result:

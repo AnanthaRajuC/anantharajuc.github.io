@@ -4,8 +4,8 @@ date: 2021-08-05
 updated: 2022-03-07
 description: "A non-exhaustive list of commonly used MongoDB Commands for quick reference."
 tags: ["MongoDB"]
-image: "https://images.unsplash.com/photo-1629654297299-c8506221ca97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDF8fGxpbnV4fGVufDB8fHx8MTY0NjU3NzIwNA&ixlib=rb-1.2.1&q=80&w=2000"
-imageCredit: {"name": "Gabriel Heinzer", "url": "https://unsplash.com/@6heinz3r?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
+image: "https://images.unsplash.com/photo-1569235186275-626cb53b83ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&q=80&w=2000"
+imageCredit: {"name": "Maksym Kaharlytskyi", "url": "https://unsplash.com/@qwitka"}
 ---
 
 MongoDB is a source-available cross-platform document-oriented database program. Classified as a NoSQL database program, MongoDB uses JSON-like documents with optional schemas.

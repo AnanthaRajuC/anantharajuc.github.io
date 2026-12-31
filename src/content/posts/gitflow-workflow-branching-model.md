@@ -4,8 +4,8 @@ date: 2020-10-13
 updated: 2022-03-07
 description: "This post briefly captures the process of using Gitflow Workflow for version controlling a project."
 tags: ["Git"]
-image: "https://images.unsplash.com/photo-1523875194681-bedd468c58bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDF8fHN0cmF0ZWd5fGVufDB8fHx8MTY0NjU3ODE0NQ&ixlib=rb-1.2.1&q=80&w=2000"
-imageCredit: {"name": "JESHOOTS.COM", "url": "https://unsplash.com/@jeshoots?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
+image: "https://images.unsplash.com/photo-1553453005-34d0cb607b23?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&q=80&w=2000"
+imageCredit: {"name": "Wolfgang Rottmann", "url": "https://unsplash.com/@quadratmedia"}
 ---
 
 This post briefly captures the process of using **Gitflow Workflow** for version controlling a project. It is a development model introduced by [Vincent Driessen](https://nvie.com/about/) which helps form an elegant mental model that is easy to comprehend and allows team members to develop a shared understanding of the branching strategy and releasing management processes.

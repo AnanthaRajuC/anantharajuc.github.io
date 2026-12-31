@@ -11,40 +11,53 @@ export async function getStaticPaths() {
 }
 
 const { tag } = Astro.props;
-// The newest five: one large, then up to two columns of two. The rest are under "See all".
-const [lead, ...others] = tag.posts.slice(0, 5);
-const split = others.length > 2 ? 2 : 1;
-const columns = [others.slice(0, split), others.slice(split)].filter((column) => column.length);
-const more = tag.posts.length > 5;
 ---
 
 <Base title={tag.name} description={`Posts tagged ${tag.name}.`}>
   <div class="with-rail">
     <TagRail current={tag.slug} />
     <div>
-      <div class="tag-view">
+      <div class="tag-view" data-view="cards">
         <a class="back" href="/tags/">← All tags</a>
         <header class="section-head">
           <h1><TagIcon tag={tag.name} />{tag.name}</h1>
           <span class="rule"></span>
-          {more && <a class="see-all" href="#all">See all {tag.posts.length} ›</a>}
+          {/* Shown by the script below, so there are no dead buttons without it. */}
+          <div class="segmented" role="group" aria-label="Show posts as" hidden>
+            <button type="button" data-view="cards" aria-pressed="true">Cards</button>
+            <button type="button" data-view="list" aria-pressed="false">List</button>
+          </div>
         </header>
 
-        <div class:list={['stories', `beside-${columns.length}`]}>
-          <Story post={lead} lead />
-          {columns.map((column) => (
-            <div class="column">
-              {column.map((post) => <Story post={post} />)}
-            </div>
-          ))}
-        </div>
+        {/* Runs before the posts are drawn, so a reader who chose the list never sees the cards first. */}
+        <script is:inline>
+          {
+            const view = document.querySelector('.tag-view');
+            const tools = view.querySelector('.segmented');
+            const buttons = tools.querySelectorAll('button');
+            const show = (name) => {
+              view.dataset.view = name;
+              for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.view === name));
+            };
+            let saved;
+            try { saved = localStorage.getItem('tag-view'); } catch {}
+            show(saved === 'list' ? 'list' : 'cards');
+            for (const button of buttons) {
+              button.addEventListener('click', () => {
+                show(button.dataset.view);
+                try { localStorage.setItem('tag-view', button.dataset.view); } catch {}
+              });
+            }
+            tools.hidden = false;
+          }
+        </script>
 
-        {more && (
-          <section id="all" class="every-post">
-            <h2>All {tag.posts.length} posts</h2>
-            <PostList posts={tag.posts} />
-          </section>
-        )}
+        <div class="tag-cards-view">
+          {tag.posts.map((post, index) => <Story post={post} lazy={index > 3} />)}
+        </div>
+        <div class="tag-list-view">
+          <PostList posts={tag.posts} />
+        </div>
       </div>
     </div>
   </div>

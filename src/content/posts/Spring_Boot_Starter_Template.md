@@ -3,8 +3,8 @@ title: "Spring Boot Application Template: Documentation"
 date: 2026-10-01
 description: "Documentation of the Spring Boot Application Template: features, setup, configuration, security, REST API, rate limiting, Docker and deployment."
 tags: ["Spring Boot", "Java"]
-image: "https://images.unsplash.com/photo-1628074958513-c9ab3d144305?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDI1fHxkb2N1bWVudGF0aW9ufGVufDB8fHx8MTY0NjYyODE0NA&ixlib=rb-1.2.1&q=80&w=2000"
-imageCredit: {"name": "Trnava University", "url": "https://unsplash.com/@trnavskauni?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
+image: "https://images.unsplash.com/photo-1603901622056-0a5bee231395?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&q=80&w=2000"
+imageCredit: {"name": "Lucas Kepner", "url": "https://unsplash.com/@lucaskphoto"}
 ---
 
 This page documents the [Spring Boot Application Template](https://github.com/AnanthaRajuC/Spring-Boot-Application-Template), a repository you can fork with everything already set up to bootstrap a monolithic Spring Boot web application: a server-rendered web UI and a secured REST API sharing one database. Delete the sample code (or keep it) and add your own.
