@@ -2,16 +2,11 @@
 import { responsiveImage, summary, type Post } from '../lib/site';
 
 interface Props {
-  /** All posts, newest first. */
+  /** The highlighted posts, in the order to show them. */
   posts: Post[];
 }
 
-// Where to send a new reader. One that has been renamed or archived drops out.
-const START = ['change-data-capture-cdc-mysql', 'change-data-capture-cdc-with-p', 'Spring_Boot_Starter_Template'];
-
-const { posts } = Astro.props;
-const chosen = START.flatMap((id) => posts.filter((post) => post.id === id));
-const slides = chosen.length > 0 ? chosen : posts.slice(0, 1);
+const { posts: slides } = Astro.props;
 ---
 
 <section class="hero" aria-roledescription="carousel" aria-label="Highlighted posts">
@@ -40,7 +35,7 @@ const slides = chosen.length > 0 ? chosen : posts.slice(0, 1);
       </li>
     ))}
   </ul>
-  {/* Shown by the script. Without it the newest post stays put. */}
+  {/* Shown by the script. Without it the first slide stays put. */}
   <button class="slide-arrow" type="button" data-step="-1" aria-label="Previous slide" hidden>
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
   </button>

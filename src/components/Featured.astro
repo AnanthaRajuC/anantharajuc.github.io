@@ -5,15 +5,17 @@ import { formatDate, getTags, readingMinutes, responsiveImage, summary, tagSlug,
 interface Props {
   /** All posts, newest first. */
   posts: Post[];
-  /** How many of the newest are already listed above. */
-  recent: number;
+  /** Posts already shown above, as highlights or among the latest. */
+  above: Post[];
 }
 
-const { posts, recent } = Astro.props;
+const { posts, above } = Astro.props;
+// The first cards in view before anything is scrolled or chosen.
+const firstCards = posts.filter((post) => !above.includes(post)).slice(0, 3);
 // Busiest topics first.
 const tags = (await getTags()).sort((a, b) => b.posts.length - a.posts.length || a.name.localeCompare(b.name));
 
-// The newest posts are listed above this row, so "More" starts at the one after them.
+// "More" leaves out the posts shown above this row.
 // A tag shows all of its posts. The arrows go through them, newest to oldest.
 ---
 
@@ -36,11 +38,11 @@ const tags = (await getTags()).sort((a, b) => b.posts.length - a.posts.length ||
   <div class="scroll-row cards">
     <button class="icon-button" type="button" data-scroll="-1" aria-label="Newer posts">‹</button>
     <ul class="featured">
-    {posts.map((post, i) => {
+    {posts.map((post) => {
       // Covers further along are fetched only when scrolled to.
-      const first = i >= recent && i < recent + 3;
+      const first = firstCards.includes(post);
       return (
-        <li data-tags={post.data.tags.map(tagSlug).join(' ')} data-recent={i < recent ? '' : undefined} hidden={i < recent}>
+        <li data-tags={post.data.tags.map(tagSlug).join(' ')} data-above={above.includes(post) ? '' : undefined} hidden={above.includes(post)}>
           <a href={`/${post.id}/`}>
             {post.data.image
               ? <img
@@ -189,7 +191,7 @@ const tags = (await getTags()).sort((a, b) => b.posts.length - a.posts.length ||
 
   // "More" leaves out the newest posts, which are already listed above.
   const matches = (card: HTMLElement, tag: string) =>
-    tag ? card.dataset.tags!.split(' ').includes(tag) : !('recent' in card.dataset);
+    tag ? card.dataset.tags!.split(' ').includes(tag) : !('above' in card.dataset);
 
   /** Fetch the covers about to be seen, but don't keep anyone waiting on a slow one. */
   const covers = (tag: string) => {

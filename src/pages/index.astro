@@ -9,8 +9,12 @@ import Recent from '../components/Recent.astro';
 import { getPosts, SITE } from '../lib/site';
 
 const posts = await getPosts();
-// The newest posts have their own panel, so the cards below start after them.
-const RECENT = 4;
+// Where to send a new reader. One that has been renamed or archived drops out.
+const START = ['documenting-with-an-ai-agent', 'seaweedfs-capacity', 'Spring_Boot_Starter_Template'];
+const chosen = START.flatMap((id) => posts.filter((post) => post.id === id));
+const featured = chosen.length > 0 ? chosen : posts.slice(0, 1);
+// The newest of the rest have their own panel beside them, and the cards below carry on from both.
+const latest = posts.filter((post) => !featured.includes(post)).slice(0, 4);
 const years = [...new Set(posts.map((post) => post.data.date.getUTCFullYear()))];
 ---
 
@@ -18,10 +22,10 @@ const years = [...new Set(posts.map((post) => post.data.date.getUTCFullYear()))]
   <h1 class="visually-hidden">{SITE.title}: {SITE.tagline}</h1>
   <Intro />
   <div class="highlights">
-    <Hero posts={posts} />
-    <Recent posts={posts.slice(0, RECENT)} />
+    <Hero posts={featured} />
+    <Recent posts={latest} />
   </div>
-  <Featured posts={posts} recent={RECENT} />
+  <Featured posts={posts} above={[...featured, ...latest]} />
   <Rail label="Years" items={years.map((year) => ({ id: `y${year}`, name: String(year) }))} beside=".home-list" />
   <div class="home-list">
     <PostList posts={posts} thumbnails />
