@@ -1,5 +1,5 @@
 ---
-import { formatDate, readingMinutes, responsiveImage, type Post } from '../lib/site';
+import { formatDate, readingMinutes, responsiveImage, summary, type Post } from '../lib/site';
 
 interface Props {
   post: Post;
@@ -17,21 +17,19 @@ const url = `/${post.id}/`;
     // The title links to the same place, so keyboards and screen readers skip this.
     <a class="story-cover" href={url} tabindex="-1" aria-hidden="true">
       <img
-        {...responsiveImage(
-          image,
-          [320, 480, 640, 900],
-          '(min-width: 52rem) min(21vw, 22rem), (min-width: 40rem) 50vw, calc(100vw - 2.5rem)',
-        )}
+        {...responsiveImage(image, [160, 240, 320, 480], '(max-width: 40rem) 6.5rem, 11rem', 4 / 3)}
         alt=""
-        width="800" height="450" loading={lazy ? 'lazy' : undefined}
+        width="300" height="400" loading={lazy ? 'lazy' : undefined}
       />
     </a>
   )}
-  <div>
-    <h2><a href={url}>{title}</a></h2>
+  <div class="story-text">
     <p class="story-meta">
       <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, { day: 'numeric', month: 'short', year: 'numeric' })}</time>
       <span>{readingMinutes(post)} min read</span>
     </p>
+    <h2><a href={url}>{title}</a></h2>
+    <p class="story-summary">{summary(post)}</p>
+    <a class="story-more" href={url} tabindex="-1" aria-hidden="true">Read more ↗</a>
   </div>
 </article>
