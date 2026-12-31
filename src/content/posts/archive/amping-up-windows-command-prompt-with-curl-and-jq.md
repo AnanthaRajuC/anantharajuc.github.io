@@ -8,6 +8,8 @@ image: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?crop=entrop
 imageCredit: {"name": "Bruno Nascimento", "url": "https://unsplash.com/@bruno_nascimento?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---
 
+> `curl` has been built into Windows since Windows 10 version 1803. For the current setup, see [Working with APIs from the command line](/working-with-apis-from-the-command-line/).
+
 In this walkthrough post, i'll configure Windows Command Prompt with cURL and JQ.
 
 #### Introduction
