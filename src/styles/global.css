@@ -688,24 +688,22 @@ html:has(.search[open]) { overflow: hidden; }
 .cloth-ochre { background: #d9b25f; color: #24221f; }
 .cloth-plum { background: #5b3a4e; color: #fdfcfa; }
 .cloth-teal { background: #2f5d62; color: #fdfcfa; }
-/* Podcasts: one horizontal card a show */
-.prose .podcast { display: flex; gap: 1.25rem; margin: 0 0 1rem; padding: 1.1rem; border: 1px solid var(--rule); border-radius: 10px; }
+/* Podcasts: a horizontal card a show, two to a row where they fit. Everything else spans the row. */
+.prose:has(> .podcast) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr)); column-gap: 1rem; }
+.prose:has(> .podcast) > :not(.podcast) { grid-column: 1 / -1; }
+.prose .podcast { display: flex; min-width: 0; gap: 0.9rem; margin: 0 0 1rem; padding: 0.9rem; border: 1px solid var(--rule); border-radius: 10px; }
 .prose .podcast:hover { border-color: var(--accent); }
-.podcast-art { display: grid; place-items: center; flex: none; width: 6rem; height: 6rem; border-radius: 8px; font: 600 1.75rem var(--sans); letter-spacing: 0.02em; }
-.podcast-body { flex: 1; min-width: 0; }
+.podcast-art { display: grid; place-items: center; flex: none; width: 3.25rem; height: 3.25rem; border-radius: 8px; font: 600 1.1rem var(--sans); letter-spacing: 0.02em; }
+.podcast-body { display: flex; flex: 1; flex-direction: column; min-width: 0; }
 .prose .podcast p { margin: 0; }
 .prose .podcast .podcast-name { font: 600 1.1rem/1.35 var(--sans); }
 .prose .podcast-name a { text-decoration: none; }
 .prose .podcast-name a:hover { text-decoration: underline; }
 .prose .podcast .podcast-host { margin-top: 0.15rem; color: var(--muted); font: 0.875rem/1.55 var(--sans); }
-.prose .podcast .podcast-about { margin-top: 0.5rem; font-size: 1rem; line-height: 1.55; }
-.prose .podcast .podcast-topics { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
+.prose .podcast .podcast-about { margin: 0.5rem 0 0.7rem; font-size: 0.95rem; line-height: 1.5; }
+/* Cards in a row share a height, so line their chips up along the bottom. */
+.prose .podcast .podcast-topics { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; }
 .podcast-topics span { padding: 0.15rem 0.65rem; border-radius: 999px; background: var(--code-bg); color: var(--muted); font: 0.8125rem var(--sans); }
-@media (max-width: 40rem) {
-  .prose .podcast { gap: 0.85rem; padding: 0.85rem; }
-  .podcast-art { width: 3.25rem; height: 3.25rem; font-size: 1.1rem; }
-}
-
 /* Every book, filtered by shelf */
 .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.25rem; }
 .filters button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--rule); border-radius: 999px; background: none; color: var(--text); font: 0.9375rem var(--sans); cursor: pointer; }
