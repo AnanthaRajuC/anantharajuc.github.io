@@ -189,6 +189,63 @@ export const BOARDS: Record<string, Board> = {
     tools: ['Maven', 'MongoDB', 'MySQL', 'Swagger', 'Flyway', 'Rust'],
     related: ['Docker', 'CI/CD', 'MongoDB', 'AWS', 'Heroku'],
   },
+  'devops-cloud': {
+    flow: true,
+    lead: 'posts on building container images, shipping them, deploying to the cloud and keeping things running.',
+    start: {
+      id: 'docker-and-docker-hub-commands',
+      before: 'New to containers? Start with',
+      link: 'the everyday commands',
+      after: 'for Docker and Docker Hub.',
+    },
+    stages: [
+      {
+        name: 'Build',
+        about: 'Images and pipelines',
+        posts: {
+          'diagrams-that-stay-true': 'Keeping diagrams as text, derived from sources and dated.',
+          'creating-a-ci-cd-pipeline-with-travis-ci-github-and-docker-hub-for-spring-boot-based-web-application':
+            'Travis CI builds the image on every push and sends it to Docker Hub.',
+          'spring-boot-application-containerization-with-docker-and-pushing-the-docker-image-to-dockerhub':
+            'A Docker image for a Java web application, pushed to Docker Hub.',
+        },
+      },
+      {
+        name: 'Ship',
+        about: 'Releases and registries',
+        posts: {
+          'deploying-without-a-registry': 'Getting container images onto hosts that cannot reach the internet.',
+          'releases-people-can-verify': 'Signatures, provenance and pinned builds that users can check.',
+          'pushing-docker-image-from-local-machine-to-amazon-elastic-container-registry-repositories':
+            'From a local machine to Amazon ECR.',
+        },
+      },
+      {
+        name: 'Deploy',
+        about: 'On AWS and Heroku',
+        posts: {
+          'spring-boot-web-application-deployment-on-aws-elastic-beanstalk-with-aws-rds':
+            'Deploying to AWS Elastic Beanstalk, with AWS RDS.',
+          'aws-relational-database-mysql': 'Creating a MySQL database on AWS RDS.',
+          'spring-boot-web-application-deployment-on-heroku-paas': 'Deploying a jar file to Heroku.',
+        },
+      },
+      {
+        name: 'Run',
+        about: 'Containers at work',
+        posts: {
+          'prometheus-wal-retention-loop': 'The process is up, scraping is fine, and nothing is being retained.',
+          'change-data-capture-cdc-mysql': 'MySQL changes through Debezium, Kafka and ksqlDB, with a sink back into MySQL.',
+          'change-data-capture-cdc-with-p': 'PostgreSQL changes through Debezium and Kafka with Docker Compose.',
+          postgresql: 'PostgreSQL and pgAdmin in Docker containers.',
+          'mysql-docker-image': 'Pull a MySQL image and run a few basic commands against it.',
+          'docker-and-docker-hub-commands': 'Volumes, logs, stats and container states.',
+        },
+      },
+    ],
+    tools: ['AWS', 'Heroku', 'Travis', 'Spring Boot', 'MySQL', 'Prometheus'],
+    related: ['Linux', 'Spring Boot', 'Change Data Capture', 'GitHub'],
+  },
   lists: {
     lead: 'lists of software, plugins, services and reading that are worth keeping.',
     start: {
@@ -416,6 +473,7 @@ export const BOARDS: Record<string, Board> = {
           'prometheus-wal-retention-loop': 'The process is up, scraping is fine, and nothing is being retained.',
           'change-data-capture-cdc-with-p': 'PostgreSQL changes through Debezium and Kafka with Docker Compose.',
           'change-data-capture-cdc-mysql': 'MySQL changes through Debezium, Kafka and ksqlDB, with a sink back into MySQL.',
+          postgresql: 'PostgreSQL and pgAdmin in Docker containers.',
           'mysql-docker-image': 'Pull a MySQL image and run a few basic commands against it.',
           'docker-and-docker-hub-commands': 'Volumes, logs, stats and container states.',
         },

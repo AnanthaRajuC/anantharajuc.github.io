@@ -8,7 +8,7 @@ export const CATEGORIES: { name: string; tags: string[]; merged?: boolean }[] = 
   { name: 'Databases', merged: true, tags: ['MySQL', 'PostgreSQL', 'ClickHouse', 'MongoDB', 'Database'] },
   { name: 'Version Control', merged: true, tags: ['Git', 'GitHub'] },
   { name: 'Backend Development', merged: true, tags: ['Java', 'Spring Boot', 'Apache Maven', 'Rust'] },
-  { name: 'DevOps & Cloud', tags: ['Docker', 'CI/CD', 'AWS', 'Heroku'] },
+  { name: 'DevOps & Cloud', merged: true, tags: ['Docker', 'CI/CD', 'AWS', 'Heroku'] },
   { name: 'Developer Productivity', tags: ['Linux', 'Windows', 'Windows Subsystem for Linux', 'CLI', 'Tools', 'Lists'] },
   { name: 'Personal', tags: ['Personal'] },
 ];
