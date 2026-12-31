@@ -295,6 +295,7 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 
 /* What the blog covers, in a line above the highlights. */
 .intro { margin: 0 0 0.75rem; }
+.intro span { display: block; color: var(--muted); font: 0.875rem/1.6 var(--sans); }
 
 /* Highlighted posts one at a time, with the newest listed beside them. Lines up with the cards below. */
 .highlights { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-bottom: 1.25rem; }

@@ -3,7 +3,7 @@ import { CATEGORIES } from './topics';
 
 export const SITE = {
   title: 'Anantha Raju C',
-  tagline: 'Software, data and developer tooling.',
+  tagline: 'Backend systems, data and developer tooling.',
   email: 'arcswdev@gmail.com',
   links: [
     ['GitHub', 'https://github.com/AnanthaRajuC'],
