@@ -44,10 +44,3 @@ if (rest.length) groups.push({ name: 'Other', tags: rest });
     ),
   )}
 </nav>
-
-<script>
-  // On short windows the rail scrolls by itself, so bring the current tag into its view.
-  const rail = document.querySelector<HTMLElement>('.tag-rail')!;
-  const current = rail.querySelector<HTMLElement>('[aria-current]');
-  if (current) rail.scrollTop = current.offsetTop - rail.offsetTop - rail.clientHeight / 2;
-</script>

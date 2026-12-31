@@ -686,10 +686,9 @@ body:has(.tag-view:not([data-view='list'])) .rail.right, body:has(.tag-view[data
 @media (min-width: 72rem) { .tag-list-view:has(.year + .year) { padding-right: 7rem; } }
 @media (prefers-reduced-motion: reduce) { .rail, .rail a::before { transition: none; } }
 
-/* On the tag screens the rail has its own column, and stays in view as the page scrolls. */
-/* The rows close up to suit the window's height, so the whole list shows without
-   scrolling. About 38 rows fit in the space under the header. */
-.tag-rail { --row: clamp(0.8rem, calc((100dvh - var(--header) - 3.5rem) / 39), 1.45rem); position: sticky; top: calc(var(--header) + 1.5rem); left: auto; transform: none; align-self: start; align-content: start; max-height: calc(100dvh - var(--header) - 3rem); overflow-y: auto; scrollbar-width: thin; gap: 0; padding: 0.25rem 0; letter-spacing: 0.08em; }
+/* On the tag screens the rail has a column kept clear for it, and sits half way down the
+   window like the other rails. It scrolls by itself only if the window is very short. */
+.tag-rail { --row: 1.45rem; width: 12rem; max-height: calc(100dvh - var(--header) - 3rem); overflow-y: auto; scrollbar-width: thin; align-content: start; gap: 0; padding: 0.25rem 0; letter-spacing: 0.08em; }
 .tag-rail a, .tag-rail p { line-height: var(--row); }
 /* A merged subject stands for a whole run of tags, so it is set as strongly as their headings. */
 .tag-rail .subject { margin-top: calc(var(--row) * 0.35); color: var(--text); font-weight: 700; }
@@ -697,6 +696,7 @@ body:has(.tag-view:not([data-view='list'])) .rail.right, body:has(.tag-view[data
 .tag-rail p { margin: calc(var(--row) * 0.35) 0 0; color: var(--text); font-weight: 700; }
 @media (min-width: 64rem) {
   .with-rail { display: grid; grid-template-columns: 12rem minmax(0, 1fr); column-gap: 2rem; }
+  .with-rail > :not(.tag-rail) { grid-column: 2; }
   .tag-rail { display: grid; }
   /* The rail's "All tags" does this job. */
   .with-rail .back { display: none; }
