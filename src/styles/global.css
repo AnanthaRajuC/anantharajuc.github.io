@@ -119,10 +119,11 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 
 /* Footer */
 /* The space on the right keeps the back-to-top button off the links. */
-.site-footer { margin-top: 3rem; padding: 1.25rem 3.5rem 1.25rem 0; border-top: 1px solid var(--rule); color: var(--muted); font: 0.9375rem/1.5 var(--sans); }
+.site-footer { margin-top: 3rem; padding: 1.25rem 0; border-top: 1px solid var(--rule); color: var(--muted); font: 0.9375rem/1.5 var(--sans); }
 .site-footer .columns { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 3rem; }
 .site-footer p { margin: 0; }
-.site-footer ul { display: flex; flex-wrap: wrap; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+/* Pulled out by the space around the end logos, so the logos themselves line up with the ends of the line. */
+.site-footer ul { display: flex; flex-wrap: wrap; gap: 0.25rem; list-style: none; margin: 0 -0.425rem; padding: 0; }
 .site-footer a { text-decoration: none; }
 .site-footer li a { display: grid; place-items: center; min-width: 2rem; height: 2.25rem; border-radius: 50%; }
 .site-footer li a:hover { background: var(--code-bg); }
