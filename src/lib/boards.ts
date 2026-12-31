@@ -246,6 +246,76 @@ export const BOARDS: Record<string, Board> = {
     tools: ['AWS', 'Heroku', 'Travis', 'Spring Boot', 'MySQL', 'Prometheus'],
     related: ['Linux', 'Spring Boot', 'Change Data Capture', 'GitHub'],
   },
+  'developer-productivity': {
+    lead: 'posts on setting up a machine, working at the command line and the tools that save time.',
+    start: {
+      id: 'useful-softwares-services-tools-plugins-list',
+      before: 'Not sure where to look? Start with',
+      link: 'the living list',
+      after: 'of free and open-source tools and services.',
+    },
+    stages: [
+      {
+        name: 'Set up',
+        about: 'Systems and installs',
+        posts: {
+          'ubuntu-post-install-script': 'A script that installs the essentials on a fresh Ubuntu system.',
+          'gnome-shell-extensions': 'GNOME Shell, IntelliJ IDEA and browser plugins, with what each one does.',
+          'enabling-windows-subsystem-for-linux-on-windows-10-with-ubuntu-via-cli': 'WSL on Windows 10, from the command line.',
+          'enabling-windows-subsystem-for-linux-on-windows-10-with-ubuntu-via-settings-gui': 'WSL on Windows 10, through Settings.',
+          'installing-confluent-kafka-on-ubuntu-wsl-running-on-windows-10-os': 'Confluent Kafka community edition on Ubuntu under WSL.',
+        },
+      },
+      {
+        name: 'Command line',
+        about: 'Commands and utilities',
+        posts: {
+          'working-with-apis-from-the-command-line': 'curl, jq, yq, xh and Hurl, with an example of each.',
+          'zsh-comment-hang': 'Why a pasted comment can stall zsh, and the option that fixes it.',
+          'linux-commands': 'Updates, files, directories and more.',
+          grep: 'Searching files and folders.',
+          'linux-utilities': 'cpufetch, neofetch, bpytop, bat and Speedtest CLI.',
+          'windows-command-prompt': 'Common Command Prompt commands and what they do.',
+        },
+      },
+      {
+        name: 'Software',
+        about: 'Apps, plugins and bots',
+        posts: {
+          list: 'One long list of extensions, plugins, online IDEs, API tools and websites.',
+          'intellij-idea-plugins': 'Six IntelliJ IDEA plugins and what each one adds.',
+          'useful-web-browser-plugins': 'Browser plugins for general use and for developers.',
+          'developer-softwares': 'Version control, virtualization, Java, IDEs and databases, in tables.',
+          'api-tools': 'Uptime checks, API consoles, testing and more.',
+          'essential-github-bots': 'Free GitHub bots that take some of the work off.',
+        },
+      },
+      {
+        name: 'Read and write',
+        about: 'Websites and documentation',
+        posts: {
+          'documenting-with-an-ai-agent': 'What an AI agent is good at, and where it needs a leash.',
+          'diagrams-that-stay-true': 'Keeping diagrams as text, derived from sources and dated.',
+          'learning-resources': 'Semantic versioning, Java design patterns and REST API tutorials.',
+          'software-development-read-publish': 'Comics, presentation sites, communities and documentation tools.',
+          'online-coding-environments': 'Online IDEs, compilers and code fiddles.',
+          'useful-websites-for-development': 'Free-tier hosting, data, design, graphics and utilities.',
+          'useful-softwares-services-tools-plugins-list': 'A living list of free and open-source software and services.',
+        },
+      },
+      {
+        name: 'In production',
+        about: 'Servers and what goes wrong',
+        posts: {
+          'seaweedfs-capacity': 'Why df tells you almost nothing about whether your object store can still accept a write.',
+          'deploying-without-a-registry': 'Getting container images onto hosts that cannot reach the internet.',
+          'prometheus-wal-retention-loop': 'The process is up, scraping is fine, and nothing is being retained.',
+        },
+      },
+    ],
+    tools: ['Linux', 'Windows', 'Ubuntu', 'IntelliJ', 'GNOME', 'API'],
+    related: ['Docker', 'Git', 'CI/CD', 'Personal'],
+  },
   lists: {
     lead: 'lists of software, plugins, services and reading that are worth keeping.',
     start: {
