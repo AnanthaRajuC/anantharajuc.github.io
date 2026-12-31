@@ -28,6 +28,13 @@ The script lives in the [ubuntu-post-install repository](https://github.com/Anan
 | `wget` | File downloads over HTTP and FTP | apt |
 | Google Chrome | Web browser, on amd64 only | Google's `.deb` |
 | `vlc` | Media player | apt |
+| `git` | Version control | apt |
+| `gh` | GitHub from the command line | apt |
+| `curl` | Data transfer with URLs | apt |
+| `build-essential` | Compiler and `make`, needed to build many packages | apt |
+| `python3-venv`, `python3-pip` | Python virtual environments and packages | apt |
+| `zsh` | The Z shell | apt |
+| `docker.io`, `docker-compose-v2` | Containers, from Ubuntu's own packages | apt |
 
 It installs `fastfetch` where your release has it, and `neofetch` on older ones.
 
@@ -50,16 +57,26 @@ Read the script before you run it. It runs as root, removes packages that nothin
 - A five second countdown before anything changes, so you can still press <kbd>Ctrl</kbd> + <kbd>C</kbd>.
 - A log of the run in `~/Downloads/post-install-script.log`.
 - A `cat='batcat'` alias added to your `.bashrc`. Ubuntu installs `bat` under the name `batcat`.
+- Your default shell stays as it is. To switch to Zsh, run `chsh -s "$(which zsh)"` and log in again.
+- Docker is skipped if you already have it from somewhere else, so Docker's own packages are not replaced.
 - A list at the end of anything that did not install. If there is no list, reboot and you are done.
 
 Running it a second time is safe: installed packages are left in place and the alias is not added twice.
+
+## Using Docker without sudo
+
+The script does not add you to the `docker` group, because anyone in that group has root-level access to the machine. If that is acceptable to you, add yourself and then log out and back in:
+
+```shell
+sudo usermod -aG docker "$USER"
+```
 
 ## Make it yours
 
 Each tool is one line in the script. Delete the lines you do not want, and add your own with `install` for apt packages or `install_snap` for snaps:
 
 ```shell
-install git curl
+install jq tree
 install_snap postman
 ```
 
@@ -72,8 +89,11 @@ The script was run twice on each release, in a fresh container, by a normal user
 | Checked | 22.04 | 24.04 | 26.04 |
 | --- | --- | --- | --- |
 | All apt tools and Chrome installed | yes | yes | yes |
+| Python virtual environment can be created | yes | yes | yes |
+| `docker compose` is available | yes | yes | yes |
 | System information tool | `neofetch` | `neofetch` | `fastfetch` |
 | Alias added once, to the user and not root | yes | yes | yes |
 | Log and `Downloads` owned by the user | yes | yes | yes |
+| Default shell and groups unchanged | yes | yes | yes |
 
 Containers cannot run snaps, so the `htop`, `bpytop` and `cpufetch` installs were not covered.
