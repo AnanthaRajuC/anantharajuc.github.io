@@ -4,8 +4,8 @@ date: 2022-11-27
 updated: 2024-06-29
 description: "One long list of GNOME extensions, IntelliJ IDEA and browser plugins, online IDEs, API and development tools and useful websites."
 tags: ["Tools", "Linux", "Lists"]
-image: "https://images.unsplash.com/photo-1584974414562-cc750a809485?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDEwfHxFeHRlbnNpb258ZW58MHx8fHwxNjY5NTI0NjAx&ixlib=rb-4.0.3&q=80&w=2000"
-imageCredit: {"name": "Natálie Viklická", "url": "https://unsplash.com/@natyvikla?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
+image: "https://images.unsplash.com/photo-1754039985008-a15410211b67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&q=80&w=2000"
+imageCredit: {"name": "Jakub Żerdzicki", "url": "https://unsplash.com/@jakubzerdzicki"}
 ---
 
 ## Gnome Shell Extensions
