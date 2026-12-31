@@ -10,12 +10,19 @@ const markdown = (base: string, pattern = '*.md') =>
   glob({ base, pattern, generateId: ({ entry }) => entry.replace(/^archive\//, '').replace(/\.md$/, '') });
 
 /**
- * Under `npm run dev`, a post moved into or out of archive/ is dropped, because both
- * places share its id. Once the old file has gone, have the new one read again.
+ * A post moved into or out of archive/ keeps its id and contents, so Astro would go on
+ * using what it cached under the old path, and the post would not count as moved. Its
+ * cache is carried between deploys, so entries whose file has gone are dropped first.
+ *
+ * Under `npm run dev` the move also drops the post, so once the old file has gone,
+ * have the new one read again.
  */
 const movable = (loader: Loader): Loader => ({
   ...loader,
   async load(context) {
+    for (const [id, { filePath }] of context.store.entries()) {
+      if (filePath && !existsSync(new URL(filePath, context.config.root))) context.store.delete(id);
+    }
     await loader.load(context);
     context.watcher?.on('unlink', (path) => {
       const folder = dirname(path);
