@@ -1,4 +1,5 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { CATEGORIES } from './topics';
 
 export const SITE = {
   title: 'Anantha Raju C',
@@ -42,6 +43,20 @@ export async function getTags() {
     }
   }
   return [...tags.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** The merged subjects, each with the posts of all its tags, newest first. */
+export async function getSubjects() {
+  const posts = await getPosts();
+  return CATEGORIES.filter((category) => category.merged).map((category) => {
+    const members = category.tags.map(tagSlug);
+    return {
+      slug: tagSlug(category.name),
+      name: category.name,
+      members,
+      posts: posts.filter((post) => post.data.tags.some((tag) => members.includes(tagSlug(tag)))),
+    };
+  });
 }
 
 export const formatDate = (date: Date, options: Intl.DateTimeFormatOptions) =>

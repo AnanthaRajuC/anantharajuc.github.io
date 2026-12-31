@@ -7,10 +7,11 @@ import Story from '../../components/Story.astro';
 import TagIcon from '../../components/TagIcon.astro';
 import TagRail from '../../components/TagRail.astro';
 import { BOARDS } from '../../lib/boards';
-import { getTags } from '../../lib/site';
+import { getSubjects, getTags } from '../../lib/site';
 
 export async function getStaticPaths() {
-  return (await getTags()).map((tag) => ({ params: { tag: tag.slug }, props: { tag } }));
+  // A merged subject, such as Data Engineering, has a page like a tag's.
+  return [...(await getTags()), ...(await getSubjects())].map((tag) => ({ params: { tag: tag.slug }, props: { tag } }));
 }
 
 const { tag } = Astro.props;

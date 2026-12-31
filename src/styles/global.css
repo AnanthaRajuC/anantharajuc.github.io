@@ -235,6 +235,8 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .board[data-view='stages'] .tag-list-view, .board[data-view='list'] .stages { display: none; }
 .board-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 3rem; margin-bottom: 2rem; }
 .board-head h1 { margin: 0 0 0.16em; font-size: clamp(4rem, 15cqi, 10.5rem); font-weight: 700; line-height: 0.85; letter-spacing: -0.02em; }
+/* A long name is set smaller, to stay on one line beside the intro. */
+.board-head h1.long { font-size: clamp(2.6rem, 8cqi, 6rem); }
 .board-head > div { flex: 1 1 18rem; max-width: 34rem; }
 .board-head p { margin: 0 0 0.4rem; color: var(--muted); font-size: 1rem; line-height: 1.5; }
 .board-head .board-lead { color: var(--text); font-size: 1.35rem; line-height: 1.4; }
@@ -680,6 +682,8 @@ body:has(.tag-view:not([data-view='list'])) .rail.right, body:has(.tag-view[data
    scrolling. About 38 rows fit in the space under the header. */
 .tag-rail { --row: clamp(0.8rem, calc((100dvh - var(--header) - 3.5rem) / 39), 1.45rem); position: sticky; top: calc(var(--header) + 1.5rem); left: auto; transform: none; align-self: start; align-content: start; max-height: calc(100dvh - var(--header) - 3rem); overflow-y: auto; scrollbar-width: thin; gap: 0; padding: 0.25rem 0; letter-spacing: 0.08em; }
 .tag-rail a, .tag-rail p { line-height: var(--row); }
+/* A merged subject stands for a whole run of tags, so it is set as strongly as their headings. */
+.tag-rail .subject { margin-top: calc(var(--row) * 0.35); color: var(--text); font-weight: 700; }
 /* The subject each run of tags belongs to. */
 .tag-rail p { margin: calc(var(--row) * 0.35) 0 0; color: var(--text); font-weight: 700; }
 @media (min-width: 64rem) {

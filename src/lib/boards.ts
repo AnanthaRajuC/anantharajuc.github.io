@@ -17,7 +17,7 @@ export interface Board {
 }
 
 export const BOARDS: Record<string, Board> = {
-  data: {
+  'data-engineering': {
     flow: true,
     lead: 'posts on moving data, storing it, reshaping it and getting answers out.',
     start: {
@@ -35,6 +35,9 @@ export const BOARDS: Record<string, Board> = {
             'An architecture for streaming, processing and visualizing data as it arrives.',
           'replicate-mysql-database-in-clickhouse-using': 'The replication setup, including server configuration.',
           airbyte: 'From install to a first sync, MySQL to a local JSON file.',
+          'change-data-capture-cdc-mysql': 'MySQL changes through Debezium, Kafka and ksqlDB, with a sink back into MySQL.',
+          'change-data-capture-cdc-with-p': 'PostgreSQL changes through Debezium and Kafka with Docker Compose.',
+          'installing-confluent-kafka-on-ubuntu-wsl-running-on-windows-10-os': 'Confluent Kafka community edition on Ubuntu under WSL.',
         },
       },
       {
@@ -44,12 +47,16 @@ export const BOARDS: Record<string, Board> = {
           'seaweedfs-capacity': 'Why df tells you almost nothing about whether your object store can still accept a write.',
           'storing-250-million-audit-records': 'The ClickHouse table design, the reads that failed, and how to plan for deletion.',
           clickhouse: 'Download it, run the server, connect with the client.',
+          'load-testing-lessons': 'How the first load test numbers were wrong, and a checklist.',
         },
       },
       {
         name: 'Transform',
         about: 'Modelling and orchestration',
-        posts: { 'dbt-core': 'Using dbt-core, and running it from Dagster.' },
+        posts: {
+          'dbt-core': 'Using dbt-core, and running it from Dagster.',
+          ksqldb: 'Topics, streams and tables with ksqlDB and its command-line client.',
+        },
       },
       {
         name: 'Report',
@@ -63,8 +70,8 @@ export const BOARDS: Record<string, Board> = {
         },
       },
     ],
-    tools: ['ClickHouse', 'MySQL', 'Superset', 'dbt', 'Python'],
-    related: ['ClickHouse', 'Apache Kafka', 'Python', 'Change Data Capture', 'dbt'],
+    tools: ['ClickHouse', 'MySQL', 'Kafka', 'Superset', 'dbt', 'Python'],
+    related: ['ClickHouse', 'MySQL', 'PostgreSQL', 'Docker'],
   },
   lists: {
     lead: 'lists of software, plugins, services and reading that are worth keeping.',
@@ -279,6 +286,7 @@ export const BOARDS: Record<string, Board> = {
         posts: {
           'prometheus-wal-retention-loop': 'The process is up, scraping is fine, and nothing is being retained.',
           'change-data-capture-cdc-with-p': 'PostgreSQL changes through Debezium and Kafka with Docker Compose.',
+          'change-data-capture-cdc-mysql': 'MySQL changes through Debezium, Kafka and ksqlDB, with a sink back into MySQL.',
           'mysql-docker-image': 'Pull a MySQL image and run a few basic commands against it.',
           'docker-and-docker-hub-commands': 'Volumes, logs, stats and container states.',
         },
@@ -379,6 +387,7 @@ export const BOARDS: Record<string, Board> = {
           'building-a-real-time-data-pipeline-using-python-mysql-kafka-and-clickhouse':
             'An architecture for streaming, processing and visualizing data as it arrives.',
           'replicate-mysql-database-in-clickhouse-using': 'The replication setup, including server configuration.',
+          'change-data-capture-cdc-mysql': 'MySQL changes through Debezium, Kafka and ksqlDB, with a sink back into MySQL.',
         },
       },
       {

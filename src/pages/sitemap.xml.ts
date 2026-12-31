@@ -1,5 +1,5 @@
 import type { APIContext } from 'astro';
-import { getAllPosts, getTags, type Post } from '../lib/site';
+import { getAllPosts, getSubjects, getTags, type Post } from '../lib/site';
 
 const changed = (post: Post) => (post.data.updated ?? post.data.date).toISOString().slice(0, 10);
 
@@ -14,7 +14,7 @@ export async function GET({ site }: APIContext) {
     entry('/tags/'),
     entry('/archive/'),
     ...(await getAllPosts()).map((post) => entry(`/${post.id}/`, changed(post))),
-    ...(await getTags()).map((tag) => entry(`/tag/${tag.slug}/`, tag.posts.map(changed).sort().at(-1))),
+    ...[...(await getTags()), ...(await getSubjects())].map((tag) => entry(`/tag/${tag.slug}/`, tag.posts.map(changed).sort().at(-1))),
   ];
   return new Response(
     `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('')}</urlset>`,
