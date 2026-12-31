@@ -346,9 +346,9 @@ export const BOARDS: Record<string, Board> = {
     tools: ['MySQL', 'PostgreSQL', 'Spring Boot', 'Prometheus'],
     related: ['CI/CD', 'Linux', 'MySQL', 'PostgreSQL'],
   },
-  git: {
+  'version-control': {
     flow: true,
-    lead: 'posts on Git, from everyday commands to branching and releases.',
+    lead: 'posts on Git and GitHub, from everyday commands to branching and releases.',
     start: {
       id: 'git-distributed-version-control-system',
       before: 'New to Git? Start with',
@@ -371,6 +371,7 @@ export const BOARDS: Record<string, Board> = {
           'gitflow-and-git-commands-juxtaposition': 'Each Gitflow step beside the plain Git commands.',
           'gitflow-workflow-branching-model': 'Version control with the Gitflow workflow.',
           'git-feature-branch-workflow-model': 'One branch for each feature.',
+          'essential-github-bots': 'Free GitHub bots that take some of the work off.',
         },
       },
       {
@@ -378,11 +379,12 @@ export const BOARDS: Record<string, Board> = {
         about: 'Tags and follow-ups',
         posts: {
           'git-commands-in-a-release-cycle': 'The feature, the release, the tag and the follow-up on a protected branch.',
+          'releases-people-can-verify': 'Signatures, provenance and pinned builds that users can check.',
         },
       },
     ],
-    tools: [],
-    related: ['GitHub', 'CI/CD'],
+    tools: ['Gitflow', 'GitHub'],
+    related: ['CI/CD', 'Docker', 'Tools'],
   },
   java: {
     lead: 'posts on Java: configuration, security, data and web APIs.',
