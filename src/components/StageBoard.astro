@@ -98,7 +98,7 @@ const related = board.related.flatMap((wanted) => tags.find((tag) => tag.slug ==
     }
   </script>
 
-  <div class:list={['stages', { arrows: board.flow }]} style={`--columns: ${stages.length}`}>
+  <div class:list={['stages', { arrows: board.flow, many: stages.length > 4 }]} style={`--columns: ${stages.length}`}>
     {stages.map((stage) => (
       <section class="stage">
         <header>

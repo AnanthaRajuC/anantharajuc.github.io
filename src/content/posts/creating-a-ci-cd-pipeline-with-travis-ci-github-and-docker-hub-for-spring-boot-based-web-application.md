@@ -3,7 +3,7 @@ title: "Creating a CI/CD Pipeline with Travis CI, GitHub and Docker Hub for Spri
 date: 2021-08-31
 updated: 2024-06-22
 description: "Spring Boot application docker image build using Travis CI and pushing the Docker image to Docker Hub when code is pushed from development machine to GitHub."
-tags: ["CI/CD", "Docker"]
+tags: ["CI/CD", "Docker", "Spring Boot"]
 image: "https://images.unsplash.com/photo-1603351075188-e29f0562f976?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDI0fHxwaXBlbGluZXxlbnwwfHx8fDE2NDY3MDU3ODg&ixlib=rb-1.2.1&q=80&w=2000"
 imageCredit: {"name": "timea dombi", "url": "https://unsplash.com/@tinusphtography?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---

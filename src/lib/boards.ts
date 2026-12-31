@@ -124,6 +124,71 @@ export const BOARDS: Record<string, Board> = {
     tools: ['MySQL', 'PostgreSQL', 'ClickHouse', 'MongoDB', 'Docker'],
     related: ['Change Data Capture', 'Docker', 'Java', 'Apache Kafka'],
   },
+  'backend-development': {
+    flow: true,
+    lead: 'posts on building backends with Java, Spring Boot and Rust, from the first project to shipping it.',
+    start: {
+      id: 'Spring_Boot_Starter_Template',
+      before: 'Want a working base? Start with',
+      link: 'the application template',
+      after: 'and its documentation.',
+    },
+    stages: [
+      {
+        name: 'Set up',
+        about: 'Projects, builds and settings',
+        posts: {
+          Spring_Boot_Starter_Template: 'Security, a REST API, rate limiting, Docker and deployment in one template.',
+          'generating-spring-boot-skeleton-project-via-spring-boot-cli': 'A skeleton project from the Spring Boot CLI.',
+          'apache-maven-build-automation-tool-commands': 'Maven commands for building a project.',
+          'loading-environment-variables-via-dotenv-java': 'Keeping confidential settings out of the code base.',
+          'adding-ssl-certificate-to-java-keystore': 'Adding a site’s certificate to the Java KeyStore.',
+        },
+      },
+      {
+        name: 'Store',
+        about: 'Databases and migrations',
+        posts: {
+          'mysql-aes': 'AES_ENCRYPT() in MySQL, and decrypting in SQL and in Java.',
+          'spring-boot-and-nosql-database-mongodb': 'Using MongoDB from Spring Boot.',
+          'spring-boot-with-flyway-version-control-for-relational-databases': 'Version control for a relational database.',
+        },
+      },
+      {
+        name: 'Connect',
+        about: 'APIs and messaging',
+        posts: {
+          'python-to-rust-hot-path': 'A Rust data plane in front of a Python server, with the same answers.',
+          'spring-boot-with-rabbitmq': 'A sample producer for RabbitMQ.',
+          'high-speed-api-development-with-spring-data-rest': 'A hypermedia-driven REST API straight from the repositories.',
+          'spring-boot-and-swagger-ui-rest-api-documentation-tool': 'Visual documentation for the API with Swagger UI.',
+        },
+      },
+      {
+        name: 'Test',
+        about: 'Integration tests',
+        posts: {
+          'spring-boot-web-application-integrating-testing-with-junit-assertj-and-mockito-bddmockito':
+            'Integration tests with JUnit, AssertJ and BDDMockito.',
+        },
+      },
+      {
+        name: 'Ship',
+        about: 'Containers and hosting',
+        posts: {
+          'spring-boot-application-containerization-with-docker-and-pushing-the-docker-image-to-dockerhub':
+            'A Docker image for a Java web application, pushed to Docker Hub.',
+          'creating-a-ci-cd-pipeline-with-travis-ci-github-and-docker-hub-for-spring-boot-based-web-application':
+            'Travis CI builds the image on every push and sends it to Docker Hub.',
+          'spring-boot-web-application-deployment-on-aws-elastic-beanstalk-with-aws-rds':
+            'Deploying to AWS Elastic Beanstalk, with AWS RDS.',
+          'spring-boot-web-application-deployment-on-heroku-paas': 'Deploying a jar file to Heroku.',
+        },
+      },
+    ],
+    tools: ['Maven', 'MongoDB', 'MySQL', 'Swagger', 'Flyway', 'Rust'],
+    related: ['Docker', 'CI/CD', 'MongoDB', 'AWS', 'Heroku'],
+  },
   lists: {
     lead: 'lists of software, plugins, services and reading that are worth keeping.',
     start: {
@@ -257,7 +322,7 @@ export const BOARDS: Record<string, Board> = {
   },
   'spring-boot': {
     flow: true,
-    lead: 'posts on building a Spring Boot application, from the first project to its tests.',
+    lead: 'posts on building a Spring Boot application, from the first project to shipping it.',
     start: {
       id: 'Spring_Boot_Starter_Template',
       before: 'Want a working base? Start with',
@@ -297,6 +362,19 @@ export const BOARDS: Record<string, Board> = {
         posts: {
           'spring-boot-web-application-integrating-testing-with-junit-assertj-and-mockito-bddmockito':
             'Integration tests with JUnit, AssertJ and BDDMockito.',
+        },
+      },
+      {
+        name: 'Ship',
+        about: 'Containers and hosting',
+        posts: {
+          'spring-boot-application-containerization-with-docker-and-pushing-the-docker-image-to-dockerhub':
+            'A Docker image for a Java web application, pushed to Docker Hub.',
+          'creating-a-ci-cd-pipeline-with-travis-ci-github-and-docker-hub-for-spring-boot-based-web-application':
+            'Travis CI builds the image on every push and sends it to Docker Hub.',
+          'spring-boot-web-application-deployment-on-aws-elastic-beanstalk-with-aws-rds':
+            'Deploying to AWS Elastic Beanstalk, with AWS RDS.',
+          'spring-boot-web-application-deployment-on-heroku-paas': 'Deploying a jar file to Heroku.',
         },
       },
     ],

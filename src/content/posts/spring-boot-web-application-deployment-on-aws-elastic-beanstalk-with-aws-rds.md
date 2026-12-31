@@ -3,7 +3,7 @@ title: "Spring Boot Web Application Deployment on AWS Elastic Beanstalk with AWS
 date: 2021-08-10
 updated: 2024-06-30
 description: "Deploy a Spring Boot based web application on AWS Elastic Beanstalk."
-tags: ["AWS"]
+tags: ["AWS", "Spring Boot"]
 image: "https://images.unsplash.com/photo-1533664488202-6af66d26c44a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDI5fHxzYXRlbGxpdGV8ZW58MHx8fHwxNjQ2NzQ2MzM4&ixlib=rb-1.2.1&q=80&w=2000"
 imageCredit: {"name": "Mario Caruso", "url": "https://unsplash.com/@giggiulena?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---

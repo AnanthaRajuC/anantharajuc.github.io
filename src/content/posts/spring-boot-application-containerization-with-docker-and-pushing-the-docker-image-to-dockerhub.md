@@ -3,7 +3,7 @@ title: "Spring Boot Application Containerization with Docker and Pushing the Doc
 date: 2021-06-25
 updated: 2022-03-08
 description: "Create Docker Image of a Java Web Application."
-tags: ["Docker"]
+tags: ["Docker", "Spring Boot"]
 image: "https://images.unsplash.com/photo-1601631547344-1b6948ea55c2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDE2fHxsb2FkaW5nfGVufDB8fHx8MTY0Njc0NDgyMw&ixlib=rb-1.2.1&q=80&w=2000"
 imageCredit: {"name": "Bernd Dittrich", "url": "https://unsplash.com/@hdbernd?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---

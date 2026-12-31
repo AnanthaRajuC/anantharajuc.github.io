@@ -3,7 +3,7 @@ title: "Spring Boot Web Application Deployment on Heroku (PaaS)"
 date: 2021-06-20
 updated: 2024-06-29
 description: "Deploy a web application packaged as a jar file and developed using Java Spring Boot framework on Heroku."
-tags: ["Heroku"]
+tags: ["Heroku", "Spring Boot"]
 image: "https://images.unsplash.com/photo-1601134467661-3d775b999c8b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDI0fHxjbG91ZHxlbnwwfHx8fDE2NDY3NDQwNDA&ixlib=rb-1.2.1&q=80&w=2000"
 imageCredit: {"name": "Neda Astani", "url": "https://unsplash.com/@nedaastani?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---

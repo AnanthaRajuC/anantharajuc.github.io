@@ -251,6 +251,8 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .board-views button { min-height: 2.75rem; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font: 0.9375rem var(--sans); cursor: pointer; }
 .board-views button[aria-pressed='true'] { border-bottom-color: var(--accent); color: var(--text); font-weight: 700; }
 .stages { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); align-items: start; }
+/* The headings share a row, so the bands are all one height. */
+.stage { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; row-gap: 0; }
 .stage > header { position: relative; padding: 1rem 1.5rem; background: var(--accent); color: var(--bg); }
 .stage > header h2 { margin: 0; color: inherit; font-size: 1.6rem; line-height: 1.3; }
 .stage > header p { margin: 0; font: 0.875rem/1.5 var(--sans); }
@@ -276,10 +278,17 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .related-topics a { text-decoration: none; }
 .related-topics a:hover { color: var(--accent); }
 .related-topics .every-topic { margin-left: auto; color: var(--accent); font-weight: 700; }
+/* Five columns are narrow: titles grow less, and they wrap sooner. */
+.stages.many h3 { font-size: calc(1rem + var(--min) * 0.08rem); }
+@container (max-width: 66rem) {
+  .stages.many { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 1.5rem; }
+}
 @container (max-width: 54rem) {
+  .stages.many,
   .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.5rem; }
 }
 @container (max-width: 30rem) {
+  .stages.many,
   .stages { grid-template-columns: minmax(0, 1fr); }
   .board-head .board-lead { font-size: 1.15rem; }
 }
