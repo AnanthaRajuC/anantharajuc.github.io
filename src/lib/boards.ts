@@ -17,7 +17,7 @@ export interface Board {
 }
 
 export const BOARDS: Record<string, Board> = {
-  data: {
+  'data-engineering': {
     flow: true,
     lead: 'posts on moving data, storing it, reshaping it and getting answers out.',
     start: {
@@ -35,6 +35,9 @@ export const BOARDS: Record<string, Board> = {
             'An architecture for streaming, processing and visualizing data as it arrives.',
           'replicate-mysql-database-in-clickhouse-using': 'The replication setup, including server configuration.',
           airbyte: 'From install to a first sync, MySQL to a local JSON file.',
+          'change-data-capture-cdc-mysql': 'MySQL changes through Debezium, Kafka and ksqlDB, with a sink back into MySQL.',
+          'change-data-capture-cdc-with-p': 'PostgreSQL changes through Debezium and Kafka with Docker Compose.',
+          'installing-confluent-kafka-on-ubuntu-wsl-running-on-windows-10-os': 'Confluent Kafka community edition on Ubuntu under WSL.',
         },
       },
       {
@@ -44,12 +47,16 @@ export const BOARDS: Record<string, Board> = {
           'seaweedfs-capacity': 'Why df tells you almost nothing about whether your object store can still accept a write.',
           'storing-250-million-audit-records': 'The ClickHouse table design, the reads that failed, and how to plan for deletion.',
           clickhouse: 'Download it, run the server, connect with the client.',
+          'load-testing-lessons': 'How the first load test numbers were wrong, and a checklist.',
         },
       },
       {
         name: 'Transform',
         about: 'Modelling and orchestration',
-        posts: { 'dbt-core': 'Using dbt-core, and running it from Dagster.' },
+        posts: {
+          'dbt-core': 'Using dbt-core, and running it from Dagster.',
+          ksqldb: 'Topics, streams and tables with ksqlDB and its command-line client.',
+        },
       },
       {
         name: 'Report',
@@ -63,8 +70,251 @@ export const BOARDS: Record<string, Board> = {
         },
       },
     ],
-    tools: ['ClickHouse', 'MySQL', 'Superset', 'dbt', 'Python'],
-    related: ['ClickHouse', 'Apache Kafka', 'Python', 'Change Data Capture', 'dbt'],
+    tools: ['ClickHouse', 'MySQL', 'Kafka', 'Superset', 'dbt', 'Python'],
+    related: ['ClickHouse', 'MySQL', 'PostgreSQL', 'Docker'],
+  },
+  databases: {
+    flow: true,
+    lead: 'posts on running databases, using them, copying data between them and coping with load.',
+    stages: [
+      {
+        name: 'Set up',
+        about: 'Getting a server running',
+        posts: {
+          'mysql-docker-image': 'Pull a MySQL image and run a few basic commands against it.',
+          postgresql: 'PostgreSQL and pgAdmin in Docker containers.',
+          clickhouse: 'Download it, run the server, connect with the client.',
+          'aws-relational-database-mysql': 'Creating a MySQL database on AWS RDS.',
+        },
+      },
+      {
+        name: 'Use',
+        about: 'Commands, features and code',
+        posts: {
+          'mysql-relational-database-management-system-commands': 'MySQL commands for quick reference.',
+          'mongodb-nosql-database-commands': 'Commonly used MongoDB commands.',
+          'mysql-event-scheduler': 'One-time, delayed and recurring events.',
+          'mysql-aes': 'AES_ENCRYPT() in MySQL, and decrypting in SQL and in Java.',
+          'spring-boot-and-nosql-database-mongodb': 'Using MongoDB from Spring Boot.',
+          'dbt-core': 'Using dbt-core, and running it from Dagster.',
+          'superset-reports-from-a-rest-api':
+            'Charts, dashboards and emailed reports from published APIs only, plus the traps that give wrong totals.',
+        },
+      },
+      {
+        name: 'Replicate',
+        about: 'Sending changes elsewhere',
+        posts: {
+          'change-data-capture-cdc-mysql': 'MySQL changes through Debezium, Kafka and ksqlDB, with a sink back into MySQL.',
+          'change-data-capture-cdc-with-p': 'PostgreSQL changes through Debezium and Kafka with Docker Compose.',
+          'replicate-mysql-database-in-clickhouse-using': 'The replication setup, including server configuration.',
+          'building-a-real-time-data-pipeline-using-python-mysql-kafka-and-clickhouse':
+            'An architecture for streaming, processing and visualizing data as it arrives.',
+        },
+      },
+      {
+        name: 'Scale',
+        about: 'Volume and load',
+        posts: {
+          'storing-250-million-audit-records': 'The ClickHouse table design, the reads that failed, and how to plan for deletion.',
+          'load-testing-lessons': 'How the first load test numbers were wrong, and a checklist.',
+        },
+      },
+    ],
+    tools: ['MySQL', 'PostgreSQL', 'ClickHouse', 'MongoDB', 'Docker'],
+    related: ['Change Data Capture', 'Docker', 'Java', 'Apache Kafka'],
+  },
+  'backend-development': {
+    flow: true,
+    lead: 'posts on building backends with Java, Spring Boot and Rust, from the first project to shipping it.',
+    start: {
+      id: 'Spring_Boot_Starter_Template',
+      before: 'Want a working base? Start with',
+      link: 'the application template',
+      after: 'and its documentation.',
+    },
+    stages: [
+      {
+        name: 'Set up',
+        about: 'Projects, builds and settings',
+        posts: {
+          Spring_Boot_Starter_Template: 'Security, a REST API, rate limiting, Docker and deployment in one template.',
+          'generating-spring-boot-skeleton-project-via-spring-boot-cli': 'A skeleton project from the Spring Boot CLI.',
+          'apache-maven-build-automation-tool-commands': 'Maven commands for building a project.',
+          'loading-environment-variables-via-dotenv-java': 'Keeping confidential settings out of the code base.',
+          'adding-ssl-certificate-to-java-keystore': 'Adding a site’s certificate to the Java KeyStore.',
+        },
+      },
+      {
+        name: 'Store',
+        about: 'Databases and migrations',
+        posts: {
+          'mysql-aes': 'AES_ENCRYPT() in MySQL, and decrypting in SQL and in Java.',
+          'spring-boot-and-nosql-database-mongodb': 'Using MongoDB from Spring Boot.',
+          'spring-boot-with-flyway-version-control-for-relational-databases': 'Version control for a relational database.',
+        },
+      },
+      {
+        name: 'Connect',
+        about: 'APIs and messaging',
+        posts: {
+          'python-to-rust-hot-path': 'A Rust data plane in front of a Python server, with the same answers.',
+          'spring-boot-with-rabbitmq': 'A sample producer for RabbitMQ.',
+          'high-speed-api-development-with-spring-data-rest': 'A hypermedia-driven REST API straight from the repositories.',
+          'spring-boot-and-swagger-ui-rest-api-documentation-tool': 'Visual documentation for the API with Swagger UI.',
+        },
+      },
+      {
+        name: 'Test',
+        about: 'Integration tests',
+        posts: {
+          'spring-boot-web-application-integrating-testing-with-junit-assertj-and-mockito-bddmockito':
+            'Integration tests with JUnit, AssertJ and BDDMockito.',
+        },
+      },
+      {
+        name: 'Ship',
+        about: 'Containers and hosting',
+        posts: {
+          'spring-boot-application-containerization-with-docker-and-pushing-the-docker-image-to-dockerhub':
+            'A Docker image for a Java web application, pushed to Docker Hub.',
+          'creating-a-ci-cd-pipeline-with-travis-ci-github-and-docker-hub-for-spring-boot-based-web-application':
+            'Travis CI builds the image on every push and sends it to Docker Hub.',
+          'spring-boot-web-application-deployment-on-aws-elastic-beanstalk-with-aws-rds':
+            'Deploying to AWS Elastic Beanstalk, with AWS RDS.',
+          'spring-boot-web-application-deployment-on-heroku-paas': 'Deploying a jar file to Heroku.',
+        },
+      },
+    ],
+    tools: ['Maven', 'MongoDB', 'MySQL', 'Swagger', 'Flyway', 'Rust'],
+    related: ['Docker', 'CI/CD', 'MongoDB', 'AWS', 'Heroku'],
+  },
+  'devops-cloud': {
+    flow: true,
+    lead: 'posts on building container images, shipping them, deploying to the cloud and keeping things running.',
+    start: {
+      id: 'docker-and-docker-hub-commands',
+      before: 'New to containers? Start with',
+      link: 'the everyday commands',
+      after: 'for Docker and Docker Hub.',
+    },
+    stages: [
+      {
+        name: 'Build',
+        about: 'Images and pipelines',
+        posts: {
+          'diagrams-that-stay-true': 'Keeping diagrams as text, derived from sources and dated.',
+          'creating-a-ci-cd-pipeline-with-travis-ci-github-and-docker-hub-for-spring-boot-based-web-application':
+            'Travis CI builds the image on every push and sends it to Docker Hub.',
+          'spring-boot-application-containerization-with-docker-and-pushing-the-docker-image-to-dockerhub':
+            'A Docker image for a Java web application, pushed to Docker Hub.',
+        },
+      },
+      {
+        name: 'Ship',
+        about: 'Releases and registries',
+        posts: {
+          'deploying-without-a-registry': 'Getting container images onto hosts that cannot reach the internet.',
+          'releases-people-can-verify': 'Signatures, provenance and pinned builds that users can check.',
+          'pushing-docker-image-from-local-machine-to-amazon-elastic-container-registry-repositories':
+            'From a local machine to Amazon ECR.',
+        },
+      },
+      {
+        name: 'Deploy',
+        about: 'On AWS and Heroku',
+        posts: {
+          'spring-boot-web-application-deployment-on-aws-elastic-beanstalk-with-aws-rds':
+            'Deploying to AWS Elastic Beanstalk, with AWS RDS.',
+          'aws-relational-database-mysql': 'Creating a MySQL database on AWS RDS.',
+          'spring-boot-web-application-deployment-on-heroku-paas': 'Deploying a jar file to Heroku.',
+        },
+      },
+      {
+        name: 'Run',
+        about: 'Containers at work',
+        posts: {
+          'prometheus-wal-retention-loop': 'The process is up, scraping is fine, and nothing is being retained.',
+          'change-data-capture-cdc-mysql': 'MySQL changes through Debezium, Kafka and ksqlDB, with a sink back into MySQL.',
+          'change-data-capture-cdc-with-p': 'PostgreSQL changes through Debezium and Kafka with Docker Compose.',
+          postgresql: 'PostgreSQL and pgAdmin in Docker containers.',
+          'mysql-docker-image': 'Pull a MySQL image and run a few basic commands against it.',
+          'docker-and-docker-hub-commands': 'Volumes, logs, stats and container states.',
+        },
+      },
+    ],
+    tools: ['AWS', 'Heroku', 'Travis', 'Spring Boot', 'MySQL', 'Prometheus'],
+    related: ['Linux', 'Spring Boot', 'Change Data Capture', 'GitHub'],
+  },
+  'developer-productivity': {
+    lead: 'posts on setting up a machine, working at the command line and the tools that save time.',
+    start: {
+      id: 'useful-softwares-services-tools-plugins-list',
+      before: 'Not sure where to look? Start with',
+      link: 'the living list',
+      after: 'of free and open-source tools and services.',
+    },
+    stages: [
+      {
+        name: 'Set up',
+        about: 'Systems and installs',
+        posts: {
+          'ubuntu-post-install-script': 'A script that installs the essentials on a fresh Ubuntu system.',
+          'gnome-shell-extensions': 'GNOME Shell, IntelliJ IDEA and browser plugins, with what each one does.',
+          'enabling-windows-subsystem-for-linux-on-windows-10-with-ubuntu-via-cli': 'WSL on Windows 10, from the command line.',
+          'enabling-windows-subsystem-for-linux-on-windows-10-with-ubuntu-via-settings-gui': 'WSL on Windows 10, through Settings.',
+          'installing-confluent-kafka-on-ubuntu-wsl-running-on-windows-10-os': 'Confluent Kafka community edition on Ubuntu under WSL.',
+        },
+      },
+      {
+        name: 'Command line',
+        about: 'Commands and utilities',
+        posts: {
+          'working-with-apis-from-the-command-line': 'curl, jq, yq, xh and Hurl, with an example of each.',
+          'zsh-comment-hang': 'Why a pasted comment can stall zsh, and the option that fixes it.',
+          'linux-commands': 'Updates, files, directories and more.',
+          grep: 'Searching files and folders.',
+          'linux-utilities': 'cpufetch, neofetch, bpytop, bat and Speedtest CLI.',
+          'windows-command-prompt': 'Common Command Prompt commands and what they do.',
+        },
+      },
+      {
+        name: 'Software',
+        about: 'Apps, plugins and bots',
+        posts: {
+          list: 'One long list of extensions, plugins, online IDEs, API tools and websites.',
+          'intellij-idea-plugins': 'Six IntelliJ IDEA plugins and what each one adds.',
+          'useful-web-browser-plugins': 'Browser plugins for general use and for developers.',
+          'developer-softwares': 'Version control, virtualization, Java, IDEs and databases, in tables.',
+          'api-tools': 'Uptime checks, API consoles, testing and more.',
+          'essential-github-bots': 'Free GitHub bots that take some of the work off.',
+        },
+      },
+      {
+        name: 'Read and write',
+        about: 'Websites and documentation',
+        posts: {
+          'documenting-with-an-ai-agent': 'What an AI agent is good at, and where it needs a leash.',
+          'diagrams-that-stay-true': 'Keeping diagrams as text, derived from sources and dated.',
+          'learning-resources': 'Semantic versioning, Java design patterns and REST API tutorials.',
+          'software-development-read-publish': 'Comics, presentation sites, communities and documentation tools.',
+          'online-coding-environments': 'Online IDEs, compilers and code fiddles.',
+          'useful-websites-for-development': 'Free-tier hosting, data, design, graphics and utilities.',
+          'useful-softwares-services-tools-plugins-list': 'A living list of free and open-source software and services.',
+        },
+      },
+      {
+        name: 'In production',
+        about: 'Servers and what goes wrong',
+        posts: {
+          'seaweedfs-capacity': 'Why df tells you almost nothing about whether your object store can still accept a write.',
+          'deploying-without-a-registry': 'Getting container images onto hosts that cannot reach the internet.',
+          'prometheus-wal-retention-loop': 'The process is up, scraping is fine, and nothing is being retained.',
+        },
+      },
+    ],
+    tools: ['Linux', 'Windows', 'Ubuntu', 'IntelliJ', 'GNOME', 'API'],
+    related: ['Docker', 'Git', 'CI/CD', 'Personal'],
   },
   lists: {
     lead: 'lists of software, plugins, services and reading that are worth keeping.',
@@ -199,7 +449,7 @@ export const BOARDS: Record<string, Board> = {
   },
   'spring-boot': {
     flow: true,
-    lead: 'posts on building a Spring Boot application, from the first project to its tests.',
+    lead: 'posts on building a Spring Boot application, from the first project to shipping it.',
     start: {
       id: 'Spring_Boot_Starter_Template',
       before: 'Want a working base? Start with',
@@ -241,6 +491,19 @@ export const BOARDS: Record<string, Board> = {
             'Integration tests with JUnit, AssertJ and BDDMockito.',
         },
       },
+      {
+        name: 'Ship',
+        about: 'Containers and hosting',
+        posts: {
+          'spring-boot-application-containerization-with-docker-and-pushing-the-docker-image-to-dockerhub':
+            'A Docker image for a Java web application, pushed to Docker Hub.',
+          'creating-a-ci-cd-pipeline-with-travis-ci-github-and-docker-hub-for-spring-boot-based-web-application':
+            'Travis CI builds the image on every push and sends it to Docker Hub.',
+          'spring-boot-web-application-deployment-on-aws-elastic-beanstalk-with-aws-rds':
+            'Deploying to AWS Elastic Beanstalk, with AWS RDS.',
+          'spring-boot-web-application-deployment-on-heroku-paas': 'Deploying a jar file to Heroku.',
+        },
+      },
     ],
     tools: ['MySQL', 'MongoDB', 'RabbitMQ', 'Swagger', 'Flyway'],
     related: ['Java', 'MySQL', 'MongoDB'],
@@ -279,6 +542,8 @@ export const BOARDS: Record<string, Board> = {
         posts: {
           'prometheus-wal-retention-loop': 'The process is up, scraping is fine, and nothing is being retained.',
           'change-data-capture-cdc-with-p': 'PostgreSQL changes through Debezium and Kafka with Docker Compose.',
+          'change-data-capture-cdc-mysql': 'MySQL changes through Debezium, Kafka and ksqlDB, with a sink back into MySQL.',
+          postgresql: 'PostgreSQL and pgAdmin in Docker containers.',
           'mysql-docker-image': 'Pull a MySQL image and run a few basic commands against it.',
           'docker-and-docker-hub-commands': 'Volumes, logs, stats and container states.',
         },
@@ -287,9 +552,9 @@ export const BOARDS: Record<string, Board> = {
     tools: ['MySQL', 'PostgreSQL', 'Spring Boot', 'Prometheus'],
     related: ['CI/CD', 'Linux', 'MySQL', 'PostgreSQL'],
   },
-  git: {
+  'version-control': {
     flow: true,
-    lead: 'posts on Git, from everyday commands to branching and releases.',
+    lead: 'posts on Git and GitHub, from everyday commands to branching and releases.',
     start: {
       id: 'git-distributed-version-control-system',
       before: 'New to Git? Start with',
@@ -312,6 +577,7 @@ export const BOARDS: Record<string, Board> = {
           'gitflow-and-git-commands-juxtaposition': 'Each Gitflow step beside the plain Git commands.',
           'gitflow-workflow-branching-model': 'Version control with the Gitflow workflow.',
           'git-feature-branch-workflow-model': 'One branch for each feature.',
+          'essential-github-bots': 'Free GitHub bots that take some of the work off.',
         },
       },
       {
@@ -319,11 +585,12 @@ export const BOARDS: Record<string, Board> = {
         about: 'Tags and follow-ups',
         posts: {
           'git-commands-in-a-release-cycle': 'The feature, the release, the tag and the follow-up on a protected branch.',
+          'releases-people-can-verify': 'Signatures, provenance and pinned builds that users can check.',
         },
       },
     ],
-    tools: [],
-    related: ['GitHub', 'CI/CD'],
+    tools: ['Gitflow', 'GitHub'],
+    related: ['CI/CD', 'Docker', 'Tools'],
   },
   java: {
     lead: 'posts on Java: configuration, security, data and web APIs.',
@@ -362,7 +629,10 @@ export const BOARDS: Record<string, Board> = {
       {
         name: 'Run',
         about: 'Getting a server up',
-        posts: { 'mysql-docker-image': 'Pull a MySQL image and run a few basic commands against it.' },
+        posts: {
+          'mysql-docker-image': 'Pull a MySQL image and run a few basic commands against it.',
+          'aws-relational-database-mysql': 'Creating a MySQL database on AWS RDS.',
+        },
       },
       {
         name: 'Use',
@@ -379,6 +649,7 @@ export const BOARDS: Record<string, Board> = {
           'building-a-real-time-data-pipeline-using-python-mysql-kafka-and-clickhouse':
             'An architecture for streaming, processing and visualizing data as it arrives.',
           'replicate-mysql-database-in-clickhouse-using': 'The replication setup, including server configuration.',
+          'change-data-capture-cdc-mysql': 'MySQL changes through Debezium, Kafka and ksqlDB, with a sink back into MySQL.',
         },
       },
       {

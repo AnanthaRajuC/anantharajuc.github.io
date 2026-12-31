@@ -235,6 +235,8 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .board[data-view='stages'] .tag-list-view, .board[data-view='list'] .stages { display: none; }
 .board-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 3rem; margin-bottom: 2rem; }
 .board-head h1 { margin: 0 0 0.16em; font-size: clamp(4rem, 15cqi, 10.5rem); font-weight: 700; line-height: 0.85; letter-spacing: -0.02em; }
+/* A long name is set smaller, to stay on one line beside the intro. */
+.board-head h1.long { font-size: clamp(2.6rem, 8cqi, 6rem); }
 .board-head > div { flex: 1 1 18rem; max-width: 34rem; }
 .board-head p { margin: 0 0 0.4rem; color: var(--muted); font-size: 1rem; line-height: 1.5; }
 .board-head .board-lead { color: var(--text); font-size: 1.35rem; line-height: 1.4; }
@@ -249,6 +251,8 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .board-views button { min-height: 2.75rem; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font: 0.9375rem var(--sans); cursor: pointer; }
 .board-views button[aria-pressed='true'] { border-bottom-color: var(--accent); color: var(--text); font-weight: 700; }
 .stages { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); align-items: start; }
+/* The headings share a row, so the bands are all one height. */
+.stage { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; row-gap: 0; }
 .stage > header { position: relative; padding: 1rem 1.5rem; background: var(--accent); color: var(--bg); }
 .stage > header h2 { margin: 0; color: inherit; font-size: 1.6rem; line-height: 1.3; }
 .stage > header p { margin: 0; font: 0.875rem/1.5 var(--sans); }
@@ -274,10 +278,17 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .related-topics a { text-decoration: none; }
 .related-topics a:hover { color: var(--accent); }
 .related-topics .every-topic { margin-left: auto; color: var(--accent); font-weight: 700; }
+/* Five columns are narrow: titles grow less, and they wrap sooner. */
+.stages.many h3 { font-size: calc(1rem + var(--min) * 0.08rem); }
+@container (max-width: 66rem) {
+  .stages.many { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 1.5rem; }
+}
 @container (max-width: 54rem) {
+  .stages.many,
   .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.5rem; }
 }
 @container (max-width: 30rem) {
+  .stages.many,
   .stages { grid-template-columns: minmax(0, 1fr); }
   .board-head .board-lead { font-size: 1.15rem; }
 }
@@ -675,15 +686,17 @@ body:has(.tag-view:not([data-view='list'])) .rail.right, body:has(.tag-view[data
 @media (min-width: 72rem) { .tag-list-view:has(.year + .year) { padding-right: 7rem; } }
 @media (prefers-reduced-motion: reduce) { .rail, .rail a::before { transition: none; } }
 
-/* On the tag screens the rail has its own column, and stays in view as the page scrolls. */
-/* The rows close up to suit the window's height, so the whole list shows without
-   scrolling. About 38 rows fit in the space under the header. */
-.tag-rail { --row: clamp(0.8rem, calc((100dvh - var(--header) - 3.5rem) / 39), 1.45rem); position: sticky; top: calc(var(--header) + 1.5rem); left: auto; transform: none; align-self: start; align-content: start; max-height: calc(100dvh - var(--header) - 3rem); overflow-y: auto; scrollbar-width: thin; gap: 0; padding: 0.25rem 0; letter-spacing: 0.08em; }
+/* On the tag screens the rail has a column kept clear for it, and sits half way down the
+   window like the other rails. It scrolls by itself only if the window is very short. */
+.tag-rail { --row: 1.45rem; width: 12rem; max-height: calc(100dvh - var(--header) - 3rem); overflow-y: auto; scrollbar-width: thin; align-content: start; gap: 0; padding: 0.25rem 0; letter-spacing: 0.08em; }
 .tag-rail a, .tag-rail p { line-height: var(--row); }
+/* A merged subject stands for a whole run of tags, so it is set as strongly as their headings. */
+.tag-rail .subject { margin-top: calc(var(--row) * 0.35); color: var(--text); font-weight: 700; }
 /* The subject each run of tags belongs to. */
 .tag-rail p { margin: calc(var(--row) * 0.35) 0 0; color: var(--text); font-weight: 700; }
 @media (min-width: 64rem) {
   .with-rail { display: grid; grid-template-columns: 12rem minmax(0, 1fr); column-gap: 2rem; }
+  .with-rail > :not(.tag-rail) { grid-column: 2; }
   .tag-rail { display: grid; }
   /* The rail's "All tags" does this job. */
   .with-rail .back { display: none; }

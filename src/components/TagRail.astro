@@ -1,5 +1,5 @@
 ---
-import { getTags, tagSlug } from '../lib/site';
+import { getSubjects, getTags, tagSlug } from '../lib/site';
 import { CATEGORIES } from '../lib/topics';
 
 interface Props {
@@ -10,30 +10,37 @@ interface Props {
 const { current } = Astro.props;
 const tags = (await getTags()).sort((a, b) => a.name.localeCompare(b.name));
 const bySlug = new Map(tags.map((tag) => [tag.slug, tag]));
-const groups = CATEGORIES.map((category) => ({
-  name: category.name,
-  tags: category.tags.flatMap((name) => bySlug.get(tagSlug(name)) ?? []),
-})).filter((group) => group.tags.length > 0);
-const listed = new Set(groups.flatMap((group) => group.tags.map((tag) => tag.slug)));
+const subjects = await getSubjects();
+const groups = CATEGORIES.filter((category) => !category.merged)
+  .map((category) => ({
+    name: category.name,
+    tags: category.tags.flatMap((name) => bySlug.get(tagSlug(name)) ?? []),
+  }))
+  .filter((group) => group.tags.length > 0);
+const listed = new Set([...groups.flatMap((group) => group.tags.map((tag) => tag.slug)), ...subjects.flatMap((subject) => subject.members)]);
 const rest = tags.filter((tag) => !listed.has(tag.slug));
 if (rest.length) groups.push({ name: 'Other', tags: rest });
 ---
 
 <nav class="rail tag-rail" aria-label="Topics">
   <a href="/tags/" aria-current={current ? undefined : 'page'}><span>All tags</span></a>
-  {groups.map((group) => (
-    <>
-      <p>{group.name}</p>
-      {group.tags.map((tag) => (
-        <a href={`/tag/${tag.slug}/`} aria-current={tag.slug === current ? 'page' : undefined}><span>{tag.name}</span></a>
-      ))}
-    </>
+  {subjects.map((subject) => (
+    // A tag inside the subject marks it too, so the rail still says where you are.
+    <a class="subject" href={`/tag/${subject.slug}/`} aria-current={current === subject.slug ? 'page' : current && subject.members.includes(current) ? 'true' : undefined}>
+      <span>{subject.name}</span>
+    </a>
   ))}
+  {groups.map((group) =>
+    // A heading over one tag of the same name would say it twice.
+    group.tags.length === 1 && group.tags[0].name === group.name ? (
+      <a class="subject" href={`/tag/${group.tags[0].slug}/`} aria-current={group.tags[0].slug === current ? 'page' : undefined}><span>{group.name}</span></a>
+    ) : (
+      <>
+        <p>{group.name}</p>
+        {group.tags.map((tag) => (
+          <a href={`/tag/${tag.slug}/`} aria-current={tag.slug === current ? 'page' : undefined}><span>{tag.name}</span></a>
+        ))}
+      </>
+    ),
+  )}
 </nav>
-
-<script>
-  // On short windows the rail scrolls by itself, so bring the current tag into its view.
-  const rail = document.querySelector<HTMLElement>('.tag-rail')!;
-  const current = rail.querySelector<HTMLElement>('[aria-current]');
-  if (current) rail.scrollTop = current.offsetTop - rail.offsetTop - rail.clientHeight / 2;
-</script>

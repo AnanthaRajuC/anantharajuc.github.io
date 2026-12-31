@@ -1,6 +1,6 @@
 import { getEntry } from 'astro:content';
 import { SHELVES } from '../lib/books';
-import { formatDate, getAllPosts, getProjects, getTags, isArchived, plainText, summary, type Post } from '../lib/site';
+import { formatDate, getAllPosts, getProjects, getSubjects, getTags, isArchived, plainText, summary, type Post } from '../lib/site';
 
 // Everything the search popup looks through, fetched the first time it is opened.
 // Posts are split at their headings, so a result can open at the right section.
@@ -55,7 +55,7 @@ export async function GET() {
 
   return Response.json([
     ...(await getAllPosts()).flatMap(sections),
-    ...(await getTags()).map((tag): Section => ({
+    ...[...(await getTags()), ...(await getSubjects())].map((tag): Section => ({
       k: 'topic',
       t: tag.name,
       h: '',

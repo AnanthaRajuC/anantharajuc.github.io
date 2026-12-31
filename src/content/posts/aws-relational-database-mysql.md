@@ -3,7 +3,7 @@ title: "AWS Relational Database: MySQL"
 date: 2021-07-08
 updated: 2024-06-30
 description: "Creating MySQL Database via the AWS RDS service."
-tags: ["AWS"]
+tags: ["AWS", "MySQL"]
 image: "https://images.unsplash.com/photo-1624008915317-cb3ad69b16ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDIxfHxzdG9yYWdlJTIwYm94fGVufDB8fHx8MTY0Njg4MDkyNw&ixlib=rb-1.2.1&q=80&w=2000"
 imageCredit: {"name": "Jake Nebov", "url": "https://unsplash.com/@jaken?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---

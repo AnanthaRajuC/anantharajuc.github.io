@@ -13,7 +13,7 @@ interface Props {
 const { name, posts, board } = Astro.props;
 const tags = await getTags();
 
-const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'];
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty', 'Twenty-one', 'Twenty-two', 'Twenty-three', 'Twenty-four', 'Twenty-five', 'Twenty-six', 'Twenty-seven', 'Twenty-eight', 'Twenty-nine', 'Thirty'];
 const count = WORDS[posts.length] ?? String(posts.length);
 
 const start = posts.find((post) => post.id === board.start?.id);
@@ -34,7 +34,7 @@ const related = board.related.flatMap((wanted) => tags.find((tag) => tag.slug ==
 <div class="tag-view board" data-view="stages">
   <a class="back" href="/tags/">← All tags</a>
   <header class="board-head">
-    <h1>{name}</h1>
+    <h1 class:list={{ long: name.length > 12 }}>{name}</h1>
     <div>
       <p class="board-lead">{count} {board.lead}</p>
       {start && board.start && (
@@ -98,7 +98,7 @@ const related = board.related.flatMap((wanted) => tags.find((tag) => tag.slug ==
     }
   </script>
 
-  <div class:list={['stages', { arrows: board.flow }]} style={`--columns: ${stages.length}`}>
+  <div class:list={['stages', { arrows: board.flow, many: stages.length > 4 }]} style={`--columns: ${stages.length}`}>
     {stages.map((stage) => (
       <section class="stage">
         <header>
