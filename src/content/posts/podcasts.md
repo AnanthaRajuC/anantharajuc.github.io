@@ -1,7 +1,7 @@
 ---
 title: "Podcasts - Select compilation of Engineering and few Business Podcasts"
 date: 2018-07-29
-updated: 2024-06-22
+updated: 2026-12-31
 description: "Select compilation of Engineering and few Business Podcasts."
 tags: ["Personal"]
 image: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDEyfHxwb2RjYXN0fGVufDB8fHx8MTY0NjU3MTQ2NQ&ixlib=rb-1.2.1&q=80&w=2000"
@@ -27,6 +27,11 @@ imageCredit: {"name": "Mohammad Metri", "url": "https://unsplash.com/@mohammadme
 **[Internet History Podcast](http://www.internethistorypodcast.com/)**\
 **Host(s):** [Brian McCullough](https://twitter.com/brianmcc) **| Topic:** Internet History, Business Stories/Lessons\
 **Description:** An interactive history project producing a book on the history of the internet era by crowdsourcing facts and first-person accounts from listeners. Each podcast represents a new chapter focusing on some section of internet history.
+
+**[The Give First Podcast](https://givefirst.techstars.com/episodes)**\
+**Host(s):** David Cohen, Brad Feld\
+**Topic:** entrepreneurship\
+**Description:** Atalk with mentors and founders about what giving first looks like in action, and how it makes great entrepreneurship possible
 
 ## Blockchain and Crypto
 
@@ -136,39 +141,39 @@ imageCredit: {"name": "Mohammad Metri", "url": "https://unsplash.com/@mohammadme
 **Host(s)::** [Kevin Scott](https://twitter.com/kevin_scott) **| Topic:** Technology\
 **Description:** Behind the Tech invites listeners to geek out with an amazing lineup of tech heroes who have made our modern world possible.
 
-## Various
+**[Level-up Engineering](https://codingsans.com/engineering-management-podcast)**\
+**Host(s):** [CodingSans](https://twitter.com/codingsans)\
+**Topic:** Technology\
+**Description:** Reveals actionable management secrets from some of the most successful tech leaders.
 
-### Podcasts featuring various Engineering and Technology related topics.
+## Software Engineering
 
 **[Software Engineering Daily](https://softwareengineeringdaily.com/)**\
 **Host(s):** [Jeff Meyerson](https://twitter.com/the_prion?lang=en)\
 **Topic:** Software Engineering\
 **Description:** Features daily interviews about technical software topics.
 
-**[Developer on Fire](http://developeronfire.com/)**\
-**Host(s):** [Dave Rael](https://twitter.com/raelyard)\
-**Topic:** Developer Bio's\
-**Description:** Inspiring software developers tell their stories. The podcast that shares the humanity of developers and tells stories of some of the amazing people in software.
-
-**[CodeNewbie](https://www.codenewbie.org/podcast)**\
-**Host(s):** [Saron](https://twitter.com/saronyitbarek)\
-**Topic:** Tech News\
-**Description:** Stories from people on their coding journey.
-
 **[egghead.io developer chats](https://egghead.simplecast.fm/)**\
 **Host(s):** [John Lindquist](https://twitter.com/johnlindquist) and [Joel Hooks](https://twitter.com/jhooks)\
 **Topic:** Web Development\
 **Description:** egghead.io instructors talk about the latest and greatest in web development. These conversations will take you deeper into the human side of coding web applications and deliver insight that you might not expect.
+
+**[A Bootiful Podcast](https://podcasts.apple.com/us/podcast/a-bootiful-podcast/id1438691771)**\
+**Host(s):** [Josh Long](https://twitter.com/starbuxman)\
+**Topic:** Technology Ecosystem\
+**Description:** A Podcast, a celebration of the real heroes that drive ecosystems.
 
 **[Stack Stories](https://soundcloud.com/stack-stories)**\
 **Host(s):** -\
 **Topic:** Tech News\
 **Description:** Tech stack confessions from the world's best software engineering teams.
 
-**[ProgrammableWeb's Developers Rock Podcast](https://soundcloud.com/programmableweb)**\
-**Host(s):** -\
-**Topic:** API Economy\
-**Description:** ProgrammableWeb.com's editor-in-chief discuss current events regarding Web and Mobile Application Development and the API economy.
+**[Unsupervised Learning with Daniel Miessler](https://overcast.fm/itunes1099711235/unsupervised-learning-with-daniel-miessler)**\
+**Host(s):** [Daniel Miessler](https://twitter.com/danielmiessler)\
+**Topic:** Security, Technology and Humans\
+**Description:** Security, Technology and Humans
+
+## Data and AI
 
 **[This Week in Machine Learning & AI](https://twimlai.com/)**\
 **Host(s):** [Sam Charrington](https://twitter.com/samcharrington)\
@@ -185,32 +190,31 @@ imageCredit: {"name": "Mohammad Metri", "url": "https://unsplash.com/@mohammadme
 **Topic:** Data Engineering\
 **Description:** Weekly podcast featuring short mini-episodes explaining high level concepts in data science, and longer interview segments with researchers and practitioners.
 
+## APIs
+
+**[ProgrammableWeb's Developers Rock Podcast](https://soundcloud.com/programmableweb)**\
+**Host(s):** -\
+**Topic:** API Economy\
+**Description:** ProgrammableWeb.com's editor-in-chief discuss current events regarding Web and Mobile Application Development and the API economy.
+
 **[API Academy](https://soundcloud.com/user-426834320)**\
 **Host(s):** -\
 **Topic:** API's\
 **Description:** APIs, the web and network based software.
 
+## Developer Stories
+
+**[Developer on Fire](http://developeronfire.com/)**\
+**Host(s):** [Dave Rael](https://twitter.com/raelyard)\
+**Topic:** Developer Bio's\
+**Description:** Inspiring software developers tell their stories. The podcast that shares the humanity of developers and tells stories of some of the amazing people in software.
+
+**[CodeNewbie](https://www.codenewbie.org/podcast)**\
+**Host(s):** [Saron](https://twitter.com/saronyitbarek)\
+**Topic:** Tech News\
+**Description:** Stories from people on their coding journey.
+
 **[Mapping The Journey](https://www.mappingthejourney.com/)**\
 **Host(s):** [Mapping The Journey](https://twitter.com/MappingJourney)\
 **Topic:** Engineers\
 **Description:** A podcast with people who are making tremendous strides in tech yet whose stories are seldom heard.
-
-**[Unsupervised Learning with Daniel Miessler](https://overcast.fm/itunes1099711235/unsupervised-learning-with-daniel-miessler)**\
-**Host(s):** [Daniel Miessler](https://twitter.com/danielmiessler)\
-**Topic:** Security, Technology and Humans\
-**Description:** Security, Technology and Humans
-
-**[A Bootiful Podcast](https://podcasts.apple.com/us/podcast/a-bootiful-podcast/id1438691771)**\
-**Host(s):** [Josh Long](https://twitter.com/starbuxman)\
-**Topic:** Technology Ecosystem\
-**Description:** A Podcast, a celebration of the real heroes that drive ecosystems.
-
-**[Level-up Engineering](https://codingsans.com/engineering-management-podcast)**\
-**Host(s):** [CodingSans](https://twitter.com/codingsans)\
-**Topic:** Technology\
-**Description:** Reveals actionable management secrets from some of the most successful tech leaders.
-
-**[The Give First Podcast](https://givefirst.techstars.com/episodes)**\
-**Host(s):** David Cohen, Brad Feld\
-**Topic:** entrepreneurship\
-**Description:** Atalk with mentors and founders about what giving first looks like in action, and how it makes great entrepreneurship possible
