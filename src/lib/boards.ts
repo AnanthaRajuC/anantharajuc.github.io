@@ -260,8 +260,6 @@ export const BOARDS: Record<string, Board> = {
         posts: {
           'ubuntu-post-install-script': 'A script that installs the essentials on a fresh Ubuntu system.',
           'gnome-shell-extensions': 'GNOME Shell, IntelliJ IDEA and browser plugins, with what each one does.',
-          'enabling-windows-subsystem-for-linux-on-windows-10-with-ubuntu-via-cli': 'WSL on Windows 10, from the command line.',
-          'enabling-windows-subsystem-for-linux-on-windows-10-with-ubuntu-via-settings-gui': 'WSL on Windows 10, through Settings.',
         },
       },
       {
