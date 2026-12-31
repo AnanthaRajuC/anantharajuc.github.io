@@ -47,7 +47,7 @@ const most = tags[0]?.posts.length ?? 1;
                 </li>
               ))}
             </ul>
-            {tag.posts.length > 3 && <a class="all" href={`/tag/${tag.slug}/${tag.posts.length > 5 ? '#all' : ''}`}>All {tag.posts.length} posts →</a>}
+            {tag.posts.length > 3 && <a class="all" href={`/tag/${tag.slug}/`}>All {tag.posts.length} posts →</a>}
           </li>
         ))}
       </ul>

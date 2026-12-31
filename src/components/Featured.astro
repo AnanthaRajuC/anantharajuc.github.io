@@ -218,7 +218,7 @@ const tags = (await getTags()).sort((a, b) => b.posts.length - a.posts.length ||
     // A link to the whole list, when there is more than one screenful.
     const total = Number(chip.dataset.count ?? 0);
     all.hidden = total <= 3;
-    all.href = `${chip.href}${total > 5 ? '#all' : ''}`;
+    all.href = chip.href;
     all.textContent = `All ${total} ${chip.dataset.name} posts →`;
 
     // Remember the choice, so Back from a post shows the same cards.
