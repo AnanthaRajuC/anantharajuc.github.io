@@ -14,9 +14,14 @@
   const label = button.querySelector<HTMLElement>('.time-left')!;
   const ring = button.querySelector<SVGElement>('.done')!;
   const article = document.querySelector<HTMLElement>('article[data-minutes]');
+  const footer = document.querySelector<HTMLElement>('.site-footer');
 
   const update = () => {
     button.hidden = scrollY < 400;
+
+    // When the footer scrolls into view, ride above its top line instead of sitting on it.
+    const footerShowing = footer ? innerHeight - footer.getBoundingClientRect().top : 0;
+    button.style.bottom = footerShowing > 0 ? `${Math.max(20, footerShowing + 8)}px` : '';
 
     // Through the article where there is one, otherwise through the page.
     const box = article?.getBoundingClientRect();

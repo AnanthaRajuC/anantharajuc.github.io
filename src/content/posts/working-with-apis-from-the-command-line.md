@@ -7,7 +7,7 @@ image: "https://images.unsplash.com/photo-1426927308491-6380b6a9936f?ixid=NHwxMj
 imageCredit: {"name": "Barn Images", "url": "https://unsplash.com/@barnimages"}
 ---
 
-`curl` gets you a response from an API. A few more tools make that response easier to read, build and test, and they work the same way on Windows and Linux. Only installing them and quoting differ.
+`curl` gets you a response from an API. A few more tools make that response easier to read, build and test, and they work the same way on Windows and Linux. Only installing them and quoting differ. The screenshots are from Ubuntu 26.04.
 
 ## Start with curl
 
@@ -25,6 +25,8 @@ curl -s "https://postman-echo.com/get?test=123&lang=en"
 ```
 
 The quotes matter. Without them, `&` is read as the end of the command.
+
+![Terminal showing the curl version, then the JSON that postman-echo returns on one line](/content/images/2026/12/api-tools-1-curl.png)
 
 **In Windows PowerShell 5.1, `curl` is something else.** It is an alias for `Invoke-WebRequest`, which takes different options. Type `curl.exe` there to get the real one.
 
@@ -82,6 +84,8 @@ curl -s "https://postman-echo.com/get?test=123" | jq -r ".args.test"
 
 This prints `123`. The `-r` option leaves off the quotes around a string.
 
+![Terminal showing jq printing 123, then the args object formatted and coloured](/content/images/2026/12/api-tools-2-jq.png)
+
 ## Read YAML with yq
 
 Take this `docker-compose.yml`:
@@ -109,6 +113,8 @@ yq ".services.db.image" docker-compose.yml
 yq -o=json "." docker-compose.yml | jq -r ".services.web.image"
 ```
 
+![Terminal showing yq listing the web and db services, printing postgres:17, and passing JSON to jq to print nginx:1.27](/content/images/2026/12/api-tools-3-yq.png)
+
 ## Send JSON with xh
 
 ```shell
@@ -116,6 +122,8 @@ xh -b https://postman-echo.com/post name=demo age:=30
 ```
 
 `name=demo` is sent as a string and `age:=30` as a number. There are no headers to set and no JSON to escape. `-b` prints only the response body.
+
+![Terminal showing xh posting a name and an age, with the formatted and coloured response](/content/images/2026/12/api-tools-4-xh.png)
 
 ## Turn a request into a test with Hurl
 
@@ -133,6 +141,8 @@ Then run it:
 ```shell
 hurl --test test.hurl
 ```
+
+![Terminal showing Hurl reporting one request executed and one file succeeded](/content/images/2026/12/api-tools-5-hurl.png)
 
 Hurl reports whether the status and the value matched, and returns a non-zero exit code if they did not, so it fits into a build script.
 
