@@ -231,6 +231,55 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
   .story .story-summary { -webkit-line-clamp: 3; font-size: 0.875rem; }
 }
 
+/* A board: the tag's name writ large, then its posts in columns, one for each stage */
+.board[data-view='stages'] .tag-list-view, .board[data-view='list'] .stages { display: none; }
+.board-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 3rem; margin-bottom: 2rem; }
+.board-head h1 { margin: 0; font-size: clamp(4rem, 15cqi, 10.5rem); font-weight: 700; line-height: 0.85; letter-spacing: -0.02em; }
+.board-head > div { flex: 1 1 18rem; max-width: 34rem; }
+.board-head p { margin: 0 0 0.4rem; color: var(--muted); font-size: 1rem; line-height: 1.5; }
+.board-head .board-lead { color: var(--text); font-size: 1.35rem; line-height: 1.4; }
+.board-head a { color: var(--accent); font-weight: 700; }
+.board-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 2rem; margin-bottom: 1.5rem; font-family: var(--sans); }
+.tool-filter, .board-views { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.tool-filter span { margin-right: 0.5rem; color: var(--muted); font-size: 0.9375rem; }
+.tool-filter button { min-height: 2.5rem; padding: 0 0.9rem; border: 1px solid var(--rule); border-radius: 6px; background: none; color: var(--text); font: 700 0.875rem var(--sans); cursor: pointer; }
+.tool-filter button:hover { border-color: var(--accent); }
+.tool-filter button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+.board-views { gap: 1.25rem; }
+.board-views button { min-height: 2.75rem; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font: 0.9375rem var(--sans); cursor: pointer; }
+.board-views button[aria-pressed='true'] { border-bottom-color: var(--accent); color: var(--text); font-weight: 700; }
+.stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
+.stage > header { position: relative; padding: 1rem 1.5rem; background: var(--accent); color: var(--bg); }
+.stage > header h2 { margin: 0; color: inherit; font-size: 1.6rem; line-height: 1.3; }
+.stage > header p { margin: 0; font: 0.875rem/1.5 var(--sans); }
+/* The point of the arrow into the next stage. */
+.stage > header svg { position: absolute; top: 0; right: 0; width: 1.25rem; height: 100%; fill: none; stroke: color-mix(in srgb, var(--bg) 60%, transparent); stroke-width: 2; }
+.stage-posts, .also ul, .related-topics ul { margin: 0; padding: 0; list-style: none; }
+.stage-posts { padding: 0 1rem; }
+.stage-posts li { padding: 1.25rem 0; border-bottom: 1px solid var(--rule); }
+.stage-posts h3 { margin: 0 0 0.6rem; font-size: calc(1rem + var(--min) * 0.11rem); line-height: 1.25; text-wrap: pretty; }
+.stage-posts h3 a { text-decoration: none; }
+.stage-posts p { margin: 0; color: var(--muted); font-size: 0.975rem; line-height: 1.5; }
+.stage-posts .when { display: flex; gap: 1rem; margin-top: 0.5rem; font: 0.8125rem var(--sans); }
+.stage .none { margin: 0; padding: 1.25rem 1rem; color: var(--muted); font: 0.875rem var(--sans); }
+.stages-note, .also { grid-column: 1 / -1; }
+.stages-note { margin: 1.25rem 1rem 0; color: var(--muted); font: 0.875rem var(--sans); }
+.also { margin: 2rem 1rem 0; }
+.also h2 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+.related-topics { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem 2rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 2px solid var(--text); font: 0.9375rem var(--sans); }
+.related-topics h2 { margin: 0; font-size: 1.25rem; }
+.related-topics ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+.related-topics a { text-decoration: none; }
+.related-topics a:hover { color: var(--accent); }
+.related-topics .every-topic { margin-left: auto; color: var(--accent); font-weight: 700; }
+@container (max-width: 54rem) {
+  .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.5rem; }
+}
+@container (max-width: 30rem) {
+  .stages { grid-template-columns: minmax(0, 1fr); }
+  .board-head .board-lead { font-size: 1.15rem; }
+}
+
 /* What the blog covers, in a line above the highlights. */
 .intro { margin: 0 0 0.75rem; }
 
@@ -620,7 +669,7 @@ html:has(.search[open]) { overflow: hidden; }
 .rail.right { left: auto; right: 1.75rem; }
 .rail.right a { flex-direction: row-reverse; }
 /* A tag's years belong to its list, which leaves room for them. */
-body:has(.tag-view[data-view='cards']) .rail.right { display: none; }
+body:has(.tag-view:not([data-view='list'])) .rail.right, body:has(.tag-view[data-filtered]) .rail.right { display: none; }
 @media (min-width: 72rem) { .tag-list-view:has(.year + .year) { padding-right: 7rem; } }
 @media (prefers-reduced-motion: reduce) { .rail, .rail a::before { transition: none; } }
 
