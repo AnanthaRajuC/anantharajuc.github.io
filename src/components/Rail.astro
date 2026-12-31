@@ -6,19 +6,21 @@ interface Props {
   items: { id: string; name: string }[];
   /** Show the rail only while this element is beside it. */
   beside?: string;
+  /** For a page whose left side is taken. */
+  right?: boolean;
 }
 
-const { label, items, beside } = Astro.props;
+const { label, items, beside, right = false } = Astro.props;
 ---
 
-<nav class:list={['rail', { hide: beside }]} aria-label={label} data-beside={beside}>
+<nav class:list={['rail', { hide: beside, right }]} aria-label={label} data-beside={beside}>
   <a href="#top"><span>Start</span></a>
   {items.map((item) => <a href={`#${item.id}`}><span>{item.name}</span></a>)}
 </nav>
 
 <script>
   // Marks the part of the page you are reading.
-  const rail = document.querySelector<HTMLElement>('.rail')!;
+  const rail = document.querySelector<HTMLElement>('.rail:not(.tag-rail)')!;
   const links = [...rail.querySelectorAll('a')];
   const parts = links.slice(1).map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))!);
   const beside = rail.dataset.beside ? document.querySelector<HTMLElement>(rail.dataset.beside) : null;

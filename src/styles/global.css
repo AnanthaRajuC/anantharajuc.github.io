@@ -616,6 +616,12 @@ html:has(.search[open]) { overflow: hidden; }
 .rail a[aria-current] { color: var(--text); font-weight: 700; }
 .rail a[aria-current]::before { width: 2.5rem; height: 2px; background: var(--accent); }
 @media (min-width: 72rem) { .rail { display: grid; } }
+/* On the right the marks sit on the outer side, as they do on the left. */
+.rail.right { left: auto; right: 1.75rem; }
+.rail.right a { flex-direction: row-reverse; }
+/* A tag's years belong to its list, which leaves room for them. */
+body:has(.tag-view[data-view='cards']) .rail.right { display: none; }
+@media (min-width: 72rem) { .tag-list-view:has(.year + .year) { padding-right: 7rem; } }
 @media (prefers-reduced-motion: reduce) { .rail, .rail a::before { transition: none; } }
 
 /* On the tag screens the rail has its own column, and stays in view as the page scrolls. */
