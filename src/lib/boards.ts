@@ -73,6 +73,57 @@ export const BOARDS: Record<string, Board> = {
     tools: ['ClickHouse', 'MySQL', 'Kafka', 'Superset', 'dbt', 'Python'],
     related: ['ClickHouse', 'MySQL', 'PostgreSQL', 'Docker'],
   },
+  databases: {
+    flow: true,
+    lead: 'posts on running databases, using them, copying data between them and coping with load.',
+    stages: [
+      {
+        name: 'Set up',
+        about: 'Getting a server running',
+        posts: {
+          'mysql-docker-image': 'Pull a MySQL image and run a few basic commands against it.',
+          postgresql: 'PostgreSQL and pgAdmin in Docker containers.',
+          clickhouse: 'Download it, run the server, connect with the client.',
+          'aws-relational-database-mysql': 'Creating a MySQL database on AWS RDS.',
+        },
+      },
+      {
+        name: 'Use',
+        about: 'Commands, features and code',
+        posts: {
+          'mysql-relational-database-management-system-commands': 'MySQL commands for quick reference.',
+          'mongodb-nosql-database-commands': 'Commonly used MongoDB commands.',
+          'mysql-event-scheduler': 'One-time, delayed and recurring events.',
+          'mysql-aes': 'AES_ENCRYPT() in MySQL, and decrypting in SQL and in Java.',
+          'spring-boot-and-nosql-database-mongodb': 'Using MongoDB from Spring Boot.',
+          'dbt-core': 'Using dbt-core, and running it from Dagster.',
+          'superset-reports-from-a-rest-api':
+            'Charts, dashboards and emailed reports from published APIs only, plus the traps that give wrong totals.',
+        },
+      },
+      {
+        name: 'Replicate',
+        about: 'Sending changes elsewhere',
+        posts: {
+          'change-data-capture-cdc-mysql': 'MySQL changes through Debezium, Kafka and ksqlDB, with a sink back into MySQL.',
+          'change-data-capture-cdc-with-p': 'PostgreSQL changes through Debezium and Kafka with Docker Compose.',
+          'replicate-mysql-database-in-clickhouse-using': 'The replication setup, including server configuration.',
+          'building-a-real-time-data-pipeline-using-python-mysql-kafka-and-clickhouse':
+            'An architecture for streaming, processing and visualizing data as it arrives.',
+        },
+      },
+      {
+        name: 'Scale',
+        about: 'Volume and load',
+        posts: {
+          'storing-250-million-audit-records': 'The ClickHouse table design, the reads that failed, and how to plan for deletion.',
+          'load-testing-lessons': 'How the first load test numbers were wrong, and a checklist.',
+        },
+      },
+    ],
+    tools: ['MySQL', 'PostgreSQL', 'ClickHouse', 'MongoDB', 'Docker'],
+    related: ['Change Data Capture', 'Docker', 'Java', 'Apache Kafka'],
+  },
   lists: {
     lead: 'lists of software, plugins, services and reading that are worth keeping.',
     start: {
@@ -370,7 +421,10 @@ export const BOARDS: Record<string, Board> = {
       {
         name: 'Run',
         about: 'Getting a server up',
-        posts: { 'mysql-docker-image': 'Pull a MySQL image and run a few basic commands against it.' },
+        posts: {
+          'mysql-docker-image': 'Pull a MySQL image and run a few basic commands against it.',
+          'aws-relational-database-mysql': 'Creating a MySQL database on AWS RDS.',
+        },
       },
       {
         name: 'Use',

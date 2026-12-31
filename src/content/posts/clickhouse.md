@@ -2,7 +2,7 @@
 title: "ClickHouse"
 date: 2023-11-13
 description: "A short introduction to ClickHouse, the column-oriented database: downloading it, running the server and connecting with the client."
-tags: ["Data"]
+tags: ["ClickHouse", "Data"]
 image: "https://images.unsplash.com/photo-1542274368-443d694d79aa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc3M3wwfDF8c2VhcmNofDh8fHZlcnRpY2FsJTIwcGlwZXN8ZW58MHx8fHwxNjk5ODgxODgzfDA&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "Victor", "url": "https://unsplash.com/@victor_g?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---
