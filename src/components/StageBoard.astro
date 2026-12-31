@@ -1,0 +1,145 @@
+---
+import PostList from './PostList.astro';
+import type { Board } from '../lib/boards';
+import { formatDate, getTags, readingMinutes, summary, tagSlug, type Post } from '../lib/site';
+
+interface Props {
+  name: string;
+  /** The tag's posts, newest first. */
+  posts: Post[];
+  board: Board;
+}
+
+const { name, posts, board } = Astro.props;
+const tags = await getTags();
+
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'];
+const count = WORDS[posts.length] ?? String(posts.length);
+
+const start = posts.find((post) => post.id === board.start.id);
+const stages = board.stages.map((stage) => ({
+  ...stage,
+  entries: posts.filter((post) => post.id in stage.posts).map((post) => ({ post, line: stage.posts[post.id] })),
+}));
+const placed = new Set(stages.flatMap((stage) => stage.entries.map(({ post }) => post.id)));
+const unplaced = posts.filter((post) => post !== start && !placed.has(post.id));
+
+const names = (post: Post) => [post.data.title, ...post.data.tags, summary(post)].join(' ').toLowerCase();
+const tools = board.tools
+  .map((tool) => ({ tool, paths: posts.filter((post) => names(post).includes(tool.toLowerCase())).map((post) => `/${post.id}/`) }))
+  .filter(({ paths }) => paths.length > 0);
+const related = board.related.flatMap((wanted) => tags.find((tag) => tag.slug === tagSlug(wanted)) ?? []);
+---
+
+<div class="tag-view board" data-view="stages">
+  <a class="back" href="/tags/">← All tags</a>
+  <header class="board-head">
+    <h1>{name}</h1>
+    <div>
+      <p class="board-lead">{count} {board.lead}</p>
+      {start && (
+        <p>{board.start.before} <a href={`/${start.id}/`}>{board.start.link}</a> {board.start.after}</p>
+      )}
+    </div>
+  </header>
+
+  {/* Shown by the script below, so there are no dead buttons without it. */}
+  <div class="board-tools" hidden>
+    <div class="tool-filter" role="group" aria-label="Find a tool">
+      <span aria-hidden="true">Find a tool</span>
+      {tools.map(({ tool, paths }) => <button type="button" data-paths={paths.join(' ')} aria-pressed="false">{tool}</button>)}
+    </div>
+    <div class="board-views" role="group" aria-label="Arrange posts">
+      <button type="button" data-view="stages" aria-pressed="true">By stage</button>
+      <button type="button" data-view="list" aria-pressed="false">By date</button>
+    </div>
+  </div>
+  <p class="visually-hidden" role="status"></p>
+
+  <script is:inline>
+    {
+      const board = document.querySelector('.board');
+      const tools = board.querySelector('.board-tools');
+      const views = tools.querySelectorAll('.board-views button');
+      const chips = tools.querySelectorAll('.tool-filter button');
+      const show = (name) => {
+        board.dataset.view = name;
+        for (const button of views) button.setAttribute('aria-pressed', String(button.dataset.view === name));
+      };
+      let saved;
+      try { saved = localStorage.getItem('board-view'); } catch {}
+      show(saved === 'list' ? 'list' : 'stages');
+      for (const button of views) {
+        button.addEventListener('click', () => {
+          show(button.dataset.view);
+          // The year rail works out afresh where each year now is.
+          dispatchEvent(new Event('resize'));
+          try { localStorage.setItem('board-view', button.dataset.view); } catch {}
+        });
+      }
+      // One tool at a time; pressing it again shows everything.
+      for (const chip of chips) {
+        chip.addEventListener('click', () => {
+          const on = chip.getAttribute('aria-pressed') !== 'true';
+          for (const other of chips) other.setAttribute('aria-pressed', String(other === chip && on));
+          const paths = on ? new Set(chip.dataset.paths.split(' ')) : null;
+          for (const item of board.querySelectorAll('.stage-posts > li, .also li, .tag-list-view li')) {
+            item.hidden = !!paths && !paths.has(item.querySelector('a').getAttribute('href'));
+          }
+          for (const part of board.querySelectorAll('.tag-list-view .year, .also')) part.hidden = !part.querySelector('li:not([hidden])');
+          for (const stage of board.querySelectorAll('.stage')) stage.querySelector('.none').hidden = !!stage.querySelector('li:not([hidden])');
+          board.toggleAttribute('data-filtered', on);
+          const found = paths ? paths.size : 0;
+          board.querySelector('[role=status]').textContent = on ? `${found} ${found === 1 ? 'post' : 'posts'} with ${chip.textContent}` : '';
+          dispatchEvent(new Event('resize'));
+        });
+      }
+      tools.hidden = false;
+    }
+  </script>
+
+  <div class="stages">
+    {stages.map((stage) => (
+      <section class="stage">
+        <header>
+          <h2>{stage.name}</h2>
+          <p>{stage.about}</p>
+          <svg viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 0L18 50L2 100" vector-effect="non-scaling-stroke" /></svg>
+        </header>
+        <ul class="stage-posts">
+          {stage.entries.map(({ post, line }) => (
+            <li style={`--min: ${Math.min(readingMinutes(post), 8)}`}>
+              <h3><a href={`/${post.id}/`}>{post.data.title}</a></h3>
+              <p>{line}</p>
+              <p class="when">
+                <strong>{readingMinutes(post)} min</strong>
+                <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date, { day: 'numeric', month: 'short', year: 'numeric' })}</time>
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p class="none" hidden>Nothing at this stage.</p>
+      </section>
+    ))}
+    <p class="stages-note">Larger titles are longer reads.</p>
+    {unplaced.length > 0 && (
+      <section class="also">
+        <h2>Also here</h2>
+        <ul>{unplaced.map((post) => <li><a href={`/${post.id}/`}>{post.data.title}</a></li>)}</ul>
+      </section>
+    )}
+  </div>
+  <div class="tag-list-view">
+    <PostList posts={posts} />
+  </div>
+
+  <nav class="related-topics" aria-labelledby="related-topics">
+    <h2 id="related-topics">Related topics</h2>
+    <ul>
+      {related.map((tag) => (
+        <li><a href={`/tag/${tag.slug}/`}>{tag.name}, {tag.posts.length} {tag.posts.length === 1 ? 'post' : 'posts'}</a></li>
+      ))}
+    </ul>
+    <a class="every-topic" href="/tags/">See all {tags.length} topics</a>
+  </nav>
+</div>
