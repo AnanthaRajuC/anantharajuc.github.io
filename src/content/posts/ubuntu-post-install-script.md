@@ -1,46 +1,79 @@
 ---
 title: "Automating Your Ubuntu Setup: A Post-Installation Shell Script"
 date: 2022-12-03
-updated: 2024-05-26
+updated: 2026-12-31
 description: "A shell script that installs essential software and settings on a fresh Ubuntu system, and how to run and customize it."
 tags: ["Linux"]
 image: "https://images.unsplash.com/photo-1605791767308-46f38113f418?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDF8fGFmdGVyfGVufDB8fHx8MTY3MDA1MjA0Mw&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "Artem Maltsev", "url": "https://unsplash.com/@art_maltsev?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---
 
-Streamline your Ubuntu setup process with a post-installation shell script designed to automate the installation of essential software and configurations. This script simplifies the setup of a new Ubuntu system, saving you time and effort by handling common post-install tasks automatically.
+Setting up a new Ubuntu machine means typing the same install commands every time. This post-installation shell script runs them for you: it refreshes the package lists, installs the tools below, upgrades what is already there and tells you if anything failed.
 
-### Understanding Shell Scripts
+The script lives in the [ubuntu-post-install repository](https://github.com/AnanthaRajuC/ubuntu-post-install) on GitHub.
 
-A shell script is a computer program designed to be run by a Unix shell, serving as a command-line interpreter. By leveraging shell scripting, you can automate repetitive tasks and streamline your workflow on Ubuntu.
+## What it installs
 
-### Minimum Software Requirements
+| Tool | What it is for | Installed with |
+| --- | --- | --- |
+| `htop` | Interactive process viewer | snap |
+| `bpytop` | Resource monitor | snap |
+| `cpufetch` | CPU architecture at a glance | snap |
+| `fastfetch` or `neofetch` | System information | apt |
+| `bat` | `cat` with syntax highlighting and Git integration | apt |
+| `speedtest-cli` | Internet bandwidth test | apt |
+| `terminator` | Several terminals in one window | apt |
+| `tmux` | Terminal multiplexer | apt |
+| `gdu` | Fast disk usage analyzer | apt |
+| `wget` | File downloads over HTTP and FTP | apt |
+| Google Chrome | Web browser, on amd64 only | Google's `.deb` |
+| `vlc` | Media player | apt |
 
-To utilize this post-installation shell script, you need a system running [Ubuntu](https://ubuntu.com/), a popular Linux distribution known for its user-friendly interface and robustness.
+It installs `fastfetch` where your release has it, and `neofetch` on older ones.
 
-### Sample Project
+## Run it
 
-Explore the [Ubuntu Post Install Scripts repository](https://github.com/AnanthaRajuC/ubuntu-post-install) on GitHub to access the sample script and customize it according to your preferences.
+Open a terminal with <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd>, then:
 
-### Basic Usage
+```shell
+git clone https://github.com/AnanthaRajuC/ubuntu-post-install.git
+cd ubuntu-post-install
+sudo bash ubuntu-post-install.sh
+```
 
-1. **Open a Terminal Window:** Launch a terminal window on Ubuntu by pressing either of the following key combinations on your keyboard:
+If Git is not installed yet, run `sudo apt-get install git` first, or download the repository as a ZIP from GitHub.
 
-   - <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd>
-   - <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd>
-2. **Set Script Permissions:** Update the permissions of the script to make it executable using the `chmod` command.
+Read the script before you run it. It runs as root, removes packages that nothing needs (`apt autoremove`) and upgrades the whole system.
 
-   - `sudo chmod +x ubuntu-post-install.sh`
-3. Run the script with the `bash` command.
+## What to expect
 
-   - `sudo bash ubuntu-post-install.sh`
+- A five second countdown before anything changes, so you can still press <kbd>Ctrl</kbd> + <kbd>C</kbd>.
+- A log of the run in `~/Downloads/post-install-script.log`.
+- A `cat='batcat'` alias added to your `.bashrc`. Ubuntu installs `bat` under the name `batcat`.
+- A list at the end of anything that did not install. If there is no list, reboot and you are done.
 
-### Customization
+Running it a second time is safe: installed packages are left in place and the alias is not added twice.
 
-While the provided script includes a set of preferential packages and configurations, you can customize it to suit your specific requirements. Feel free to update the script with your preferred software packages and system configurations by modifying the script available on the [GitHub repository](https://github.com/AnanthaRajuC/ubuntu-post-install/blob/main/ubuntu-post-install.sh).
+## Make it yours
 
-![ubuntu_post_unstall_script](/content/images/2023/11/ubuntu_post_unstall_script.png)
+Each tool is one line in the script. Delete the lines you do not want, and add your own with `install` for apt packages or `install_snap` for snaps:
 
-### Conclusion
+```shell
+install git curl
+install_snap postman
+```
 
-By leveraging the Ubuntu Post Install Script, you can expedite the setup process of your Ubuntu system, ensuring that it is configured according to your preferences and equipped with essential software packages. Embrace automation to enhance your productivity and make the most out of your Ubuntu experience.
+Both record failures, so your additions show up in the list at the end too.
+
+## Tested releases
+
+The script was run twice on each release, in a fresh container, by a normal user with `sudo`.
+
+| Checked | 22.04 | 24.04 | 26.04 |
+| --- | --- | --- | --- |
+| All apt tools and Chrome installed | yes | yes | yes |
+| System information tool | `neofetch` | `neofetch` | `fastfetch` |
+| Alias added once, to the user and not root | yes | yes | yes |
+| Log and `Downloads` owned by the user | yes | yes | yes |
+
+Containers cannot run snaps, so the `htop`, `bpytop` and `cpufetch` installs were not covered.
