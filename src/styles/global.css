@@ -247,9 +247,6 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .tag-cards h2 a { display: flex; align-items: center; }
 .tag-cards h2 { align-items: center; }
 
-/* A single topic, and the post list on the home page: one column in the middle */
-.topic { max-width: 56rem; margin-inline: auto; }
-
 /* A tag's page: its name writ large, then all its posts as cards or as a list */
 .tag-view { max-width: 80rem; margin-inline: auto; container-type: inline-size; }
 .tag-view > .back { display: inline-block; margin-bottom: 0.75rem; color: var(--muted); font: 0.875rem var(--sans); text-decoration: none; }
