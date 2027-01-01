@@ -36,16 +36,21 @@ AI agents ── MCP ─────┤
 Dashboards ─ events ──┘
           │
           ▼
-  1  Identify the caller      API key or signed token
-  2  Apply limits             rate, concurrency, quota
-  3  Check access             query, tables, parameters
-  4  Run the query            read-only unless allowed
+  1  Identify the caller
+     API key or signed token
+  2  Apply limits
+     rate, concurrency, quota
+  3  Check access
+     query, tables, parameters
+  4  Run the query
+     read-only unless allowed
   5  Mask columns, cache
   6  Record the run
           │
           ▼
-  PostgreSQL · MySQL · SQLite · DuckDB
-  ClickHouse · MongoDB · Parquet and CSV files
+  PostgreSQL · MySQL · SQLite
+  DuckDB · ClickHouse · MongoDB
+  Parquet and CSV files
 ```
 
 - **The REST, MCP and events servers** are separate processes of one Python package. An agent's call is checked

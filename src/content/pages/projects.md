@@ -37,6 +37,7 @@ projects:
       - "Docker Compose, GitHub Actions CI, integration tests and coverage."
     stack: ["Java", "Spring Boot", "MySQL", "PostgreSQL", "Docker"]
     links:
+      - { label: "Read the case study", url: "/projects/spring-boot-template/" }
       - { label: "Code on GitHub", url: "https://github.com/AnanthaRajuC/Spring-Boot-Application-Template" }
-      - { label: "Read the post", url: "/Spring_Boot_Starter_Template/" }
+      - { label: "Read the documentation post", url: "/Spring_Boot_Starter_Template/" }
 ---
