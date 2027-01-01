@@ -13,21 +13,27 @@
   --green: #17693a;
   --amber: #8a5300;
   --red: #b3261e;
-  --serif: 'Source Serif 4 Variable', Georgia, serif;
-  --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --mono: 'Atkinson Hyperlegible Mono Variable', ui-monospace, Menlo, Consolas, monospace;
   color-scheme: light;
   --pad: clamp(1.25rem, 3vw, 3rem);
   --header: 3.75rem;
 }
 
+/* The light theme on a cool white, with blue-grey panels and lines in place of cream. */
+:root[data-theme='white'] {
+  --bg: #fafcfc;
+  --rule: #cbd8db;
+  --code-bg: #e9f0f1;
+}
+
 :root[data-theme='dark'] {
-  --bg: #171614;
+  --bg: #0f2129;
   --text: #dedad3;
   --muted: #98928a;
-  --rule: #302d29;
+  --rule: #2c444e;
   --accent: #e89675;
-  --code-bg: #201f1c;
+  --code-bg: #172e38;
   --code-ink: #f0b79c;
   --blue: #7cb7ff;
   --green: #6fd08c;
@@ -36,7 +42,7 @@
   color-scheme: dark;
 }
 
-/* A second dark theme: near black, cool greys, white headings and green. The first is a warm dark grey with rust. */
+/* A second dark theme: near black, cool greys, white headings and green. The first is a dark blue-green with rust. */
 :root[data-theme='black'] {
   --bg: #09090b;
   --text: #d4d4d8;
@@ -62,7 +68,7 @@ body {
   padding: 0 var(--pad);
   background: var(--bg);
   color: var(--text);
-  font: 1.125rem/1.65 var(--serif);
+  font: 1.125rem/1.65 var(--sans);
   overflow-wrap: break-word;
   /* On short pages the footer stays at the bottom of the window. */
   display: flex;
@@ -91,7 +97,7 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 
 /* Header: stays put, and stretches to the window edges */
 .site-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 1.5rem; height: var(--header); margin: 0 calc(-1 * var(--pad)) 2.5rem; padding: 0 var(--pad); border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); font: 0.9375rem/1.5 var(--sans); }
-.brand { display: flex; align-items: center; gap: 0.65rem; font: 600 1.2rem var(--serif); text-decoration: none; white-space: nowrap; }
+.brand { display: flex; align-items: center; gap: 0.65rem; font: 600 1.2rem var(--sans); text-decoration: none; white-space: nowrap; }
 .brand svg { display: block; flex: none; fill: #9a3b1f; }
 .brand text { fill: #fdfcfa; }
 [data-theme='black'] .brand svg { fill: var(--fill); }
@@ -112,7 +118,7 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 /* The theme button shows the current theme, and an arrow for the menu it opens. */
 #theme-button { display: flex; align-items: center; justify-content: center; gap: 0.15rem; width: auto; padding: 0 0.4rem; }
 #theme-button > svg { display: none; }
-[data-theme='light'] #theme-button [data-for='light'], [data-theme='dark'] #theme-button [data-for='dark'], [data-theme='black'] #theme-button [data-for='black'] { display: block; }
+[data-theme='light'] #theme-button [data-for='light'], [data-theme='white'] #theme-button [data-for='white'], [data-theme='dark'] #theme-button [data-for='dark'], [data-theme='black'] #theme-button [data-for='black'] { display: block; }
 #theme-button .chevron { display: flex; transition: rotate 0.2s; }
 #theme-button .chevron svg { width: 0.85rem; height: 0.85rem; }
 #theme-button[aria-expanded='true'] .chevron { rotate: 180deg; }
@@ -603,30 +609,30 @@ body:has(.share-dialog[open]) { overflow: hidden; }
 }
 
 /* Article cover: the picture fills the top of the page, behind the header, with the title on it */
-.banner { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; text-align: center; min-width: 0; min-height: clamp(20rem, 60svh, 32rem); margin: calc(-2.5rem - var(--header)) calc(-1 * var(--pad)) 2.5rem; padding: calc(var(--header) + 2rem) var(--pad) 3rem; background: #1c1815; color: #fff; }
+.banner { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; min-width: 0; min-height: clamp(20rem, 60svh, 32rem); margin: calc(-2.5rem - var(--header)) calc(-1 * var(--pad)) 2.5rem; padding: calc(var(--header) + 2rem) var(--pad) 3rem; background: #1c1815; color: #fff; }
 .banner > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
 /* Two fades keep the words readable on a bright picture: one darkens the top and
-   bottom, the other the middle, behind the text. */
-.banner::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 60% 75% at center, rgb(14 10 8 / 0.6), rgb(14 10 8 / 0.5) 50%, rgb(14 10 8 / 0)), linear-gradient(rgb(14 10 8 / 0.7), rgb(14 10 8 / 0.35) 28%, rgb(14 10 8 / 0.62) 62%, rgb(14 10 8 / 0.9)); }
+   bottom, the other the left, behind the text. */
+.banner::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to right, rgb(14 10 8 / 0.65), rgb(14 10 8 / 0.5) 45%, rgb(14 10 8 / 0) 80%), linear-gradient(rgb(14 10 8 / 0.7), rgb(14 10 8 / 0.35) 28%, rgb(14 10 8 / 0.62) 62%, rgb(14 10 8 / 0.9)); }
 /* On narrow windows the text runs the full width. */
 @media (max-width: 60rem) {
   .banner::after { background: linear-gradient(rgb(14 10 8 / 0.75), rgb(14 10 8 / 0.62) 28%, rgb(14 10 8 / 0.75) 62%, rgb(14 10 8 / 0.92)); }
 }
 .banner { text-shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 0 18px rgb(0 0 0 / 0.35); }
-.banner h1, .banner .summary { max-width: 48rem; margin-inline: auto; text-wrap: balance; }
-/* The date, with Share beside it on narrow windows. */
-.banner-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.5rem; }
+.banner h1, .banner .summary { max-width: 48rem; text-wrap: balance; }
+/* The date and the tags, with Share beside them on narrow windows. */
+.banner-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
 .banner h1 { margin-block: 0.6rem 0.9rem; font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.12; letter-spacing: -0.01em; }
 .banner .summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-width: 40rem; margin-block: 0 1.25rem; color: rgb(255 255 255 / 0.9); font-size: 1.2rem; line-height: 1.55; }
-.banner .meta { justify-content: center; }
 .banner .meta, .banner .meta > time { color: rgb(255 255 255 / 0.85); }
-.banner .meta.post-tags { margin: 1rem 0 0; color: #fff; font-weight: 600; }
+.banner .meta > time { color: #fff; font-weight: 700; }
+.banner .meta.post-tags { margin: 0; color: #fff; }
+.banner .post-tags a { text-decoration: underline 1px rgb(255 255 255 / 0.7); text-underline-offset: 0.3em; }
+.banner .post-tags a:hover { text-decoration: underline 2px currentColor; }
 .banner-credit { position: absolute; right: var(--pad); bottom: 1rem; margin: 0; color: rgb(255 255 255 / 0.7); font: 0.75rem var(--sans); }
-/* Wide enough for the share button to sit in the corner, clear of the centred words, and for
-   the tags to run along the foot of the picture, level with the credit. */
+/* Wide enough for the share button to sit in the corner, clear of the words. */
 @media (min-width: 60rem) {
   .banner .share-open { position: absolute; right: var(--pad); bottom: 3rem; }
-  .banner .meta.post-tags { position: absolute; inset: auto 20rem 1rem; margin: 0; }
 }
 /* At the top of the page the header is see-through, so it needs light colours. */
 @media (scripting: enabled) {
@@ -677,11 +683,6 @@ article[data-minutes] .prose p > img:only-child[src^='/content/images/'] { borde
   article[data-minutes] .prose > p:has(> img:only-child) { margin-inline: -2.5rem; }
 }
 
-article[data-minutes] .prose table:not(.gist *) { margin: 2rem auto; font-variant-numeric: tabular-nums; box-shadow: 0 10px 30px -22px rgb(0 0 0 / 0.4); }
-article[data-minutes] .prose :is(th, td):not(.gist *) { padding: 0.7rem 1.1rem; }
-article[data-minutes] .prose th:not(.gist *) { border-bottom: 2px solid var(--accent); }
-article[data-minutes] .prose tbody tr:nth-child(even):not(.gist *) { background: color-mix(in srgb, var(--code-bg) 55%, transparent); }
-
 /* Code blocks: a dark panel with a language label and copy button */
 .code { margin: 1.5rem 0; border: 1px solid #30363d; border-radius: 8px; overflow: hidden; background: #0d1117; }
 .code figcaption { display: flex; justify-content: space-between; align-items: center; min-height: 2.25rem; padding: 0 0.5rem 0 1.15rem; border-bottom: 1px solid #30363d; background: #161b22; color: #9da7b3; font: 600 0.75rem var(--sans); }
@@ -711,12 +712,17 @@ article[data-minutes] .prose tbody tr:nth-child(even):not(.gist *) { background:
 .status.s4 { --tone: var(--amber); }
 .status.s5 { --tone: var(--red); }
 
-/* Tables */
-.prose table:not(.gist *) { display: block; width: fit-content; max-width: 100%; margin: 1.5rem auto; overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; border-spacing: 0; font: 0.875rem/1.5 var(--sans); }
-.prose :is(th, td):not(.gist *) { padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
-.prose th:not(.gist *) { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
-.prose tbody tr:not(.gist *):hover { background: color-mix(in srgb, var(--code-bg) 60%, transparent); }
-.prose tbody tr:last-child td:not(.gist *) { border-bottom: 0; }
+/* Tables: plain rows, centred under the text, with a strong line under the headings */
+.prose table:not(.gist *) { display: block; width: fit-content; max-width: 100%; margin: 1.5rem auto 2rem; overflow-x: auto; border-spacing: 0; font: 1.0625rem/1.4 var(--sans); font-variant-numeric: tabular-nums; }
+.prose :is(th, td):not(.gist *) { padding: 0.85rem 2rem 0.85rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.prose :is(th, td):last-child:not(.gist *) { padding-right: 0; }
+.prose th:not(.gist *) { border-bottom: 2px solid var(--text); font-weight: 700; white-space: nowrap; }
+@media (max-width: 40rem) {
+  .prose table:not(.gist *) { font-size: 0.9375rem; }
+  .prose :is(th, td):not(.gist *) { padding-block: 0.65rem; overflow-wrap: normal; }
+  .prose :is(th, td):not(:last-child, .gist *) { padding-right: 1rem; }
+  .prose th:not(.gist *) { vertical-align: bottom; white-space: normal; }
+}
 .prose .gist { font-size: 0.875rem; color: #24221f; }
 
 /* Contents: a collapsible box on small screens, a sidebar on wide ones */

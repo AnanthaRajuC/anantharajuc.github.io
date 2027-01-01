@@ -83,9 +83,9 @@ const jsonLd = post && {
       {post.description && <p class="summary">{post.description}</p>}
       <div class="banner-row">
         <Meta date={post.date} updated={updated} minutes={minutes} />
+        <Topics tags={post.tags} known={topics} />
         <ShareButton />
       </div>
-      <Topics tags={post.tags} known={topics} />
     </Banner>
   )}
   {toc && <Toc headings={headings} />}
