@@ -168,3 +168,8 @@ export function topicLink(name: string, tagSlugs: Set<string>) {
   const slug = tagAliases[tagSlug(name)] ?? tagSlug(name);
   return tagSlugs.has(slug) ? `/tag/${slug}/` : undefined;
 }
+
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty', 'Twenty-one', 'Twenty-two', 'Twenty-three', 'Twenty-four', 'Twenty-five', 'Twenty-six', 'Twenty-seven', 'Twenty-eight', 'Twenty-nine', 'Thirty'];
+
+/** A number to start a sentence with, in words up to thirty. */
+export const inWords = (count: number) => WORDS[count] ?? String(count);
