@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import PostList from '../components/PostList.astro';
+import PostViews from '../components/PostViews.astro';
 import { getArchivedPosts } from '../lib/site';
 
 // A post is archived by moving its file into src/content/posts/archive/.
@@ -8,11 +8,11 @@ const posts = await getArchivedPosts();
 ---
 
 <Base title="Archive" description="Older posts that may be out of date, kept for reference.">
-  <div class="topic">
-    <header class="page-header">
+  <PostViews posts={posts}>
+    <div>
       <h1>Archive</h1>
       <p>Older posts that may be out of date, kept here for reference.</p>
-    </header>
-    {posts.length > 0 ? <PostList posts={posts} /> : <p>Nothing has been archived yet.</p>}
-  </div>
+      {posts.length === 0 && <p>Nothing has been archived yet.</p>}
+    </div>
+  </PostViews>
 </Base>
