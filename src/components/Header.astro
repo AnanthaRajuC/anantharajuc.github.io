@@ -27,7 +27,8 @@ const link = (name: string) => SITE.links.find(([label]) => label === name)![1];
 
 <header class="site-header">
   <a class="brand" href="/" aria-label={`${SITE.title}, home`}>
-    <img src="/favicon.svg" alt="" width="30" height="30" />
+    {/* public/favicon.svg, drawn here so that a theme can colour it. */}
+    <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="14" /><text x="32" y="46" text-anchor="middle" font-family="Georgia, serif" font-size="42" font-weight="400">A</text></svg>
     <span>{SITE.title}</span>
   </a>
   <a class="nav-search" data-search href="/tags/" aria-label="Search" title="Search (Ctrl K or /)">

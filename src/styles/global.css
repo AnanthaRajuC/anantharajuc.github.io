@@ -4,6 +4,9 @@
   --muted: #736e66;
   --rule: #e8e4dd;
   --accent: #9a3b1f;
+  /* Solid buttons and bands, and the text on them. */
+  --fill: var(--accent);
+  --on-fill: var(--bg);
   --code-bg: #f5f3ee;
   --code-ink: #7a2e14;
   --blue: #0b5cad;
@@ -33,15 +36,18 @@
   color-scheme: dark;
 }
 
-/* A second dark theme, on full black with neutral greys. The first is a warm dark grey. */
+/* A second dark theme: near black, cool greys, white headings and green. The first is a warm dark grey with rust. */
 :root[data-theme='black'] {
-  --bg: #000;
-  --text: #e4e4e4;
-  --muted: #9b9b9b;
-  --rule: #2a2a2a;
-  --accent: #f09a76;
-  --code-bg: #141414;
-  --code-ink: #f5bda2;
+  --bg: #09090b;
+  --text: #d4d4d8;
+  --strong: #fafafa;
+  --muted: #a1a1aa;
+  --rule: #27272a;
+  --accent: #66b38c;
+  --fill: #3d7a5b;
+  --on-fill: #fff;
+  --code-bg: #18181b;
+  --code-ink: #a3d4bb;
   --blue: #7cb7ff;
   --green: #6fd08c;
   --amber: #e8b45a;
@@ -65,6 +71,11 @@ body {
   min-height: 100dvh;
 }
 main { flex: 1 0 auto; }
+/* Only weighs as much as a plain element, so headings with their own colour keep it. */
+:where([data-theme='black']) :is(h1, h2, h3, h4, strong) { color: var(--strong); }
+/* Boxes are raised from the page, not only outlined. */
+[data-theme='black'] :is(.recent, .card, .tag-cards > li, #theme-menu) { background: #18181b; }
+[data-theme='black'] #theme-menu :is(button:hover, button:focus-visible) { background: var(--rule); }
 
 a { color: inherit; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 0.18em; }
 a:hover { color: var(--accent); text-decoration-color: currentColor; }
@@ -81,7 +92,9 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 /* Header: stays put, and stretches to the window edges */
 .site-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 1.5rem; height: var(--header); margin: 0 calc(-1 * var(--pad)) 2.5rem; padding: 0 var(--pad); border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); font: 0.9375rem/1.5 var(--sans); }
 .brand { display: flex; align-items: center; gap: 0.65rem; font: 600 1.2rem var(--serif); text-decoration: none; white-space: nowrap; }
-.brand img { display: block; }
+.brand svg { display: block; flex: none; fill: #9a3b1f; }
+.brand text { fill: #fdfcfa; }
+[data-theme='black'] .brand svg { fill: var(--fill); }
 .nav-search { display: flex; flex: 0 1 18rem; align-items: center; gap: 0.55rem; min-width: 2.25rem; height: 2.25rem; padding: 0 0.45rem 0 0.7rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--code-bg); color: var(--muted); text-decoration: none; cursor: text; }
 .nav-search:hover { border-color: var(--accent); }
 .nav-search svg { flex: none; width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
@@ -208,7 +221,7 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 .button { padding: 0.5rem 1.1rem; border: 1px solid var(--rule); border-radius: 6px; font: 600 0.9375rem var(--sans); text-decoration: none; }
 .button:hover { border-color: var(--accent); }
-.button.primary { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+.button.primary { border-color: var(--fill); background: var(--fill); color: var(--on-fill); }
 .button.primary:hover { filter: brightness(1.1); }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); gap: 1.25rem; }
 .grid.narrow { grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
@@ -253,14 +266,14 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .tool-filter span { margin-right: 0.5rem; color: var(--muted); font-size: 0.9375rem; }
 .tool-filter button { min-height: 2.5rem; padding: 0 0.9rem; border: 1px solid var(--rule); border-radius: 6px; background: none; color: var(--text); font: 700 0.875rem var(--sans); cursor: pointer; }
 .tool-filter button:hover { border-color: var(--accent); }
-.tool-filter button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+.tool-filter button[aria-pressed='true'] { border-color: var(--fill); background: var(--fill); color: var(--on-fill); }
 .board-views { gap: 1.25rem; }
 .board-views button { min-height: 2.75rem; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font: 0.9375rem var(--sans); cursor: pointer; }
 .board-views button[aria-pressed='true'] { border-bottom-color: var(--accent); color: var(--text); font-weight: 700; }
 .stages { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); align-items: start; }
 /* The headings share a row, so the bands are all one height. */
 .stage { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; row-gap: 0; }
-.stage > header { position: relative; padding: 1rem 1.5rem; background: var(--accent); color: var(--bg); }
+.stage > header { position: relative; padding: 1rem 1.5rem; background: var(--fill); color: var(--on-fill); }
 .stage > header h2 { margin: 0; color: inherit; font-size: 1.6rem; line-height: 1.3; }
 .stage > header p { margin: 0; font: 0.875rem/1.5 var(--sans); }
 /* Topics have no order, so a plain line parts them. */
@@ -363,7 +376,7 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .slide-text { max-width: 44rem; padding: 1.25rem 1.25rem 2.75rem; text-shadow: 0 1px 2px rgb(0 0 0 / 0.5); }
 .slide-text p { margin: 0; }
 .slide-label { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; font: 600 0.8125rem var(--sans); }
-.slide-tag { padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--accent); color: var(--bg); text-shadow: none; }
+.slide-tag { padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--fill); color: var(--on-fill); text-shadow: none; }
 .slide h2 { margin: 0.6rem 0 0.5rem; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.2; }
 /* The title's link covers the whole slide. */
 .slide h2 a { color: inherit; text-decoration: none; }
@@ -527,7 +540,7 @@ body:has(.share-dialog[open]) { overflow: hidden; }
 .share-round a:hover .share-circle, .share-round button:hover .share-circle { filter: brightness(1.12); }
 .share-link { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; padding: 0.35rem 0.35rem 0.35rem 0.9rem; border-radius: 999px; background: var(--code-bg); }
 .share-link input { flex: 1; min-width: 0; border: 0; background: none; color: var(--muted); font: 0.8125rem var(--sans); text-overflow: ellipsis; }
-.share-copy { flex: none; padding: 0.4rem 1rem; border: 0; border-radius: 999px; background: var(--accent); color: var(--bg); font: 600 0.8125rem var(--sans); cursor: pointer; }
+.share-copy { flex: none; padding: 0.4rem 1rem; border: 0; border-radius: 999px; background: var(--fill); color: var(--on-fill); font: 600 0.8125rem var(--sans); cursor: pointer; }
 
 .link-icon { display: flex; }
 /* Brand colours are blended with the text colour so they read in light and dark. */
@@ -655,7 +668,7 @@ article[data-minutes] .prose li::marker { color: var(--accent); }
 
 .prose .checklist { margin: 1.5rem 0; padding: 0; list-style: none; counter-reset: check; }
 .prose .checklist li { position: relative; margin: 0.6rem 0; padding: 0.85rem 1.1rem 0.85rem 3.9rem; border: 1px solid var(--rule); border-radius: 8px; counter-increment: check; }
-.prose .checklist li::before { content: counter(check); position: absolute; left: 1rem; top: 0.95rem; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--accent); color: var(--bg); font: 700 0.875rem var(--sans); }
+.prose .checklist li::before { content: counter(check); position: absolute; left: 1rem; top: 0.95rem; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--fill); color: var(--on-fill); font: 700 0.875rem var(--sans); }
 
 article[data-minutes] .prose p:has(> img:only-child) { margin: 2rem 0; text-align: center; }
 article[data-minutes] .prose p > img:only-child[src^='/content/images/'] { border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.35); }
@@ -677,8 +690,8 @@ article[data-minutes] .prose tbody tr:nth-child(even):not(.gist *) { background:
 .prose pre { margin: 0; padding: 1rem 1.15rem; overflow-x: auto; font-size: 0.875rem; line-height: 1.6; }
 .prose pre code { font-size: inherit; background: none; border: 0; padding: 0; overflow-wrap: normal; }
 .astro-code { background-color: #0d1117 !important; }
-/* Code is blue-black elsewhere, which looks tinted beside full black. */
-[data-theme='black'] :is(.code, .astro-code, .install code) { background-color: #0e0e0e !important; }
+/* Code is blue-black elsewhere, which looks tinted beside near black. */
+[data-theme='black'] :is(.code, .astro-code, .install code) { background-color: #111113 !important; }
 [data-theme='black'] .code, [data-theme='black'] .code :is(figcaption, button) { border-color: var(--rule); }
 [data-theme='black'] .code figcaption { background: var(--code-bg); }
 [data-theme='black'] .code button:hover { border-color: var(--muted); background: var(--rule); }
