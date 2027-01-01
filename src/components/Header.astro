@@ -40,8 +40,9 @@ const link = (name: string) => SITE.links.find(([label]) => label === name)![1];
         <path d={linkedinPath} />
       </svg>
     </a>
-    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Light or dark">
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Change theme" title="Change theme">
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.500 8.500 0 1 0 10.500 10.500z" /></svg>
+      <svg class="stars" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5zM18.500 2.500v6M15.500 5.500h6" /></svg>
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="4" />
         <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M19.100 4.900l-1.400 1.400M6.300 17.700l-1.400 1.400" />
@@ -52,12 +53,22 @@ const link = (name: string) => SITE.links.find(([label]) => label === name)![1];
 </header>
 
 <script>
-  document.getElementById('theme-toggle')!.addEventListener('click', () => {
-    const root = document.documentElement;
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  // Each press moves to the next theme, and the button says which that is.
+  const THEMES = ['light', 'dark', 'black'];
+  const root = document.documentElement;
+  const toggle = document.getElementById('theme-toggle')!;
+  const following = () => THEMES[(THEMES.indexOf(root.dataset.theme!) + 1) % THEMES.length];
+  const label = () => {
+    toggle.title = `Switch to ${following()} theme`;
+    toggle.setAttribute('aria-label', toggle.title);
+  };
+  toggle.addEventListener('click', () => {
+    const next = following();
     root.dataset.theme = next;
+    label();
     try { localStorage.setItem('theme', next); } catch {}
   });
+  label();
 
   // Show the Mac form of the search shortcut on a Mac.
   if (/Mac|iPhone|iPad/.test(navigator.userAgent)) document.querySelector('.nav-search kbd')!.textContent = '⌘ K';

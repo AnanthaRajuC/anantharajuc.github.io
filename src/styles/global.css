@@ -33,6 +33,22 @@
   color-scheme: dark;
 }
 
+/* A second dark theme, on full black with neutral greys. The first is a warm dark grey. */
+:root[data-theme='black'] {
+  --bg: #000;
+  --text: #e4e4e4;
+  --muted: #9b9b9b;
+  --rule: #2a2a2a;
+  --accent: #f09a76;
+  --code-bg: #141414;
+  --code-ink: #f5bda2;
+  --blue: #7cb7ff;
+  --green: #6fd08c;
+  --amber: #e8b45a;
+  --red: #ff8f86;
+  color-scheme: dark;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
@@ -80,8 +96,9 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .icon-button:hover { background: var(--code-bg); color: var(--text); }
 .icon-button svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .icon-button svg.filled { fill: currentColor; stroke: none; }
-.icon-button .sun, [data-theme='dark'] .icon-button .moon { display: none; }
-[data-theme='dark'] .icon-button .sun { display: block; }
+/* The theme button shows the theme it switches to. */
+#theme-toggle svg { display: none; }
+[data-theme='light'] #theme-toggle .moon, [data-theme='dark'] #theme-toggle .stars, [data-theme='black'] #theme-toggle .sun { display: block; }
 .site-header .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
 
 /* Narrower windows: drop the shortcut hint, then shrink the box to its icon. */
@@ -648,6 +665,11 @@ article[data-minutes] .prose tbody tr:nth-child(even):not(.gist *) { background:
 .prose pre { margin: 0; padding: 1rem 1.15rem; overflow-x: auto; font-size: 0.875rem; line-height: 1.6; }
 .prose pre code { font-size: inherit; background: none; border: 0; padding: 0; overflow-wrap: normal; }
 .astro-code { background-color: #0d1117 !important; }
+/* Code is blue-black elsewhere, which looks tinted beside full black. */
+[data-theme='black'] :is(.code, .astro-code, .install code) { background-color: #0e0e0e !important; }
+[data-theme='black'] .code, [data-theme='black'] .code :is(figcaption, button) { border-color: var(--rule); }
+[data-theme='black'] .code figcaption { background: var(--code-bg); }
+[data-theme='black'] .code button:hover { border-color: var(--muted); background: var(--rule); }
 .astro-code .tree-branch { color: #6e7681; }
 .astro-code .tree-name { color: #79c0ff; }
 .astro-code .tree-note { color: #8b949e; }
