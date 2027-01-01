@@ -14,7 +14,7 @@ const views = [['cards', 'Cards'], ['list', 'List'], ['compact', 'Compact']];
 ---
 
 {/* Posts as cards, a list or a compact list, in the reader's choice of order. Anything inside goes beside the
-    controls. An element on the page with the class "order" is kept saying how the posts are sorted. */}
+    controls, or under them in the slot "filters". An element on the page with the class "order" is kept saying how the posts are sorted. */}
 <div class="post-views" data-view={view}>
   <header class="page-header">
     <slot />
@@ -35,6 +35,7 @@ const views = [['cards', 'Cards'], ['list', 'List'], ['compact', 'Compact']];
       </div>
     </div>
   </header>
+  <slot name="filters" />
 
   {/* One list, styled three ways. Runs before the posts are drawn, so a reader's choice is there from the start. */}
   <script is:inline>

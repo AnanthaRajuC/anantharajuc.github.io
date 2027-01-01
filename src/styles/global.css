@@ -453,6 +453,14 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
   .post-views[data-view='list'] .year div > a { font-size: 1.2rem; }
   .post-views[data-view='list'] .year p { font-size: 0.975rem; }
 }
+/* The Writing page's tags, under the line. One row to swipe along on a phone. */
+.writing-tags { gap: 0.4rem; margin: 0 0 0.5rem; }
+.writing-tags a { padding: 0.25rem 0.7rem; font-size: 0.8125rem; white-space: nowrap; }
+.writing-tags a[aria-current] { border-color: var(--fill); background: var(--fill); color: var(--on-fill); }
+@media (max-width: 40rem) {
+  .writing-tags { flex-wrap: nowrap; margin-inline: calc(-1 * var(--pad)); padding: 3px var(--pad); overflow-x: auto; scrollbar-width: none; }
+  .writing-tags li { flex: none; }
+}
 .list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
 .sort { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); font: 0.875rem var(--sans); }
 .sort select { min-height: 2.625rem; padding: 0 0.6rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
