@@ -295,6 +295,7 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 
 /* What the blog covers, in a line above the highlights. */
 .intro { margin: 0 0 0.75rem; }
+.intro span { display: block; color: var(--muted); font: 0.875rem/1.6 var(--sans); }
 
 /* The in-depth posts in three columns, by kind. The rows line up across them. */
 .selected-work { margin-top: 3rem; }
