@@ -6,6 +6,7 @@ import Intro from '../components/Intro.astro';
 import PostList from '../components/PostList.astro';
 import Rail from '../components/Rail.astro';
 import Recent from '../components/Recent.astro';
+import SelectedWork from '../components/SelectedWork.astro';
 import { getPosts, SITE } from '../lib/site';
 
 const posts = await getPosts();
@@ -26,6 +27,7 @@ const years = [...new Set(posts.map((post) => post.data.date.getUTCFullYear()))]
     <Recent posts={latest} />
   </div>
   <Featured posts={posts} above={[...featured, ...latest]} />
+  <SelectedWork posts={posts} />
   <Rail label="Years" items={years.map((year) => ({ id: `y${year}`, name: String(year) }))} beside=".home-list" />
   <div class="home-list">
     <PostList posts={posts} thumbnails />
