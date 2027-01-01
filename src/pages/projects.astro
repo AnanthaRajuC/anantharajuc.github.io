@@ -26,8 +26,8 @@ const external = (url: string) => url.startsWith('http');
       <p>Open-source tools and experiments. More on <a href={SITE.links[0][1]}>GitHub</a>.</p>
     </header>
 
-    {projects.map((project, i) => (
-      <article class:list={['project', { lead: i === 0 }]}>
+    {projects.map((project) => (
+      <article class="project">
         <header>
           {project.icon && <span class="project-icon" aria-hidden="true" set:html={icons[project.icon]} />}
           <div>

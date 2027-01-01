@@ -1,4 +1,5 @@
 import type { APIContext } from 'astro';
+import { getCollection } from 'astro:content';
 import { getAllPosts, getSubjects, getTags, type Post } from '../lib/site';
 
 const changed = (post: Post) => (post.data.updated ?? post.data.date).toISOString().slice(0, 10);
@@ -12,6 +13,7 @@ export async function GET({ site }: APIContext) {
     entry('/about/'),
     entry('/contact/'),
     entry('/projects/'),
+    ...(await getCollection('projects')).map(({ id }) => entry(`/projects/${id}/`)),
     entry('/tags/'),
     entry('/archive/'),
     ...(await getAllPosts()).map((post) => entry(`/${post.id}/`, changed(post))),

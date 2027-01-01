@@ -779,11 +779,10 @@ body:has(.tag-view:not([data-view='list'])) .rail.right, body:has(.tag-view[data
   .with-rail .back { display: none; }
 }
 
-/* Projects: one box each, in a centred column */
+/* Projects: one below the other, parted by a line, in a centred column */
 .projects-page { max-width: 64rem; margin-inline: auto; }
-.project { margin-bottom: 1.5rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--rule); border-radius: 12px; }
-.project:last-child { margin-bottom: 0; }
-.project.lead { border-top: 3px solid var(--accent); }
+.project { padding: 3rem 0; border-top: 1px solid var(--rule); }
+.project:last-child { padding-bottom: 0; }
 .project > header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
 .project h2 { margin: 0; font-size: 1.5rem; }
 .project-icon { display: grid; flex: none; place-items: center; width: 3rem; height: 3rem; border-radius: 10px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
@@ -807,9 +806,19 @@ body:has(.tag-view:not([data-view='list'])) .rail.right, body:has(.tag-view[data
 @media (min-width: 52rem) {
   .project .body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
-.project-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.project-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 0; }
 .project-links a { display: flex; align-items: center; gap: 0.4rem; }
 .project-links a.primary:hover { color: var(--bg); }
+
+/* A project's case study: what it is at a glance, above the article */
+.case-header { margin-bottom: 3.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--rule); }
+.case-header .back { color: var(--muted); font: 0.875rem var(--sans); text-decoration: none; }
+.case-header h1 { margin: 0.75rem 0 0.5rem; font-size: clamp(2.2rem, 5vw, 3rem); }
+.case-header .summary { margin: 0; color: var(--muted); font-size: 1.2em; line-height: 1.5; }
+.case-header dl { margin: 2rem 0 0; font: 0.9375rem/1.5 var(--sans); }
+.case-header dl > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; padding: 0.4rem 0; }
+.case-header dt { color: var(--muted); }
+.case-header dd { margin: 0; }
 .project-links svg { width: 0.95rem; height: 0.95rem; }
 
 /* The favourites on the Bookshelf post */

@@ -97,4 +97,15 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { posts, pages };
+// Case studies, shown at /projects/<file name>/.
+const projects = defineCollection({
+  loader: markdown('./src/content/projects'),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    facts: z.array(z.object({ label: z.string(), text: z.string() })),
+    links: z.array(z.object({ label: z.string(), url: z.string() })),
+  }),
+});
+
+export const collections = { posts, pages, projects };

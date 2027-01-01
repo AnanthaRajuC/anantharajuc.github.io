@@ -51,6 +51,7 @@ Push to `master`. GitHub Actions builds the site and deploys it to GitHub Pages
 | --- | --- |
 | `src/content/` | Posts and pages |
 | `src/content/pages/projects.md` | Projects, shown on the Projects page |
+| `src/content/projects/*.md` | Case studies, one page each at `/projects/<file name>/` |
 | `templates/post.md` | Starting point for a new post |
 | `src/content/posts/archive/` | Outdated posts. Moving a post here lists it under Archive and keeps its URL |
 | `src/content/pages/about.md` | About page: a short introduction |

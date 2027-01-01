@@ -136,7 +136,7 @@ export function plainText(post: { body?: string }) {
     .trim();
 }
 
-export const readingMinutes = (post: Post) => Math.max(1, Math.round(plainText(post).split(' ').length / 220));
+export const readingMinutes = (post: { body?: string }) => Math.max(1, Math.round(plainText(post).split(' ').length / 220));
 
 /** Posts sharing tags with this one. A rare shared tag counts for more than a common one. */
 export function relatedPosts(post: Post, posts: Post[], limit = 3) {
