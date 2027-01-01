@@ -1,8 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
 import gatewayIcon from 'lucide-static/icons/database-zap.svg?raw';
-import pipelineIcon from 'lucide-static/icons/workflow.svg?raw';
-import cropIcon from 'lucide-static/icons/sprout.svg?raw';
 import checkIcon from 'lucide-static/icons/check.svg?raw';
 import outIcon from 'lucide-static/icons/arrow-up-right.svg?raw';
 import { siSpringboot } from 'simple-icons';
@@ -15,8 +13,6 @@ const tags = new Set((await getTags()).map((tag) => tag.slug));
 
 const icons: Record<string, string> = {
   gateway: gatewayIcon,
-  pipeline: pipelineIcon,
-  crop: cropIcon,
   spring: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="${siSpringboot.path}"/></svg>`,
 };
 // Buttons: the first link of each project stands out.
@@ -30,8 +26,8 @@ const external = (url: string) => url.startsWith('http');
       <p>Open-source tools and experiments. More on <a href={SITE.links[0][1]}>GitHub</a>.</p>
     </header>
 
-    {projects.map((project, i) => (
-      <article class:list={['project', { lead: i === 0, plain: !project.points }]}>
+    {projects.map((project) => (
+      <article class="project">
         <header>
           {project.icon && <span class="project-icon" aria-hidden="true" set:html={icons[project.icon]} />}
           <div>

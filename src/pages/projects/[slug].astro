@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import outIcon from 'lucide-static/icons/arrow-up-right.svg?raw';
+import Base from '../../layouts/Base.astro';
+import CopyCode from '../../components/CopyCode.astro';
+import Toc from '../../components/Toc.astro';
+import { readingMinutes } from '../../lib/site';
+
+// Case studies, one file each in src/content/projects.
+export async function getStaticPaths() {
+  return (await getCollection('projects')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { title, description, facts, links } = entry.data;
+const { Content, headings } = await render(entry);
+---
+
+<Base title={`${title} case study`} description={description} sidebar>
+  <Toc headings={headings} />
+  <CopyCode />
+  <div class="content">
+    <article data-minutes={readingMinutes(entry)}>
+      <header class="case-header">
+        <a class="back" href="/projects/">← Projects</a>
+        <h1>{title}</h1>
+        <p class="summary">{description}</p>
+        <dl>
+          {facts.map(({ label, text }) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
+        </dl>
+        <p class="project-links">
+          {links.map((link, i) => (
+            <a class:list={['button', { primary: i === 0 }]} href={link.url}>{link.label}<Fragment set:html={outIcon} /></a>
+          ))}
+        </p>
+      </header>
+      <div class="prose"><Content /></div>
+    </article>
+  </div>
+</Base>

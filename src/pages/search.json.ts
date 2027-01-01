@@ -1,4 +1,4 @@
-import { getEntry } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import { SHELVES } from '../lib/books';
 import { formatDate, getAllPosts, getProjects, getSubjects, getTags, isArchived, plainText, summary, type Post } from '../lib/site';
 
@@ -30,16 +30,22 @@ const toText = (html: string) =>
     .replace(/\s+/g, ' ')
     .trim();
 
+/** A page split at its headings: its opening, then one entry for each section. */
+function split(base: Omit<Section, 'h' | 'x'>, html = '', opening = ''): Section[] {
+  // Splitting on the headings leaves: opening, heading, its text, heading, its text...
+  const parts = html.split(/(<h[1-6]\b[^>]*\sid="[^"]*"[^>]*>[\s\S]*?<\/h[1-6]>)/);
+  const list: Section[] = [{ ...base, h: '', x: toText(parts[0]) || opening }];
+  for (let i = 1; i < parts.length; i += 2) {
+    const id = parts[i].match(/\sid="([^"]*)"/)![1];
+    list.push({ ...base, h: toText(parts[i]), u: `${base.u}#${id}`, x: toText(parts[i + 1]) });
+  }
+  return list;
+}
+
 function sections(post: Post): Section[] {
   const when = formatDate(post.data.date, { month: 'short', year: 'numeric' });
   const base = { k: 'post' as const, t: post.data.title, c: isArchived(post) ? `Archived · ${when}` : when };
-  // Splitting on the headings leaves: opening, heading, its text, heading, its text...
-  const parts = (post.rendered?.html ?? '').split(/(<h[1-6]\b[^>]*\sid="[^"]*"[^>]*>[\s\S]*?<\/h[1-6]>)/);
-  const list: Section[] = [{ ...base, h: '', u: `/${post.id}/`, x: toText(parts[0]) || summary(post) }];
-  for (let i = 1; i < parts.length; i += 2) {
-    const id = parts[i].match(/\sid="([^"]*)"/)![1];
-    list.push({ ...base, h: toText(parts[i]), u: `/${post.id}/#${id}`, x: toText(parts[i + 1]) });
-  }
+  const list = split({ ...base, u: `/${post.id}/` }, post.rendered?.html, summary(post));
   // The books are data rather than text, so they are added shelf by shelf.
   for (const [id, name] of SHELVES) {
     const books = post.data.books?.filter((book) => book.shelf === id) ?? [];
@@ -64,6 +70,8 @@ export async function GET() {
       x: '',
     })),
     page('Projects', '/projects/', [description, ...projects.map((p) => `${p.name}: ${p.text}`)].join(' ')),
+    ...(await getCollection('projects')).flatMap(({ id, data, rendered }) =>
+      split({ k: 'page', t: data.title, u: `/projects/${id}/`, c: 'Case study' }, rendered?.html, data.description)),
     page('About', '/about/', plainText(about)),
     page('Contact', '/contact/', 'Email, report a problem with a project, or a mistake in a post.'),
     page('Writing', '/writing/', 'Every post, newest first.'),
