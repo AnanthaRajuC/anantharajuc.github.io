@@ -189,6 +189,8 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .year li[id] { scroll-margin-top: calc(var(--header) + 3.5rem); }
 .post-views:not([data-view='compact']) .year li[id] { scroll-margin-top: calc(var(--header) + 1rem); }
 .year .tags { display: block; color: var(--muted); font: 0.8125rem/1.6 var(--sans); }
+.year .tags a { padding-block: 0.3rem; line-height: inherit; }
+.year .tags a:hover { text-decoration: underline; }
 .year p:empty { display: none; }
 .search mark, mark { border-radius: 2px; background: color-mix(in srgb, var(--accent) 22%, transparent); color: inherit; }
 .year p { margin: 0.15rem 0 0.25rem; color: var(--muted); font-size: 0.975rem; line-height: 1.5; }

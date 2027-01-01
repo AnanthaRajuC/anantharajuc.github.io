@@ -1,11 +1,14 @@
 ---
-import { readingMinutes, responsiveImage, summary, type Post } from '../lib/site';
+import { getTags, readingMinutes, responsiveImage, summary, tagLink, tagSlug, type Post } from '../lib/site';
 
 interface Props {
   posts: Post[];
 }
 
 const { posts: all } = Astro.props;
+
+// A tag used only by archived posts has no page to link to.
+const known = new Set((await getTags()).map((tag) => tag.slug));
 
 const years = new Map<number, Post[]>();
 for (const post of all) {
@@ -33,7 +36,9 @@ for (const post of all) {
             <div>
               <a href={`/${post.id}/`}>{post.data.title}</a>
               <p>{text}</p>
-              <span class="tags">{post.data.tags.join(' · ')}</span>
+              <span class="tags">
+                {post.data.tags.map((tag, i) => <>{i > 0 && ' · '}{known.has(tagSlug(tag)) ? <a href={tagLink(tag)}>{tag}</a> : tag}</>)}
+              </span>
             </div>
             {post.data.image && (
               // The title already links to the post, so keyboards and screen readers skip this.
