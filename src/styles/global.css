@@ -202,13 +202,9 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 /* A single topic, and the post list on the home page: one column in the middle */
 .topic { max-width: 56rem; margin-inline: auto; }
 
-/* A tag's page: a ruled heading, then all its posts as cards or as a list */
+/* A tag's page: its name writ large, then all its posts as cards or as a list */
 .tag-view { max-width: 80rem; margin-inline: auto; container-type: inline-size; }
 .tag-view > .back { display: inline-block; margin-bottom: 0.75rem; color: var(--muted); font: 0.875rem var(--sans); text-decoration: none; }
-.section-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem; margin-bottom: 1.5rem; }
-.section-head h1 { display: flex; align-items: center; margin: 0; font-size: 2.1rem; }
-.section-head h1 .tag-icon { width: 2.25rem; height: 2.25rem; margin-right: 0.7rem; border-radius: 8px; background: color-mix(in srgb, var(--ink) 13%, transparent); font-size: 1.45rem; }
-.section-head .rule { flex: 1; min-width: 1rem; margin-bottom: 0.45rem; border-bottom: 3px solid var(--text); }
 .tag-cards-view { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr)); gap: 1.25rem 1rem; }
 .tag-list-view { max-width: 56rem; margin-inline: auto; }
 .tag-list-view .year:first-child h2 { margin-top: 0; }
@@ -228,7 +224,6 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .story-more { margin-top: auto; color: var(--accent); font-style: italic; font-size: 0.9rem; text-decoration: none; }
 .story-more:hover { text-decoration: underline; }
 @container (max-width: 30rem) {
-  .section-head h1 { font-size: 1.6rem; }
   .story { gap: 0.9rem; }
   .story-cover { max-width: 6.5rem; }
   .story h2 { font-size: 1.05rem; }
@@ -237,15 +232,20 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 
 /* A board: the tag's name writ large, then its posts in columns, by stage or by topic */
 .board[data-view='stages'] .tag-list-view, .board[data-view='list'] .stages { display: none; }
-.board-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 3rem; margin-bottom: 2rem; }
-.board-head h1 { margin: 0 0 0.16em; font-size: clamp(4rem, 15cqi, 10.5rem); font-weight: 700; line-height: 0.85; letter-spacing: -0.02em; }
-/* A long name is set smaller, to stay on one line beside the intro. */
-.board-head h1.long { font-size: clamp(2.6rem, 8cqi, 6rem); }
-.board-head > div { flex: 1 1 18rem; max-width: 34rem; }
+/* One size for every name, with the words below it rather than beside it, so that nothing
+   shifts on going from one topic to the next. */
+.board-head { margin-bottom: 1.5rem; }
+.board-head h1 { margin: 0 0 0.25em; font-size: clamp(2.6rem, 8cqi, 6rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.02em; }
 .board-head p { margin: 0 0 0.4rem; color: var(--muted); font-size: 1rem; line-height: 1.5; }
 .board-head .board-lead { color: var(--text); font-size: 1.35rem; line-height: 1.4; }
 .board-head a { color: var(--accent); font-weight: 700; }
-.board-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 2rem; margin-bottom: 1.5rem; font-family: var(--sans); }
+/* With the rail beside it, the intro is sized to fit on one line, and there is always room for a second. */
+@media (min-width: 72rem) {
+  .board-head > div { min-height: 3.9rem; }
+  .board-head .board-lead { font-size: clamp(1rem, 1.85cqi, 1.35rem); }
+}
+.board-tools { min-height: 2.75rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 2rem; margin-bottom: 1.5rem; font-family: var(--sans); }
+.board-tools > :last-child { margin-left: auto; }
 .tool-filter, .board-views { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .tool-filter span { margin-right: 0.5rem; color: var(--muted); font-size: 0.9375rem; }
 .tool-filter button { min-height: 2.5rem; padding: 0 0.9rem; border: 1px solid var(--rule); border-radius: 6px; background: none; color: var(--text); font: 700 0.875rem var(--sans); cursor: pointer; }
