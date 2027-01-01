@@ -508,24 +508,27 @@ body:has(.share-dialog[open]) { overflow: hidden; }
 }
 
 /* Article cover: the picture fills the top of the page, behind the header, with the title on it */
-.banner { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; min-height: clamp(20rem, 60svh, 32rem); margin: calc(-2.5rem - var(--header)) calc(-1 * var(--pad)) 2.5rem; padding: calc(var(--header) + 2rem) var(--pad) 3rem; background: #1c1815; color: #fff; }
+.banner { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; text-align: center; min-width: 0; min-height: clamp(20rem, 60svh, 32rem); margin: calc(-2.5rem - var(--header)) calc(-1 * var(--pad)) 2.5rem; padding: calc(var(--header) + 2rem) var(--pad) 3rem; background: #1c1815; color: #fff; }
 .banner > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
 /* Two fades keep the words readable on a bright picture: one darkens the top and
-   bottom, the other the side the text is on. */
-.banner::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(14 10 8 / 0.62), rgb(14 10 8 / 0.55) 42%, rgb(14 10 8 / 0) 85%), linear-gradient(rgb(14 10 8 / 0.7), rgb(14 10 8 / 0.35) 28%, rgb(14 10 8 / 0.62) 62%, rgb(14 10 8 / 0.9)); }
+   bottom, the other the middle, behind the text. */
+.banner::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 60% 75% at center, rgb(14 10 8 / 0.6), rgb(14 10 8 / 0.5) 50%, rgb(14 10 8 / 0)), linear-gradient(rgb(14 10 8 / 0.7), rgb(14 10 8 / 0.35) 28%, rgb(14 10 8 / 0.62) 62%, rgb(14 10 8 / 0.9)); }
 /* On narrow windows the text runs the full width. */
 @media (max-width: 60rem) {
   .banner::after { background: linear-gradient(rgb(14 10 8 / 0.75), rgb(14 10 8 / 0.62) 28%, rgb(14 10 8 / 0.75) 62%, rgb(14 10 8 / 0.92)); }
 }
 .banner { text-shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 0 18px rgb(0 0 0 / 0.35); }
-.banner h1, .banner .summary { max-width: 48rem; }
-/* The date on the left, Share on the right. */
-.banner-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; }
-.banner h1 { margin: 0.6rem 0 0.9rem; font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.12; letter-spacing: -0.01em; }
-.banner .summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-width: 40rem; margin: 0 0 1.25rem; color: rgb(255 255 255 / 0.9); font-size: 1.2rem; line-height: 1.55; }
+.banner h1, .banner .summary { max-width: 48rem; margin-inline: auto; text-wrap: balance; }
+/* The date, with Share beside it on narrow windows. */
+.banner-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.5rem; }
+.banner h1 { margin-block: 0.6rem 0.9rem; font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.12; letter-spacing: -0.01em; }
+.banner .summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-width: 40rem; margin-block: 0 1.25rem; color: rgb(255 255 255 / 0.9); font-size: 1.2rem; line-height: 1.55; }
+.banner .meta { justify-content: center; }
 .banner .meta, .banner .meta > time { color: rgb(255 255 255 / 0.85); }
 .banner .meta.post-tags { margin: 0; color: #fff; font-weight: 600; }
-.banner-credit { align-self: flex-end; margin: 1rem 0 -2rem; color: rgb(255 255 255 / 0.7); font: 0.75rem var(--sans); }
+.banner-credit { position: absolute; right: var(--pad); bottom: 1rem; margin: 0; color: rgb(255 255 255 / 0.7); font: 0.75rem var(--sans); }
+/* Wide enough for the share button to sit in the corner, clear of the centred words. */
+@media (min-width: 60rem) { .banner .share-open { position: absolute; right: var(--pad); bottom: 3rem; } }
 /* At the top of the page the header is see-through, so it needs light colours. */
 @media (scripting: enabled) {
   body:has(.banner) .site-header:not(.scrolled) { --bg: transparent; --text: #fff; --muted: rgb(255 255 255 / 0.85); --rule: rgb(255 255 255 / 0.25); --code-bg: rgb(255 255 255 / 0.16); --accent: #fff; border-color: transparent; background: none; backdrop-filter: none; color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / 0.45); }
