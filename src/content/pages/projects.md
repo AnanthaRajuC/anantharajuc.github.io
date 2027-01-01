@@ -39,5 +39,5 @@ projects:
     links:
       - { label: "Read the case study", url: "/projects/spring-boot-template/" }
       - { label: "Code on GitHub", url: "https://github.com/AnanthaRajuC/Spring-Boot-Application-Template" }
-      - { label: "Read the documentation post", url: "/Spring_Boot_Starter_Template/" }
+      - { label: "Documentation", url: "/Spring_Boot_Starter_Template/" }
 ---

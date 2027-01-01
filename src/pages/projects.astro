@@ -38,8 +38,18 @@ const external = (url: string) => url.startsWith('http');
           <div>
             {project.kind && <p class="kind">{project.kind}</p>}
             <h2>{project.name}</h2>
+            {project.stats && <p class="stats">{project.stats}</p>}
           </div>
-          {project.stats && <p class="stats">{project.stats}</p>}
+          {project.links && (
+            <p class="project-links">
+              {project.links.map((link, n) => (
+                <a class:list={['button', { primary: n === 0 }]} href={link.url}>
+                  {link.label}
+                  {external(link.url) && <Fragment set:html={outIcon} />}
+                </a>
+              ))}
+            </p>
+          )}
         </header>
 
         {project.flow && (
@@ -66,17 +76,6 @@ const external = (url: string) => url.startsWith('http');
             </ul>
           )}
         </div>
-
-        {project.links && (
-          <p class="project-links">
-            {project.links.map((link, n) => (
-              <a class:list={['button', { primary: n === 0 }]} href={link.url}>
-                {link.label}
-                {external(link.url) && <Fragment set:html={outIcon} />}
-              </a>
-            ))}
-          </p>
-        )}
       </article>
     ))}
     </div>

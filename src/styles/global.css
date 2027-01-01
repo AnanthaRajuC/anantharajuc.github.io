@@ -808,12 +808,14 @@ body:has(.tag-view:not([data-view='list'])) .rail.right, body:has(.tag-view[data
 @media (max-width: 40rem) { .project-tabs { gap: 0 1.25rem; } .project-tabs button { gap: 0.4rem; font-size: 0.875rem; } }
 .project { padding: 3rem 0; border-top: 1px solid var(--rule); }
 .project:last-child { padding-bottom: 0; }
-.project > header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.project > header { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.25rem 1rem; }
+.project > header .project-links { margin: 0 0 0 auto; align-self: center; }
+@media (max-width: 76rem) { .project > header .project-links { width: 100%; } }
 .project h2 { margin: 0; font-size: 1.5rem; }
 .project-icon { display: grid; flex: none; place-items: center; width: 3rem; height: 3rem; border-radius: 10px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
 .project-icon svg { width: 1.5rem; height: 1.5rem; }
 .project .kind { margin: 0; color: var(--muted); font: 600 0.6875rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
-.project .stats { margin: 0 0 0 auto; padding: 0.2rem 0.75rem; border-radius: 999px; background: var(--code-bg); font: 0.75rem var(--mono); }
+.project .stats { width: fit-content; margin: 0.5rem 0 0; padding: 0.2rem 0.75rem; border-radius: 999px; background: var(--code-bg); font: 0.75rem var(--mono); }
 
 /* The steps of each project, joined by arrows */
 .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0; margin: 1.5rem 0; padding: 0.9rem 1rem; border-radius: 8px; background: var(--code-bg); list-style: none; font: 0.8125rem var(--mono); }
