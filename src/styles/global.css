@@ -296,6 +296,27 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 /* What the blog covers, in a line above the highlights. */
 .intro { margin: 0 0 0.75rem; }
 
+/* The in-depth posts in three columns, by kind. The rows line up across them. */
+.selected-work { margin-top: 3rem; }
+.selected-work h2 { margin: 0 0 1.25rem; font-size: 1.6rem; line-height: 1.3; }
+.selected-work > div { display: grid; gap: 2.5rem; }
+.selected-work section { border-top: 2px solid var(--accent); padding-top: 0.9rem; }
+.selected-work h3 { margin: 0; color: var(--accent); font-size: 1.2rem; line-height: 1.3; }
+.selected-work p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.selected-work .about { font: 0.875rem/1.5 var(--sans); }
+.selected-work ul { margin: 0; padding: 0; list-style: none; }
+.selected-work li { padding: 1rem 0; }
+.selected-work li + li { border-top: 1px solid var(--rule); }
+.selected-work h4 { margin: 0 0 0.35rem; font-size: 1.0625rem; line-height: 1.35; text-wrap: pretty; }
+.selected-work h4 a { text-decoration: none; }
+.selected-work h4 a:hover { color: var(--accent); }
+.selected-work .length { margin-top: 0.4rem; font: 0.8125rem var(--sans); }
+@media (min-width: 56rem) {
+  .selected-work > div { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); gap: 0 2.5rem; }
+  .selected-work section { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+  .selected-work ul { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+}
+
 /* Highlighted posts one at a time, with the newest listed beside them. Lines up with the cards below. */
 .highlights { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-bottom: 1.25rem; }
 .hero { position: relative; min-width: 0; }
@@ -338,7 +359,7 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .slide-dots button[aria-current]::before { width: 1.5rem; background: #fff; }
 @media (prefers-reduced-motion: reduce) { .slide, .slide-dots button::before { transition: none; } }
 @media (min-width: 40rem) {
-  .intro, .highlights { padding-inline: 2.75rem; }
+  .intro, .highlights, .selected-work { padding-inline: 2.75rem; }
   /* Room for an arrow either side of the words. */
   .slide-text { padding-inline: 4.25rem; padding-bottom: 1.5rem; max-width: 50rem; }
   .slide-arrow { display: grid; }

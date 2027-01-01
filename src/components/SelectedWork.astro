@@ -1,0 +1,66 @@
+---
+import { readingMinutes, type Post } from '../lib/site';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+
+// The in-depth posts, by kind, each with its line here. One that has been renamed or archived drops out.
+const GROUPS: { name: string; about: string; posts: Record<string, string> }[] = [
+  {
+    name: 'Case studies',
+    about: 'Systems built and changed',
+    posts: {
+      'storing-250-million-audit-records': 'The ClickHouse table design, the reads that failed, and how to plan for deletion.',
+      'python-to-rust-hot-path': 'A Rust data plane in front of a Python server, with the same answers as before.',
+      'deploying-without-a-registry': 'Getting container images onto hosts that cannot reach the internet.',
+    },
+  },
+  {
+    name: 'Deep dives',
+    about: 'How things work, and how they fail',
+    posts: {
+      'seaweedfs-capacity': 'Why df tells you almost nothing about whether your object store can still accept a write.',
+      'prometheus-wal-retention-loop': 'The process is up, scraping is fine, and nothing is being retained.',
+      'load-testing-lessons': 'Battery power, closed loops, a fast path that never ran, and a checklist.',
+    },
+  },
+  {
+    name: 'Engineering practice',
+    about: 'Documentation, releases and ownership',
+    posts: {
+      'documentation-as-a-deliverable': 'Documentation that is scoped, reviewed, owned and tested, and what it returns.',
+      'documenting-with-an-ai-agent': 'What an AI agent is good at, and where it needs a leash.',
+      'releases-people-can-verify': 'Tag checks, signatures, provenance and pinned builds, with no stored publishing tokens.',
+    },
+  },
+];
+
+const groups = GROUPS.map((group) => ({
+  ...group,
+  entries: Object.entries(group.posts).flatMap(([id, line]) => posts.filter((post) => post.id === id).map((post) => ({ post, line }))),
+})).filter(({ entries }) => entries.length > 0);
+---
+
+<section class="selected-work" aria-labelledby="selected-work">
+  <h2 id="selected-work">Selected engineering work</h2>
+  <div>
+    {groups.map(({ name, about, entries }) => (
+      <section>
+        <h3>{name}</h3>
+        <p class="about">{about}</p>
+        <ul>
+          {entries.map(({ post, line }) => (
+            <li>
+              <h4><a href={`/${post.id}/`}>{post.data.title}</a></h4>
+              <p>{line}</p>
+              <p class="length">{readingMinutes(post)} min read</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</section>
