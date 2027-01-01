@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostViews from '../components/PostViews.astro';
-import Rail from '../components/Rail.astro';
+import YearFilter from '../components/YearFilter.astro';
 import { getPosts } from '../lib/site';
 
 const posts = await getPosts();
@@ -9,11 +9,11 @@ const years = [...new Set(posts.map((post) => post.data.date.getUTCFullYear()))]
 ---
 
 <Base title="Writing" description={`All ${posts.length} posts on backend systems, data and developer tooling, newest first.`}>
-  <Rail label="Years" items={years.map((year) => ({ id: `y${year}`, name: String(year) }))} />
   <PostViews posts={posts}>
     <div>
       <h1>Writing</h1>
-      <p role="status">All {posts.length} posts, <span class="order">newest first</span>.</p>
+      <p role="status"><span class="count">All {posts.length} posts</span>, <span class="order">newest first</span>.</p>
     </div>
   </PostViews>
+  <YearFilter years={years} />
 </Base>

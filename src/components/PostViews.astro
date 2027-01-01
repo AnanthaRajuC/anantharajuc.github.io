@@ -101,7 +101,7 @@ const views = [['cards', 'Cards'], ['list', 'List'], ['compact', 'Compact']];
       const turn = (order, items) => (order === 'oldest' ? [...items].reverse() : items);
       // Puts the year rail in step. A page with posts from only one year has none.
       const turnRail = (order) => {
-        const rail = document.querySelector('.rail:not(.tag-rail)');
+        const rail = document.querySelector('.rail:not(.tag-rail, .year-filter)');
         if (!rail) return;
         const links = turn(order, years).map(({ id }) => rail.querySelector(`a[href="#${id}"]`));
         rail.querySelector('a').after(...links);

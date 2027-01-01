@@ -824,6 +824,8 @@ html:has(.search[open]) { overflow: hidden; }
 .rail a[aria-current]::before { width: 2.5rem; height: 2px; background: var(--accent); }
 @media (min-width: 72rem) { .rail { display: grid; } }
 /* On the right the marks sit on the outer side, as they do on the left. */
+/* A year with few posts needs no scrollbar. Its space is kept, so the page doesn't shift. */
+html:has(.year-filter) { scrollbar-gutter: stable; }
 .rail.right { left: auto; right: 1.75rem; }
 .rail.right a { flex-direction: row-reverse; }
 /* A tag's years belong to its list, which leaves room for them. */
