@@ -55,7 +55,8 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .skip { position: absolute; left: -999px; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* On the Writing page the dates of the list and the cards carry the year, so the headings are only read out. */
+.visually-hidden, .writing-list:not([data-view='compact']) .year h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 20; background: var(--bg); }
 
 h1, h2, h3, h4, h5, h6 { line-height: 1.25; font-weight: 600; text-wrap: balance; }
@@ -136,6 +137,9 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .year li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.25rem 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
 .year time { color: var(--muted); font: 0.875rem/1.9 var(--sans); font-variant-numeric: tabular-nums; }
 .year a { text-decoration: none; line-height: 1.45; }
+/* Jumping to a year stops short of its first post, so the heading above shows too. */
+.year li[id] { scroll-margin-top: calc(var(--header) + 3.5rem); }
+.writing-list:not([data-view='compact']) .year li[id] { scroll-margin-top: calc(var(--header) + 1rem); }
 .year .tags { display: block; color: var(--muted); font: 0.8125rem/1.6 var(--sans); }
 .year p:empty { display: none; }
 .search mark, mark { border-radius: 2px; background: color-mix(in srgb, var(--accent) 22%, transparent); color: inherit; }
@@ -383,23 +387,74 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
   .recent img, .recent .no-cover { width: 2.5rem; height: 2.5rem; }
   .recent-title { -webkit-line-clamp: 2; font-size: 0.8125rem; }
 }
-/* The home page list: date, then title and summary, then the cover */
-.home-list { max-width: 65rem; margin: 3rem auto 0; border-top: 1px solid var(--rule); }
+/* The way on from the home page to everything else. */
+.all-writing { margin: 1.5rem 0 0; text-align: center; font: 700 1rem var(--sans); }
+.all-writing a { color: var(--accent); text-decoration: none; }
+.all-writing a:hover { text-decoration: underline; }
+
+/* The Writing page list: date, then title and summary, then the cover */
+.writing-list { max-width: 84rem; margin-inline: auto; }
+.writing-list .page-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--rule); }
 /* Stay clear of the year rail. */
-@media (min-width: 72rem) { .home-list { max-width: min(65rem, calc(100vw - 18rem)); } }
-.home-list .year li { grid-template-columns: 6rem minmax(0, 1fr) 12.5rem; align-items: start; gap: 0 2.25rem; padding: 1.25rem 0; }
-.home-list .year time { padding-top: 0.35rem; font: 0.75rem/1.6 var(--sans); letter-spacing: 0.03em; text-transform: uppercase; }
-.home-list .year time span { display: block; }
-.home-list .year div > a { font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
-.home-list .year p { margin: 0.5rem 0 0.4rem; color: color-mix(in srgb, var(--text) 75%, var(--bg)); font-size: 1.0625rem; }
-.home-list .year .tags { font-size: 0.75rem; letter-spacing: 0.03em; text-transform: uppercase; }
-.home-list .thumb img { display: block; width: 100%; height: auto; aspect-ratio: 200 / 132; object-fit: cover; border-radius: 6px; background: var(--code-bg); }
+@media (min-width: 72rem) { .writing-list { max-width: min(84rem, calc(100vw - 17rem)); } }
+.writing-list[data-view='list'] .year li { grid-template-columns: 6rem minmax(0, 1fr) 12.5rem; align-items: start; gap: 0 2.25rem; padding: 1.25rem 0; }
+.when .minutes { color: var(--muted); font: 0.8125rem/1.5 var(--sans); font-variant-numeric: tabular-nums; }
+.writing-list[data-view='list'] .when { padding-top: 0.35rem; }
+.writing-list[data-view='list'] .when > * { display: block; font: 0.75rem/1.6 var(--sans); letter-spacing: 0.03em; text-transform: uppercase; }
+.writing-list[data-view='list'] .year time span { display: block; }
+.writing-list[data-view='list'] .year div > a { font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
+.writing-list[data-view='list'] .year p { margin: 0.5rem 0 0.4rem; color: color-mix(in srgb, var(--text) 75%, var(--bg)); font-size: 1.0625rem; }
+.writing-list[data-view='list'] .year .tags { font-size: 0.75rem; letter-spacing: 0.03em; text-transform: uppercase; }
+.writing-list[data-view='list'] .thumb img { display: block; width: 100%; height: auto; aspect-ratio: 200 / 132; object-fit: cover; border-radius: 6px; background: var(--code-bg); }
 @media (max-width: 40rem) {
-  .home-list .year li { grid-template-columns: minmax(0, 1fr) 5rem; gap: 0.35rem 1rem; }
-  .home-list .year time { grid-column: 1 / -1; padding: 0; }
-  .home-list .year time span { display: inline; margin-right: 0.4em; }
-  .home-list .year div > a { font-size: 1.2rem; }
-  .home-list .year p { font-size: 0.975rem; }
+  .writing-list[data-view='list'] .year li { grid-template-columns: minmax(0, 1fr) 5rem; gap: 0.35rem 1rem; }
+  .writing-list[data-view='list'] .when { grid-column: 1 / -1; display: flex; padding: 0; }
+  .writing-list[data-view='list'] .minutes::before { content: '·'; margin-right: 0.4em; }
+  .writing-list[data-view='list'] .year time span { display: inline; margin-right: 0.4em; }
+  .writing-list[data-view='list'] .year div > a { font-size: 1.2rem; }
+  .writing-list[data-view='list'] .year p { font-size: 0.975rem; }
+}
+.list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.sort { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); font: 0.875rem var(--sans); }
+.sort select { min-height: 2.625rem; padding: 0 0.6rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
+/* The same list as cards: cover on top, then the date, title and summary. They run on from one
+   year to the next, so a year with one post leaves no gap. */
+.writing-list[data-view='cards'] .posts { margin-top: 1.5rem; display: grid; grid-template-columns: repeat(var(--across, 1), minmax(0, 1fr)); gap: 2rem 1.5rem; }
+@media (min-width: 40rem) { .writing-list { --across: 2; } }
+@media (min-width: 60rem) { .writing-list { --across: 3; } }
+@media (min-width: 82rem) { .writing-list { --across: 4; } }
+.writing-list[data-view='cards'] .year, .writing-list[data-view='cards'] .year ul { display: contents; }
+.writing-list[data-view='cards'] .year li { display: flex; flex-direction: column; gap: 0; padding: 0; border: 0; }
+.writing-list[data-view='cards'] .thumb { order: -1; }
+.writing-list[data-view='cards'] .thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: var(--code-bg); }
+.writing-list[data-view='cards'] .when { margin-top: 0.75rem; }
+.writing-list[data-view='cards'] .year time { font-size: 0.8125rem; line-height: 1.5; }
+.writing-list[data-view='cards'] .minutes::before { content: '·'; margin: 0 0.4em; }
+.writing-list[data-view='cards'] .year time span + span { margin-left: 0.4em; }
+.writing-list[data-view='cards'] .year div > a { display: block; font-size: 1.125rem; font-weight: 700; line-height: 1.3; text-wrap: pretty; }
+.writing-list[data-view='cards'] .year p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin: 0.4rem 0; }
+/* And compact: a line for each post */
+.writing-list[data-view='compact'] .thumb, .writing-list[data-view='compact'] .year p { display: none; }
+.writing-list[data-view='compact'] .year h2 { margin: 2.5rem 0 0.25rem; color: var(--text); font-size: 1rem; }
+.writing-list[data-view='compact'] .year:first-child h2 { margin-top: 1.5rem; }
+.writing-list[data-view='compact']:not([data-mixed-years]) .year time span + span { display: none; }
+/* Without year headings each date needs its year. */
+.writing-list[data-view='compact'][data-mixed-years] .year li { grid-template-columns: 6.5rem minmax(0, 1fr) 3.25rem; }
+.writing-list[data-view='compact'][data-mixed-years] .year time span + span { margin-left: 0.4em; }
+.writing-list[data-view='compact'][data-mixed-years] .posts { margin-top: 1rem; }
+.writing-list[data-view='compact'] .year li { grid-template-columns: 4.5rem minmax(0, 1fr) 3.25rem; align-items: baseline; padding: 0.5rem 0; }
+.writing-list[data-view='compact'] .year time { line-height: 1.5; }
+/* The time to read goes at the far end of the line, where it is easy to compare. */
+.writing-list[data-view='compact'] .when { display: contents; }
+.writing-list[data-view='compact'] .minutes { order: 1; text-align: right; }
+.writing-list[data-view='compact'] .minutes span { display: none; }
+.writing-list[data-view='compact'] .year div { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; }
+.writing-list[data-view='compact'] .year .tags { flex: none; max-width: 40%; text-align: right; }
+@media (max-width: 40rem) {
+  .writing-list[data-view='compact'] .year .tags { display: none; }
+  .writing-list[data-view='compact'] .year li, .writing-list[data-view='compact'][data-mixed-years] .year li { grid-template-columns: 3rem minmax(0, 1fr) 2.75rem; gap: 0.5rem; }
+  .writing-list[data-view='compact'][data-mixed-years] .year time > span { display: block; }
+  .writing-list[data-view='compact'][data-mixed-years] .year time span + span { margin: 0; }
 }
 
 /* Floating back-to-top button */
@@ -711,9 +766,7 @@ html:has(.search[open]) { overflow: hidden; }
 }
 
 /* Years down the left of the home page, where there is room beside the list */
-.year { scroll-margin-top: var(--header); }
-.rail { display: none; position: fixed; top: 50%; left: 1.75rem; z-index: 5; transform: translateY(-50%); gap: 0.8rem; font: 0.625rem var(--mono); letter-spacing: 0.14em; text-transform: uppercase; transition: opacity 0.25s, visibility 0.25s; }
-.rail.hide { visibility: hidden; opacity: 0; }
+.rail { display: none; position: fixed; top: 50%; left: 1.75rem; z-index: 5; transform: translateY(-50%); gap: 0.8rem; font: 0.625rem var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
 /* Long names wrap, so the rail stays clear of the page. */
 .rail:not(.tag-rail) span { max-width: 8rem; }
 .rail a { display: flex; align-items: center; gap: 0.75rem; color: var(--muted); text-decoration: none; }
@@ -728,7 +781,7 @@ html:has(.search[open]) { overflow: hidden; }
 /* A tag's years belong to its list, which leaves room for them. */
 body:has(.tag-view:not([data-view='list'])) .rail.right, body:has(.tag-view[data-filtered]) .rail.right { display: none; }
 @media (min-width: 72rem) { .tag-list-view:has(.year + .year) { padding-right: 7rem; } }
-@media (prefers-reduced-motion: reduce) { .rail, .rail a::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .rail a::before { transition: none; } }
 
 /* On the tag screens the rail has a column kept clear for it, and sits half way down the
    window like the other rails. It scrolls by itself only if the window is very short. */

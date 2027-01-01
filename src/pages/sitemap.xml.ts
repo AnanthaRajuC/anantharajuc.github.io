@@ -8,6 +8,7 @@ export async function GET({ site }: APIContext) {
     `<url><loc>${new URL(path, site).href}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
   const urls = [
     entry('/'),
+    entry('/writing/'),
     entry('/about/'),
     entry('/contact/'),
     entry('/projects/'),

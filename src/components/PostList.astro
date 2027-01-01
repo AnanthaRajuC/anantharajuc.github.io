@@ -1,9 +1,9 @@
 ---
-import { formatDate, responsiveImage, summary, type Post } from '../lib/site';
+import { formatDate, readingMinutes, responsiveImage, summary, type Post } from '../lib/site';
 
 interface Props {
   posts: Post[];
-  /** Larger rows, each with its cover image, as on the home page. */
+  /** With cover images, for the Writing page, which shows the list in three ways. */
   thumbnails?: boolean;
 }
 
@@ -17,24 +17,25 @@ for (const post of all) {
 ---
 
 {[...years].map(([year, posts]) => (
-  <section class="year" id={`y${year}`}>
-    {/* The dates in the larger rows carry the year, so the heading is only read out. */}
-    <h2 class:list={{ 'visually-hidden': thumbnails }}>{year}</h2>
+  <section class="year">
+    <h2>{year}</h2>
     <ul>
-      {posts.map((post) => {
+      {posts.map((post, index) => {
         const text = summary(post);
         return (
-          <li>
-            <time datetime={post.data.date.toISOString().slice(0, 10)}>
-              {thumbnails ? (
-                <>
+          // The year rail jumps to a year's first post: on the cards, the years have no box of their own.
+          <li id={index === 0 ? `y${year}` : undefined}>
+            {thumbnails ? (
+              <span class="when">
+                <time datetime={post.data.date.toISOString().slice(0, 10)}>
                   <span>{post.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' })}</span>
                   <span>{year}</span>
-                </>
-              ) : (
-                formatDate(post.data.date, { day: '2-digit', month: 'short' })
-              )}
-            </time>
+                </time>
+                <span class="minutes">{readingMinutes(post)} min<span> read</span></span>
+              </span>
+            ) : (
+              <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date, { day: '2-digit', month: 'short' })}</time>
+            )}
             <div>
               <a href={`/${post.id}/`}>{post.data.title}</a>
               <p>{text}</p>
@@ -44,7 +45,7 @@ for (const post of all) {
               // The title already links to the post, so keyboards and screen readers skip this.
               <a class="thumb" href={`/${post.id}/`} tabindex="-1" aria-hidden="true">
                 <img
-                  {...responsiveImage(post.data.image, [240, 480], '(max-width: 40rem) 6rem, 15rem')}
+                  {...responsiveImage(post.data.image, [240, 480, 800], '(max-width: 40rem) 6rem, 15rem')}
                   alt=""
                   width="400" height="264" loading="lazy"
                 />

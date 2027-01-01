@@ -3,8 +3,6 @@ import Base from '../layouts/Base.astro';
 import Featured from '../components/Featured.astro';
 import Hero from '../components/Hero.astro';
 import Intro from '../components/Intro.astro';
-import PostList from '../components/PostList.astro';
-import Rail from '../components/Rail.astro';
 import Recent from '../components/Recent.astro';
 import SelectedWork from '../components/SelectedWork.astro';
 import { getPosts, SITE } from '../lib/site';
@@ -16,7 +14,6 @@ const chosen = START.flatMap((id) => posts.filter((post) => post.id === id));
 const featured = chosen.length > 0 ? chosen : posts.slice(0, 1);
 // The newest of the rest have their own panel beside them, and the cards below carry on from both.
 const latest = posts.filter((post) => !featured.includes(post)).slice(0, 4);
-const years = [...new Set(posts.map((post) => post.data.date.getUTCFullYear()))];
 ---
 
 <Base jsonLd={{ '@type': 'WebSite', name: SITE.title, description: SITE.tagline, url: Astro.site!.href }}>
@@ -28,8 +25,5 @@ const years = [...new Set(posts.map((post) => post.data.date.getUTCFullYear()))]
   </div>
   <Featured posts={posts} above={[...featured, ...latest]} />
   <SelectedWork posts={posts} />
-  <Rail label="Years" items={years.map((year) => ({ id: `y${year}`, name: String(year) }))} beside=".home-list" />
-  <div class="home-list">
-    <PostList posts={posts} thumbnails />
-  </div>
+  <p class="all-writing"><a href="/writing/">See all {posts.length} posts →</a></p>
 </Base>

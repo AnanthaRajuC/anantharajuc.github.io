@@ -66,6 +66,7 @@ export async function GET() {
     page('Projects', '/projects/', [description, ...projects.map((p) => `${p.name}: ${p.text}`)].join(' ')),
     page('About', '/about/', plainText(about)),
     page('Contact', '/contact/', 'Email, report a problem with a project, or a mistake in a post.'),
+    page('Writing', '/writing/', 'Every post, newest first.'),
     page('Tags', '/tags/', 'Every topic on the blog.'),
     page('Archive', '/archive/', 'Older posts that may be out of date.'),
   ]);
