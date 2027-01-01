@@ -805,7 +805,7 @@ body:has(.tag-view:not([data-view='list'])) .rail.right, body:has(.tag-view[data
 .project .points li { display: flex; gap: 0.6rem; margin-bottom: 0.5rem; }
 .project .points svg { flex: none; width: 1rem; height: 1rem; margin-top: 0.2rem; color: var(--accent); }
 @media (min-width: 52rem) {
-  .project:not(.plain) .body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .project .body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 .project-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
 .project-links a { display: flex; align-items: center; gap: 0.4rem; }

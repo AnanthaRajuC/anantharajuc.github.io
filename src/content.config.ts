@@ -72,7 +72,7 @@ const pages = defineCollection({
           name: z.string(),
           text: z.string(),
           kind: z.string().optional(),
-          icon: z.enum(['gateway', 'spring', 'pipeline', 'crop']).optional(),
+          icon: z.enum(['gateway', 'spring']).optional(),
           stats: z.string().optional(),
           flow: z.array(z.string()).optional(),
           install: z.string().optional(),

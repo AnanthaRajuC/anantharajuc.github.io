@@ -1,8 +1,8 @@
 ---
 title: "Projects"
-description: "Open-source projects by Anantha Raju C: QueryAPIGate, a Spring Boot template, a streaming ETL pipeline and more."
-# Listed in this order, here and on the About page.
-# icon: gateway, spring, pipeline or crop. flow: the steps shown as a small diagram.
+description: "Open-source projects by Anantha Raju C: QueryAPIGate, a self-hosted data API gateway, and a Spring Boot application template."
+# Listed in this order on the Projects page.
+# icon: gateway or spring. flow: the steps shown as a small diagram.
 projects:
   - name: "QueryAPIGate"
     kind: "Data API gateway"
@@ -35,24 +35,4 @@ projects:
     links:
       - { label: "Code on GitHub", url: "https://github.com/AnanthaRajuC/Spring-Boot-Application-Template" }
       - { label: "Read the post", url: "/Spring_Boot_Starter_Template/" }
-  - name: "Streaming ETL Pipeline"
-    kind: "Change data capture"
-    icon: "pipeline"
-    text: "Change data capture from MySQL through Kafka into ClickHouse, for real-time analytics."
-    flow: ["MySQL", "Debezium", "Kafka", "ClickHouse", "Superset · Metabase"]
-    points:
-      - "Debezium reads the MySQL binlog and streams each row change into Kafka."
-      - "ksqlDB examples for enriching and transforming events in flight."
-      - "ClickHouse consumes the topics into materialized views for fast queries."
-      - "Step-by-step setup, configuration files and a Python sample-data generator."
-    stack: ["MySQL", "Kafka", "ClickHouse", "Python"]
-    links:
-      - { label: "Code on GitHub", url: "https://github.com/AnanthaRajuC/Streaming-ETL-Pipeline-for-Realtime-Analytics" }
-      - { label: "Read the post", url: "/building-a-real-time-data-pipeline-using-python-mysql-kafka-and-clickhouse/" }
-  - name: "Voice-Enabled Crop Intelligence"
-    kind: "Multimodal search"
-    icon: "crop"
-    text: "Search for crops by image and voice."
-    flow: ["Image · voice", "Vision and speech models", "Vector search"]
-    stack: ["Qwen2.5-VL", "Ollama", "Whisper", "CLIP", "ClickHouse"]
 ---
