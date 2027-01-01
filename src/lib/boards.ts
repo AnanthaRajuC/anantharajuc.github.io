@@ -290,6 +290,7 @@ export const BOARDS: Record<string, Board> = {
         name: 'Read and write',
         about: 'Websites and documentation',
         posts: {
+          'documentation-as-a-deliverable': 'Documentation that is scoped, reviewed, owned and tested, and what it returns.',
           'documenting-with-an-ai-agent': 'What an AI agent is good at, and where it needs a leash.',
           'diagrams-that-stay-true': 'Keeping diagrams as text, derived from sources and dated.',
           'learning-resources': 'Semantic versioning, Java design patterns and REST API tutorials.',
@@ -409,6 +410,7 @@ export const BOARDS: Record<string, Board> = {
         name: 'Documentation',
         about: 'Diagrams and write-ups',
         posts: {
+          'documentation-as-a-deliverable': 'Documentation that is scoped, reviewed, owned and tested, and what it returns.',
           'documenting-with-an-ai-agent': 'What an AI agent is good at, and where it needs a leash.',
           'diagrams-that-stay-true': 'Keeping diagrams as text, derived from sources and dated.',
         },
