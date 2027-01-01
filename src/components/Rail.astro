@@ -4,16 +4,14 @@ interface Props {
   label: string;
   /** The parts of the page, in order: the id to jump to and the word shown. */
   items: { id: string; name: string }[];
-  /** Show the rail only while this element is beside it. */
-  beside?: string;
   /** For a page whose left side is taken. */
   right?: boolean;
 }
 
-const { label, items, beside, right = false } = Astro.props;
+const { label, items, right = false } = Astro.props;
 ---
 
-<nav class:list={['rail', { hide: beside, right }]} aria-label={label} data-beside={beside}>
+<nav class:list={['rail', { right }]} aria-label={label}>
   <a href="#top"><span>Start</span></a>
   {items.map((item) => <a href={`#${item.id}`}><span>{item.name}</span></a>)}
 </nav>
@@ -21,18 +19,16 @@ const { label, items, beside, right = false } = Astro.props;
 <script>
   // Marks the part of the page you are reading.
   const rail = document.querySelector<HTMLElement>('.rail:not(.tag-rail)')!;
-  const links = [...rail.querySelectorAll('a')];
-  const parts = links.slice(1).map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))!);
-  const beside = rail.dataset.beside ? document.querySelector<HTMLElement>(rail.dataset.beside) : null;
+  let links: HTMLAnchorElement[];
+  let parts: HTMLElement[];
+  const read = () => {
+    links = [...rail.querySelectorAll('a')];
+    parts = links.slice(1).map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))!);
+  };
+  read();
   let chosen: HTMLAnchorElement | undefined;
 
   const update = () => {
-    if (beside) {
-      const box = rail.getBoundingClientRect();
-      const around = beside.getBoundingClientRect();
-      rail.classList.toggle('hide', around.top > box.top || around.bottom < box.bottom);
-    }
-
     // Each part takes over as it nears the top. Those too close to the end of the page
     // ever to get there share out the last stretch of scrolling.
     const header = document.querySelector<HTMLElement>('.site-header')!.offsetHeight;
@@ -68,5 +64,11 @@ const { label, items, beside, right = false } = Astro.props;
   }
   addEventListener('scroll', update, { passive: true });
   addEventListener('resize', update);
+  // Sent when the page has put its parts, and the rail's links, in another order.
+  rail.addEventListener('reorder', () => {
+    chosen = undefined;
+    read();
+    update();
+  });
   update();
 </script>

@@ -4,7 +4,7 @@ import { SITE } from '../lib/site';
 
 const path = Astro.url.pathname;
 const nav = [
-  { label: 'Writing', href: '/', current: path === '/' },
+  { label: 'Writing', href: '/writing/', current: path === '/writing/' },
   { label: 'Archive', href: '/archive/', current: path === '/archive/' },
   { label: 'Tags', href: '/tags/', current: path.startsWith('/tag') },
   { label: 'Projects', href: '/projects/', current: path === '/projects/' },

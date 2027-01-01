@@ -25,7 +25,7 @@ export async function getAllPosts(): Promise<Post[]> {
 
 export const isArchived = (post: Post) => !!post.filePath?.includes('/posts/archive/');
 
-/** The posts in Writing: what the home page, tags, related articles and the feed show. */
+/** The posts that are not archived: what the home and Writing pages, tags, related articles and the feed show. */
 export const getPosts = async () => (await getAllPosts()).filter((post) => !isArchived(post));
 
 export const getArchivedPosts = async () => (await getAllPosts()).filter(isArchived);
