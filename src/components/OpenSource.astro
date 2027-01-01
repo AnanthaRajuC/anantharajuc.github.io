@@ -1,0 +1,36 @@
+---
+import outIcon from 'lucide-static/icons/arrow-up-right.svg?raw';
+import { projectIcons } from '../lib/projectIcons';
+import { getProjects } from '../lib/site';
+
+// The same projects as the Projects page, from src/content/pages/projects.md.
+const { projects } = await getProjects();
+const entries = projects.map((project) => ({
+  ...project,
+  study: project.links?.find(({ url }) => url.startsWith('/projects/'))?.url ?? '/projects/',
+  code: project.links?.find(({ url }) => url.startsWith('https://github.com/'))?.url,
+}));
+---
+
+<section class="open-source" aria-labelledby="open-source">
+  <header>
+    <h2 id="open-source">Open source</h2>
+    <a href="/projects/">View projects →</a>
+  </header>
+  <ul>
+    {entries.map(({ name, kind, icon, stats, text, study, code }) => (
+      <li>
+        {icon && <span class="project-icon" aria-hidden="true" set:html={projectIcons[icon]} />}
+        <div>
+          <h3><a href={study}>{name}</a></h3>
+          <p class="about">{[kind, stats].filter(Boolean).join(' · ')}</p>
+          <p>{text}</p>
+          <p class="links">
+            <a href={study} aria-label={`${name} case study`}>Case study →</a>
+            {code && <a href={code} aria-label={`${name} on GitHub`}>GitHub<Fragment set:html={outIcon} /></a>}
+          </p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

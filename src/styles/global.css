@@ -275,11 +275,29 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .intro { margin: 0 0 0.75rem; }
 .intro span { display: block; color: var(--muted); font: 0.875rem/1.6 var(--sans); }
 
+/* The projects, side by side, each leading to its case study. */
+.open-source { margin-top: 3rem; }
+.open-source header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; margin-bottom: 1.25rem; }
+.open-source h2 { margin: 0; font-size: 1.6rem; line-height: 1.3; }
+.open-source :is(header, .links) a { color: var(--accent); font: 600 0.875rem var(--sans); text-decoration: none; }
+.open-source :is(header, .links) a:hover { text-decoration: underline; }
+.open-source ul { display: grid; gap: 2rem 2.5rem; margin: 0; padding: 0; list-style: none; }
+.open-source li { display: flex; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.open-source h3 { margin: 0; font-size: 1.2rem; line-height: 1.3; }
+.open-source h3 a { text-decoration: none; }
+.open-source h3 a:hover { color: var(--accent); }
+.open-source p { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.open-source .about { margin-top: 0.15rem; font: 0.875rem/1.5 var(--sans); }
+.open-source .links { display: flex; gap: 1.25rem; }
+.open-source .links a { display: inline-flex; align-items: center; gap: 0.2rem; }
+.open-source .links svg { width: 0.9rem; height: 0.9rem; }
+@media (min-width: 52rem) { .open-source ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* The in-depth posts in three columns, by kind. The rows line up across them. */
 .selected-work { margin-top: 3rem; }
 .selected-work h2 { margin: 0 0 1.25rem; font-size: 1.6rem; line-height: 1.3; }
 .selected-work > div { display: grid; gap: 2.5rem; }
-.selected-work section { border-top: 2px solid var(--accent); padding-top: 0.9rem; }
+.selected-work section { border-top: 1px solid var(--rule); padding-top: 0.9rem; }
 .selected-work h3 { margin: 0; color: var(--accent); font-size: 1.2rem; line-height: 1.3; }
 .selected-work p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
 .selected-work .about { font: 0.875rem/1.5 var(--sans); }
@@ -338,7 +356,7 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .slide-dots button[aria-current]::before { width: 1.5rem; background: #fff; }
 @media (prefers-reduced-motion: reduce) { .slide, .slide-dots button::before { transition: none; } }
 @media (min-width: 40rem) {
-  .intro, .highlights, .selected-work { padding-inline: 2.75rem; }
+  .intro, .highlights, .open-source, .selected-work { padding-inline: 2.75rem; }
   /* Room for an arrow either side of the words. */
   .slide-text { padding-inline: 4.25rem; padding-bottom: 1.5rem; max-width: 50rem; }
   .slide-arrow { display: grid; }
@@ -779,16 +797,25 @@ body:has(.tag-view:not([data-view='list'])) .rail.right, body:has(.tag-view[data
   .with-rail .back { display: none; }
 }
 
-/* Projects: one below the other, parted by a line, in a centred column */
-.projects-page { max-width: 64rem; margin-inline: auto; }
+/* Projects: a tab each, or one below the other without scripts */
+.project-tabs { display: flex; gap: 0 2rem; border-bottom: 1px solid var(--rule); }
+.project-tabs[hidden] { display: none; }
+.project-tabs button { display: flex; align-items: center; gap: 0.55rem; margin-bottom: -1px; padding: 0.75rem 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font: 600 1rem/1.3 var(--sans); text-align: left; cursor: pointer; }
+.project-tabs button:hover { color: var(--text); }
+.project-tabs button[aria-selected='true'] { border-bottom-color: var(--accent); color: var(--text); }
+.project-tabs span { display: flex; flex: none; color: var(--accent); }
+.project-tabs svg { width: 1.15rem; height: 1.15rem; }
+@media (max-width: 40rem) { .project-tabs { gap: 0 1.25rem; } .project-tabs button { gap: 0.4rem; font-size: 0.875rem; } }
 .project { padding: 3rem 0; border-top: 1px solid var(--rule); }
 .project:last-child { padding-bottom: 0; }
-.project > header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.project > header { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.25rem 1rem; }
+.project > header .project-links { margin: 0 0 0 auto; align-self: center; }
+@media (max-width: 76rem) { .project > header .project-links { width: 100%; } }
 .project h2 { margin: 0; font-size: 1.5rem; }
 .project-icon { display: grid; flex: none; place-items: center; width: 3rem; height: 3rem; border-radius: 10px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
 .project-icon svg { width: 1.5rem; height: 1.5rem; }
 .project .kind { margin: 0; color: var(--muted); font: 600 0.6875rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
-.project .stats { margin: 0 0 0 auto; padding: 0.2rem 0.75rem; border-radius: 999px; background: var(--code-bg); font: 0.75rem var(--mono); }
+.project .stats { width: fit-content; margin: 0.5rem 0 0; padding: 0.2rem 0.75rem; border-radius: 999px; background: var(--code-bg); font: 0.75rem var(--mono); }
 
 /* The steps of each project, joined by arrows */
 .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0; margin: 1.5rem 0; padding: 0.9rem 1rem; border-radius: 8px; background: var(--code-bg); list-style: none; font: 0.8125rem var(--mono); }
@@ -798,6 +825,7 @@ body:has(.tag-view:not([data-view='list'])) .rail.right, body:has(.tag-view[data
 .project .body { display: grid; gap: 1.25rem 2.5rem; }
 .project .about > p { margin: 0 0 1rem; }
 .project .about > :last-child { margin-bottom: 0; }
+.project > .chips { margin-top: 2rem; }
 .project .install code { display: inline-block; max-width: 100%; overflow-x: auto; padding: 0.5rem 0.9rem; border-radius: 6px; background: #0d1117; color: #e6edf3; font: 0.8125rem var(--mono); white-space: nowrap; }
 .project .install code::before { content: '$ '; color: #8b949e; }
 .project .points { margin: 0; padding: 0; list-style: none; font: 0.9375rem/1.55 var(--sans); }
@@ -809,6 +837,19 @@ body:has(.tag-view:not([data-view='list'])) .rail.right, body:has(.tag-view[data
 .project-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 0; }
 .project-links a { display: flex; align-items: center; gap: 0.4rem; }
 .project-links a.primary:hover { color: var(--bg); }
+
+/* The projects share one place, as tall as the tallest, so the footer stays put between tabs. */
+.tabbed .projects { display: grid; }
+.tabbed .project { grid-area: 1 / 1; min-width: 0; padding: 2.5rem 0 0; border: 0; }
+.tabbed .project.away { visibility: hidden; }
+/* What each is built with sits just above the footer, in the same place on every tab. */
+main:has(> .tabbed), .tabbed, .tabbed .project { display: flex; flex-direction: column; }
+.tabbed, .tabbed .projects { flex: 1; }
+.tabbed .project > .chips { margin-top: auto; padding-top: 2rem; }
+body:has(.tabbed) .site-footer { margin-top: 1.25rem; }
+.tabbed .project h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.tabbed .project .about > p:first-child { font-size: 1.15em; line-height: 1.6; }
+.tabbed .project .points { font-size: 1rem; }
 
 /* A project's case study: what it is at a glance, above the article */
 .case-header { margin-bottom: 3.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--rule); }

@@ -1,20 +1,15 @@
 ---
 import { getEntry } from 'astro:content';
-import gatewayIcon from 'lucide-static/icons/database-zap.svg?raw';
 import checkIcon from 'lucide-static/icons/check.svg?raw';
 import outIcon from 'lucide-static/icons/arrow-up-right.svg?raw';
-import { siSpringboot } from 'simple-icons';
 import Base from '../layouts/Base.astro';
-import { getTags, SITE, topicLink } from '../lib/site';
+import { projectIcons } from '../lib/projectIcons';
+import { getTags, SITE, tagSlug, topicLink } from '../lib/site';
 
 // Everything on this page is written in src/content/pages/projects.md.
 const { description, projects = [] } = (await getEntry('pages', 'projects'))!.data;
 const tags = new Set((await getTags()).map((tag) => tag.slug));
 
-const icons: Record<string, string> = {
-  gateway: gatewayIcon,
-  spring: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="${siSpringboot.path}"/></svg>`,
-};
 // Buttons: the first link of each project stands out.
 const external = (url: string) => url.startsWith('http');
 ---
@@ -26,15 +21,35 @@ const external = (url: string) => url.startsWith('http');
       <p>Open-source tools and experiments. More on <a href={SITE.links[0][1]}>GitHub</a>.</p>
     </header>
 
+    {/* One project at a time. Without the script below there are no tabs, and every project shows. */}
+    <div class="project-tabs" role="tablist" aria-label="Projects" hidden>
+      {projects.map(({ name, icon }) => (
+        <button type="button" role="tab" id={`tab-${tagSlug(name)}`} aria-controls={tagSlug(name)}>
+          {icon && <span aria-hidden="true" set:html={projectIcons[icon]} />}{name}
+        </button>
+      ))}
+    </div>
+
+    <div class="projects">
     {projects.map((project) => (
-      <article class="project">
+      <article class="project" id={tagSlug(project.name)}>
         <header>
-          {project.icon && <span class="project-icon" aria-hidden="true" set:html={icons[project.icon]} />}
+          {project.icon && <span class="project-icon" aria-hidden="true" set:html={projectIcons[project.icon]} />}
           <div>
             {project.kind && <p class="kind">{project.kind}</p>}
             <h2>{project.name}</h2>
+            {project.stats && <p class="stats">{project.stats}</p>}
           </div>
-          {project.stats && <p class="stats">{project.stats}</p>}
+          {project.links && (
+            <p class="project-links">
+              {project.links.map((link, n) => (
+                <a class:list={['button', { primary: n === 0 }]} href={link.url}>
+                  {link.label}
+                  {external(link.url) && <Fragment set:html={outIcon} />}
+                </a>
+              ))}
+            </p>
+          )}
         </header>
 
         {project.flow && (
@@ -47,13 +62,6 @@ const external = (url: string) => url.startsWith('http');
           <div class="about">
             <p>{project.text}</p>
             {project.install && <p class="install"><code>{project.install}</code></p>}
-            {project.stack && (
-              <ul class="chips" aria-label="Built with">
-                {project.stack.map((item) => (
-                  <li>{topicLink(item, tags) ? <a href={topicLink(item, tags)}>{item}</a> : <span>{item}</span>}</li>
-                ))}
-              </ul>
-            )}
           </div>
           {project.points && (
             <ul class="points">
@@ -62,18 +70,56 @@ const external = (url: string) => url.startsWith('http');
           )}
         </div>
 
-        {project.links && (
-          <p class="project-links">
-            {project.links.map((link, n) => (
-              <a class:list={['button', { primary: n === 0 }]} href={link.url}>
-                {link.label}
-                {external(link.url) && <Fragment set:html={outIcon} />}
-              </a>
+        {project.stack && (
+          <ul class="chips" aria-label="Built with">
+            {project.stack.map((item) => (
+              <li>{topicLink(item, tags) ? <a href={topicLink(item, tags)}>{item}</a> : <span>{item}</span>}</li>
             ))}
-          </p>
+          </ul>
         )}
       </article>
     ))}
+    </div>
 
+    <script is:inline>
+      {
+        const page = document.querySelector('.projects-page');
+        const list = page.querySelector('.project-tabs');
+        const tabs = [...list.children];
+        const panel = (tab) => document.getElementById(tab.getAttribute('aria-controls'));
+        const show = (tab) => {
+          for (const other of tabs) {
+            other.setAttribute('aria-selected', String(other === tab));
+            other.tabIndex = other === tab ? 0 : -1;
+            panel(other).classList.toggle('away', other !== tab);
+          }
+        };
+        const pick = (tab) => {
+          show(tab);
+          const url = new URL(location.href);
+          url.searchParams.set('project', panel(tab).id);
+          history.replaceState(history.state, '', url);
+        };
+        for (const tab of tabs) {
+          panel(tab).setAttribute('role', 'tabpanel');
+          panel(tab).setAttribute('aria-labelledby', tab.id);
+          tab.addEventListener('click', () => pick(tab));
+        }
+        list.addEventListener('keydown', (event) => {
+          const at = tabs.indexOf(document.activeElement);
+          const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: tabs.length - 1 }[event.key];
+          if (to === undefined) return;
+          event.preventDefault();
+          const tab = tabs[(to + tabs.length) % tabs.length];
+          tab.focus();
+          pick(tab);
+        });
+        // ?project= opens a project's tab, so each can be linked to.
+        const wanted = new URLSearchParams(location.search).get('project');
+        show(tabs.find((tab) => panel(tab).id === wanted) ?? tabs[0]);
+        page.classList.add('tabbed');
+        list.hidden = false;
+      }
+    </script>
   </div>
 </Base>
