@@ -1,7 +1,8 @@
 ---
 import PostViews from './PostViews.astro';
 import type { Board } from '../lib/boards';
-import { formatDate, getTags, inWords, readingMinutes, summary, tagSlug, type Post } from '../lib/site';
+import { CATEGORIES } from '../lib/topics';
+import { aliasSlug, formatDate, getTags, inWords, readingMinutes, summary, tagSlug, type Post } from '../lib/site';
 
 interface Props {
   name: string;
@@ -23,8 +24,13 @@ const unplaced = posts.filter((post) => post !== start && !placed.has(post.id));
 
 const names = (post: Post) => [post.data.title, ...post.data.tags, summary(post)].join(' ').toLowerCase();
 const tools = board.tools
-  .map((tool) => ({ tool, paths: posts.filter((post) => names(post).includes(tool.toLowerCase())).map((post) => `/${post.id}/`) }))
+  .map((tool) => ({ tool, slug: aliasSlug(tool), paths: posts.filter((post) => names(post).includes(tool.toLowerCase())).map((post) => `/${post.id}/`) }))
   .filter(({ paths }) => paths.length > 0);
+// The subject's other tags. Each gets a button only when a link asks for it, as in ?tag=java.
+const members = CATEGORIES.find((category) => category.merged && category.name === name)?.tags ?? [];
+const extras = members
+  .map((tag) => ({ tool: tag, slug: tagSlug(tag), paths: posts.filter((post) => post.data.tags.includes(tag)).map((post) => `/${post.id}/`) }))
+  .filter(({ slug, paths }) => paths.length > 0 && !tools.some((tool) => tool.slug === slug));
 const related = board.related.flatMap((wanted) => tags.find((tag) => tag.slug === tagSlug(wanted)) ?? []);
 ---
 
@@ -44,7 +50,8 @@ const related = board.related.flatMap((wanted) => tags.find((tag) => tag.slug ==
   <div class="board-tools" hidden>
     <div class="tool-filter" role="group" aria-label="Find a tool">
       {tools.length > 0 && <span aria-hidden="true">Find a tool</span>}
-      {tools.map(({ tool, paths }) => <button type="button" data-paths={paths.join(' ')} aria-pressed="false">{tool}</button>)}
+      {tools.map(({ tool, slug, paths }) => <button type="button" data-tag={slug} data-paths={paths.join(' ')} aria-pressed="false">{tool}</button>)}
+      {extras.map(({ tool, slug, paths }) => <button type="button" data-tag={slug} data-paths={paths.join(' ')} aria-pressed="false" hidden>{tool}</button>)}
     </div>
     <div class="board-views" role="group" aria-label="Arrange posts">
       <button type="button" data-view="stages" aria-pressed="true">{board.flow ? 'By stage' : 'By topic'}</button>
@@ -89,6 +96,11 @@ const related = board.related.flatMap((wanted) => tags.find((tag) => tag.slug ==
           board.toggleAttribute('data-filtered', on);
           const found = paths ? paths.size : 0;
           board.querySelector('[role=status]').textContent = on ? `${found} ${found === 1 ? 'post' : 'posts'} with ${chip.textContent}` : '';
+          // Kept in the address, so it survives going back from a post and can be shared.
+          const url = new URL(location.href);
+          if (on) url.searchParams.set('tag', chip.dataset.tag);
+          else url.searchParams.delete('tag');
+          history.replaceState(history.state, '', url);
           dispatchEvent(new Event('resize'));
         });
       }
@@ -130,6 +142,17 @@ const related = board.related.flatMap((wanted) => tags.find((tag) => tag.slug ==
   <div class="tag-list-view">
     <PostViews posts={posts} />
   </div>
+  {/* Straight after the posts, so a page opened at ?tag=clickhouse is never seen with all of them. */}
+  <script is:inline>
+    {
+      const wanted = new URLSearchParams(location.search).get('tag');
+      const chip = [...document.querySelectorAll('.tool-filter button')].find((button) => button.dataset.tag === wanted);
+      if (chip) {
+        chip.hidden = false;
+        chip.click();
+      }
+    }
+  </script>
 
   <nav class="related-topics" aria-labelledby="related-topics">
     <h2 id="related-topics">Related topics</h2>

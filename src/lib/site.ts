@@ -59,6 +59,13 @@ export async function getSubjects() {
   });
 }
 
+/** Where a tag on a post leads: its subject's page with the tag picked out, or its own page if it is in no merged subject. */
+export function tagLink(tag: string) {
+  const slug = tagSlug(tag);
+  const subject = CATEGORIES.find((category) => category.merged && category.tags.some((name) => tagSlug(name) === slug));
+  return subject ? `/tag/${tagSlug(subject.name)}/?tag=${slug}` : `/tag/${slug}/`;
+}
+
 export const formatDate = (date: Date, options: Intl.DateTimeFormatOptions) =>
   date.toLocaleDateString('en-GB', { timeZone: 'UTC', ...options });
 
@@ -161,11 +168,14 @@ export async function getProjects() {
 
 export type Project = NonNullable<CollectionEntry<'pages'>['data']['projects']>[number];
 
-const tagAliases: Record<string, string> = { 'dbt-core': 'dbt', kafka: 'apache-kafka' };
+const tagAliases: Record<string, string> = { 'dbt-core': 'dbt', kafka: 'apache-kafka', maven: 'apache-maven' };
+
+/** The slug of the tag a skill or technology goes by. */
+export const aliasSlug = (name: string) => tagAliases[tagSlug(name)] ?? tagSlug(name);
 
 /** The tag page for a skill or technology, if any post is tagged with it. */
 export function topicLink(name: string, tagSlugs: Set<string>) {
-  const slug = tagAliases[tagSlug(name)] ?? tagSlug(name);
+  const slug = aliasSlug(name);
   return tagSlugs.has(slug) ? `/tag/${slug}/` : undefined;
 }
 
