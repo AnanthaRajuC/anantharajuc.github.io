@@ -1,9 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PostList from '../../components/PostList.astro';
+import PostViews from '../../components/PostViews.astro';
 import Rail from '../../components/Rail.astro';
 import StageBoard from '../../components/StageBoard.astro';
-import Story from '../../components/Story.astro';
 import TagRail from '../../components/TagRail.astro';
 import { BOARDS } from '../../lib/boards';
 import { getSubjects, getTags, inWords } from '../../lib/site';
@@ -25,52 +24,18 @@ const years = [...new Set(tag.posts.map((post) => post.data.date.getUTCFullYear(
       {board ? (
         <StageBoard name={tag.name} posts={tag.posts} board={board} />
       ) : (
-        <div class="tag-view" data-view="cards">
+        <div class="tag-view" data-view="list">
           <a class="back" href="/tags/">← All tags</a>
           <header class="board-head">
             <h1>{tag.name}</h1>
             <div>
-              <p class="board-lead">{inWords(tag.posts.length)} {tag.posts.length === 1 ? 'post' : 'posts, newest first'}.</p>
+              <p class="board-lead" role="status">
+                {inWords(tag.posts.length)} {tag.posts.length === 1 ? 'post' : <>posts, <span class="order">newest first</span></>}.
+              </p>
             </div>
           </header>
-          {/* Shown by the script below, so there are no dead buttons without it. */}
-          <div class="board-tools" hidden>
-            <div class="segmented" role="group" aria-label="Show posts as">
-              <button type="button" data-view="cards" aria-pressed="true">Cards</button>
-              <button type="button" data-view="list" aria-pressed="false">List</button>
-            </div>
-          </div>
-
-          {/* Runs before the posts are drawn, so a reader who chose the list never sees the cards first. */}
-          <script is:inline>
-            {
-              const view = document.querySelector('.tag-view');
-              const tools = view.querySelector('.board-tools');
-              const buttons = tools.querySelectorAll('button');
-              const show = (name) => {
-                view.dataset.view = name;
-                for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.view === name));
-              };
-              let saved;
-              try { saved = localStorage.getItem('tag-view'); } catch {}
-              show(saved === 'list' ? 'list' : 'cards');
-              for (const button of buttons) {
-                button.addEventListener('click', () => {
-                  show(button.dataset.view);
-                  // The year rail works out afresh where each year now is.
-                  dispatchEvent(new Event('resize'));
-                  try { localStorage.setItem('tag-view', button.dataset.view); } catch {}
-                });
-              }
-              tools.hidden = false;
-            }
-          </script>
-
-          <div class="tag-cards-view">
-            {tag.posts.map((post, index) => <Story post={post} lazy={index > 3} />)}
-          </div>
           <div class="tag-list-view">
-            <PostList posts={tag.posts} />
+            <PostViews posts={tag.posts} view="cards" />
           </div>
         </div>
       )}
