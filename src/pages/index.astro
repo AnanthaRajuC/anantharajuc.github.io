@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Featured from '../components/Featured.astro';
 import Hero from '../components/Hero.astro';
 import Intro from '../components/Intro.astro';
+import OpenSource from '../components/OpenSource.astro';
 import Recent from '../components/Recent.astro';
 import SelectedWork from '../components/SelectedWork.astro';
 import { getPosts, SITE } from '../lib/site';
@@ -24,6 +25,7 @@ const latest = posts.filter((post) => !featured.includes(post)).slice(0, 4);
     <Recent posts={latest} />
   </div>
   <Featured posts={posts} above={[...featured, ...latest]} />
+  <OpenSource />
   <SelectedWork posts={posts} />
   <p class="all-writing"><a href="/writing/">See all {posts.length} posts →</a></p>
 </Base>

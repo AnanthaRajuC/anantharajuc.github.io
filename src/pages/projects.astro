@@ -1,20 +1,15 @@
 ---
 import { getEntry } from 'astro:content';
-import gatewayIcon from 'lucide-static/icons/database-zap.svg?raw';
 import checkIcon from 'lucide-static/icons/check.svg?raw';
 import outIcon from 'lucide-static/icons/arrow-up-right.svg?raw';
-import { siSpringboot } from 'simple-icons';
 import Base from '../layouts/Base.astro';
+import { projectIcons } from '../lib/projectIcons';
 import { getTags, SITE, topicLink } from '../lib/site';
 
 // Everything on this page is written in src/content/pages/projects.md.
 const { description, projects = [] } = (await getEntry('pages', 'projects'))!.data;
 const tags = new Set((await getTags()).map((tag) => tag.slug));
 
-const icons: Record<string, string> = {
-  gateway: gatewayIcon,
-  spring: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="${siSpringboot.path}"/></svg>`,
-};
 // Buttons: the first link of each project stands out.
 const external = (url: string) => url.startsWith('http');
 ---
@@ -29,7 +24,7 @@ const external = (url: string) => url.startsWith('http');
     {projects.map((project) => (
       <article class="project">
         <header>
-          {project.icon && <span class="project-icon" aria-hidden="true" set:html={icons[project.icon]} />}
+          {project.icon && <span class="project-icon" aria-hidden="true" set:html={projectIcons[project.icon]} />}
           <div>
             {project.kind && <p class="kind">{project.kind}</p>}
             <h2>{project.name}</h2>

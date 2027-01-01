@@ -275,11 +275,29 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .intro { margin: 0 0 0.75rem; }
 .intro span { display: block; color: var(--muted); font: 0.875rem/1.6 var(--sans); }
 
+/* The projects, side by side, each leading to its case study. */
+.open-source { margin-top: 3rem; }
+.open-source header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; margin-bottom: 1.25rem; }
+.open-source h2 { margin: 0; font-size: 1.6rem; line-height: 1.3; }
+.open-source :is(header, .links) a { color: var(--accent); font: 600 0.875rem var(--sans); text-decoration: none; }
+.open-source :is(header, .links) a:hover { text-decoration: underline; }
+.open-source ul { display: grid; gap: 2rem 2.5rem; margin: 0; padding: 0; list-style: none; }
+.open-source li { display: flex; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.open-source h3 { margin: 0; font-size: 1.2rem; line-height: 1.3; }
+.open-source h3 a { text-decoration: none; }
+.open-source h3 a:hover { color: var(--accent); }
+.open-source p { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.open-source .about { margin-top: 0.15rem; font: 0.875rem/1.5 var(--sans); }
+.open-source .links { display: flex; gap: 1.25rem; }
+.open-source .links a { display: inline-flex; align-items: center; gap: 0.2rem; }
+.open-source .links svg { width: 0.9rem; height: 0.9rem; }
+@media (min-width: 52rem) { .open-source ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* The in-depth posts in three columns, by kind. The rows line up across them. */
 .selected-work { margin-top: 3rem; }
 .selected-work h2 { margin: 0 0 1.25rem; font-size: 1.6rem; line-height: 1.3; }
 .selected-work > div { display: grid; gap: 2.5rem; }
-.selected-work section { border-top: 2px solid var(--accent); padding-top: 0.9rem; }
+.selected-work section { border-top: 1px solid var(--rule); padding-top: 0.9rem; }
 .selected-work h3 { margin: 0; color: var(--accent); font-size: 1.2rem; line-height: 1.3; }
 .selected-work p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
 .selected-work .about { font: 0.875rem/1.5 var(--sans); }
@@ -338,7 +356,7 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .slide-dots button[aria-current]::before { width: 1.5rem; background: #fff; }
 @media (prefers-reduced-motion: reduce) { .slide, .slide-dots button::before { transition: none; } }
 @media (min-width: 40rem) {
-  .intro, .highlights, .selected-work { padding-inline: 2.75rem; }
+  .intro, .highlights, .open-source, .selected-work { padding-inline: 2.75rem; }
   /* Room for an arrow either side of the words. */
   .slide-text { padding-inline: 4.25rem; padding-bottom: 1.5rem; max-width: 50rem; }
   .slide-arrow { display: grid; }
