@@ -1,11 +1,14 @@
 ---
-import { readingMinutes, responsiveImage, summary, type Post } from '../lib/site';
+import { getTags, readingMinutes, responsiveImage, summary, tagLink, tagSlug, type Post } from '../lib/site';
 
 interface Props {
   posts: Post[];
 }
 
 const { posts: all } = Astro.props;
+
+// A tag used only by archived posts has no page to link to.
+const known = new Set((await getTags()).map((tag) => tag.slug));
 
 const years = new Map<number, Post[]>();
 for (const post of all) {
@@ -22,7 +25,7 @@ for (const post of all) {
         const text = summary(post);
         return (
           // The year rail jumps to a year's first post: on the cards, the years have no box of their own.
-          <li id={index === 0 ? `y${year}` : undefined}>
+          <li id={index === 0 ? `y${year}` : undefined} data-tags={post.data.tags.map(tagSlug).join(' ')}>
             <span class="when">
               <time datetime={post.data.date.toISOString().slice(0, 10)}>
                 <span>{post.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' })}</span>
@@ -33,7 +36,9 @@ for (const post of all) {
             <div>
               <a href={`/${post.id}/`}>{post.data.title}</a>
               <p>{text}</p>
-              <span class="tags">{post.data.tags.join(' · ')}</span>
+              <span class="tags">
+                {post.data.tags.map((tag, i) => <>{i > 0 && ' · '}{known.has(tagSlug(tag)) ? <a href={tagLink(tag)}>{tag}</a> : tag}</>)}
+              </span>
             </div>
             {post.data.image && (
               // The title already links to the post, so keyboards and screen readers skip this.

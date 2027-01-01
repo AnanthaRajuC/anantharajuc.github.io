@@ -189,6 +189,8 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .year li[id] { scroll-margin-top: calc(var(--header) + 3.5rem); }
 .post-views:not([data-view='compact']) .year li[id] { scroll-margin-top: calc(var(--header) + 1rem); }
 .year .tags { display: block; color: var(--muted); font: 0.8125rem/1.6 var(--sans); }
+.year .tags a { padding-block: 0.3rem; line-height: inherit; }
+.year .tags a:hover { text-decoration: underline; }
 .year p:empty { display: none; }
 .search mark, mark { border-radius: 2px; background: color-mix(in srgb, var(--accent) 22%, transparent); color: inherit; }
 .year p { margin: 0.15rem 0 0.25rem; color: var(--muted); font-size: 0.975rem; line-height: 1.5; }
@@ -450,6 +452,14 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
   .post-views[data-view='list'] .year time span { display: inline; margin-right: 0.4em; }
   .post-views[data-view='list'] .year div > a { font-size: 1.2rem; }
   .post-views[data-view='list'] .year p { font-size: 0.975rem; }
+}
+/* The Writing page's tags, under the line. One row to swipe along on a phone. */
+.writing-tags { gap: 0.4rem; margin: 0 0 0.5rem; }
+.writing-tags a { padding: 0.25rem 0.7rem; font-size: 0.8125rem; white-space: nowrap; }
+.writing-tags a[aria-current] { border-color: var(--fill); background: var(--fill); color: var(--on-fill); }
+@media (max-width: 40rem) {
+  .writing-tags { flex-wrap: nowrap; margin-inline: calc(-1 * var(--pad)); padding: 3px var(--pad); overflow-x: auto; scrollbar-width: none; }
+  .writing-tags li { flex: none; }
 }
 .list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
 .sort { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); font: 0.875rem var(--sans); }
@@ -824,6 +834,8 @@ html:has(.search[open]) { overflow: hidden; }
 .rail a[aria-current]::before { width: 2.5rem; height: 2px; background: var(--accent); }
 @media (min-width: 72rem) { .rail { display: grid; } }
 /* On the right the marks sit on the outer side, as they do on the left. */
+/* A year with few posts needs no scrollbar. Its space is kept, so the page doesn't shift. */
+html:has(.year-filter) { scrollbar-gutter: stable; }
 .rail.right { left: auto; right: 1.75rem; }
 .rail.right a { flex-direction: row-reverse; }
 /* A tag's years belong to its list, which leaves room for them. */

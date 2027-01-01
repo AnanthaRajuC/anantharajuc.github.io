@@ -1,0 +1,85 @@
+---
+interface Props {
+  /** Newest first. */
+  years: number[];
+}
+
+const { years } = Astro.props;
+---
+
+{/* Shows the Writing page's posts from one year, with one tag, or both. The tags are in the page itself, above the
+    posts. All are real links, so each can be opened in a new tab or shared. Goes after the PostViews it filters. */}
+<nav class="rail year-filter" aria-label="Show posts from">
+  <a href="/writing/" data-year="" aria-current="true"><span>All</span></a>
+  {years.map((year) => <a href={`/writing/?year=${year}`} data-year={year}><span>{year}</span></a>)}
+</nav>
+
+{/* Runs before the page is drawn, so a page opened at ?year=2024 is never seen with every post. */}
+<script is:inline>
+  {
+    const links = { year: [...document.querySelectorAll('.year-filter a')], tag: [...document.querySelectorAll('.writing-tags a')] };
+    const box = document.querySelector('.post-views .posts');
+    const posts = [...box.querySelectorAll('li')].map((item) => ({
+      item,
+      year: [item.querySelector('time').dateTime.slice(0, 4)],
+      tag: item.dataset.tags.split(' '),
+    }));
+    const count = document.querySelector('.count');
+    const all = count.textContent;
+    const chosen = { year: '', tag: '' };
+    const has = (post, { year, tag }) => (!year || post.year.includes(year)) && (!tag || post.tag.includes(tag));
+
+    const show = () => {
+      let found = 0;
+      for (const post of posts) {
+        post.item.hidden = !has(post, chosen);
+        if (!post.item.hidden) found++;
+      }
+      for (const section of box.querySelectorAll('.year')) section.hidden = !section.querySelector('li:not([hidden])');
+      for (const [kind, group] of Object.entries(links)) {
+        for (const link of group) {
+          const value = link.dataset[kind];
+          if (value === chosen[kind]) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+          // Only the chosen year's tags are offered.
+          if (kind === 'tag') link.parentElement.hidden = !posts.some((post) => has(post, { year: chosen.year, tag: value }));
+        }
+      }
+      const tag = chosen.tag && links.tag.find((link) => link.dataset.tag === chosen.tag).textContent;
+      count.textContent = chosen.year || tag
+        ? `${found} ${found === 1 ? 'post' : 'posts'}${tag ? ` tagged ${tag}` : ''}${chosen.year ? ` from ${chosen.year}` : ''}`
+        : all;
+    };
+
+    const wanted = new URLSearchParams(location.search);
+    for (const kind of ['year', 'tag']) {
+      const value = wanted.get(kind);
+      if (value && posts.some((post) => has(post, { ...chosen, [kind]: value }))) chosen[kind] = value;
+    }
+    if (chosen.year || chosen.tag) show();
+
+    for (const [kind, group] of Object.entries(links)) {
+      for (const link of group) {
+        link.addEventListener('click', (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+          event.preventDefault();
+          const value = link.dataset[kind];
+          // Pressing the chosen tag again lets it go.
+          chosen[kind] = kind === 'tag' && value === chosen.tag ? '' : value;
+          // A year without the chosen tag shows all its posts.
+          if (!posts.some((post) => has(post, chosen))) chosen.tag = '';
+          show();
+          scrollTo({ top: 0, behavior: 'instant' });
+          // Kept in the address beside the sort order, so it survives going back from a post.
+          const url = new URL(location.href);
+          for (const [name, value] of Object.entries(chosen)) {
+            if (value) url.searchParams.set(name, value);
+            else url.searchParams.delete(name);
+          }
+          history.replaceState(history.state, '', url);
+          dispatchEvent(new Event('resize'));
+        });
+      }
+    }
+  }
+</script>
