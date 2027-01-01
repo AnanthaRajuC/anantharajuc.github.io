@@ -1,5 +1,8 @@
 ---
 import type { MarkdownHeading } from 'astro';
+import chevron from 'lucide-static/icons/chevron-down.svg?raw';
+import foldIcon from 'lucide-static/icons/panel-left-close.svg?raw';
+import unfoldIcon from 'lucide-static/icons/panel-left-open.svg?raw';
 
 interface Props {
   headings: MarkdownHeading[];
@@ -12,7 +15,12 @@ const top = Math.min(...headings.map((h) => h.depth));
 
 <aside class="toc">
   <details open>
-    <summary>Contents</summary>
+    <summary title="Show or hide the contents">
+      <span class="toc-fold" aria-hidden="true" set:html={foldIcon} />
+      <span class="toc-unfold" aria-hidden="true" set:html={unfoldIcon} />
+      <span class="toc-label">Contents</span>
+      <span class="toc-chevron" aria-hidden="true" set:html={chevron} />
+    </summary>
     <nav aria-label="Contents">
       <ul>
         {headings.map((h) => (
@@ -23,6 +31,16 @@ const top = Math.min(...headings.map((h) => h.depth));
   </details>
 </aside>
 
+{/* Runs before the page is drawn, so the list doesn't flash open and shut. As a sidebar it is
+    open unless the reader folded it away last time; on small screens it starts closed. */}
+<script is:inline>
+  {
+    let saved;
+    try { saved = localStorage.getItem('contents'); } catch {}
+    document.querySelector('.toc details').open = matchMedia('(min-width: 60rem)').matches && saved !== 'closed';
+  }
+</script>
+
 <script>
   const toc = document.querySelector<HTMLElement>('.toc')!;
   const details = toc.querySelector('details')!;
@@ -30,10 +48,14 @@ const top = Math.min(...headings.map((h) => h.depth));
   const links = [...toc.querySelectorAll('a')];
   const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
 
-  // Always open as a sidebar; collapsed above the article on small screens.
-  const layout = () => (details.open = wide.matches);
-  wide.addEventListener('change', layout);
-  layout();
+  // Only the sidebar's state is remembered, for the next post as well.
+  let closed = wide.matches && !details.open;
+  toc.querySelector('summary')!.addEventListener('click', () => {
+    if (!wide.matches) return;
+    closed = details.open;
+    try { localStorage.setItem('contents', closed ? 'closed' : 'open'); } catch {}
+  });
+  wide.addEventListener('change', () => (details.open = wide.matches && !closed));
   toc.addEventListener('click', (event) => {
     if (!wide.matches && (event.target as Element).closest('a')) details.open = false;
   });
@@ -48,15 +70,18 @@ const top = Math.min(...headings.map((h) => h.depth));
     current?.removeAttribute('aria-current');
     next.setAttribute('aria-current', 'true');
     current = next;
-    // Keep the highlighted entry visible in a long list without moving the page.
-    if (wide.matches) {
-      const box = toc.getBoundingClientRect();
-      const item = next.getBoundingClientRect();
-      if (item.top < box.top || item.bottom > box.bottom) {
-        toc.scrollTop += item.top - box.top - box.height / 2;
-      }
+    reveal();
+  };
+  // Keep the highlighted entry visible in a long list without moving the page.
+  const reveal = () => {
+    if (!wide.matches || !details.open || !current) return;
+    const box = toc.getBoundingClientRect();
+    const item = current.getBoundingClientRect();
+    if (item.top < box.top || item.bottom > box.bottom) {
+      toc.scrollTop += item.top - box.top - box.height / 2;
     }
   };
+  details.addEventListener('toggle', reveal);
   addEventListener('scroll', highlight, { passive: true });
   highlight();
 </script>

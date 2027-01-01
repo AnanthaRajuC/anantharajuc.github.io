@@ -79,13 +79,13 @@ const jsonLd = post && {
 >
   {post?.image && (
     <Banner image={post.image} credit={post.imageCredit}>
-      <Topics tags={post.tags} known={topics} />
       <h1>{entry.data.title}</h1>
       {post.description && <p class="summary">{post.description}</p>}
       <div class="banner-row">
         <Meta date={post.date} updated={updated} minutes={minutes} />
         <ShareButton />
       </div>
+      <Topics tags={post.tags} known={topics} />
     </Banner>
   )}
   {toc && <Toc headings={headings} />}

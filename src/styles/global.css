@@ -525,10 +525,14 @@ body:has(.share-dialog[open]) { overflow: hidden; }
 .banner .summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-width: 40rem; margin-block: 0 1.25rem; color: rgb(255 255 255 / 0.9); font-size: 1.2rem; line-height: 1.55; }
 .banner .meta { justify-content: center; }
 .banner .meta, .banner .meta > time { color: rgb(255 255 255 / 0.85); }
-.banner .meta.post-tags { margin: 0; color: #fff; font-weight: 600; }
+.banner .meta.post-tags { margin: 1rem 0 0; color: #fff; font-weight: 600; }
 .banner-credit { position: absolute; right: var(--pad); bottom: 1rem; margin: 0; color: rgb(255 255 255 / 0.7); font: 0.75rem var(--sans); }
-/* Wide enough for the share button to sit in the corner, clear of the centred words. */
-@media (min-width: 60rem) { .banner .share-open { position: absolute; right: var(--pad); bottom: 3rem; } }
+/* Wide enough for the share button to sit in the corner, clear of the centred words, and for
+   the tags to run along the foot of the picture, level with the credit. */
+@media (min-width: 60rem) {
+  .banner .share-open { position: absolute; right: var(--pad); bottom: 3rem; }
+  .banner .meta.post-tags { position: absolute; inset: auto 20rem 1rem; margin: 0; }
+}
 /* At the top of the page the header is see-through, so it needs light colours. */
 @media (scripting: enabled) {
   body:has(.banner) .site-header:not(.scrolled) { --bg: transparent; --text: #fff; --muted: rgb(255 255 255 / 0.85); --rule: rgb(255 255 255 / 0.25); --code-bg: rgb(255 255 255 / 0.16); --accent: #fff; border-color: transparent; background: none; backdrop-filter: none; color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / 0.45); }
@@ -578,7 +582,7 @@ article[data-minutes] .prose p > img:only-child[src^='/content/images/'] { borde
   article[data-minutes] .prose > p:has(> img:only-child) { margin-inline: -2.5rem; }
 }
 
-article[data-minutes] .prose table:not(.gist *) { margin: 2rem 0; font-variant-numeric: tabular-nums; box-shadow: 0 10px 30px -22px rgb(0 0 0 / 0.4); }
+article[data-minutes] .prose table:not(.gist *) { margin: 2rem auto; font-variant-numeric: tabular-nums; box-shadow: 0 10px 30px -22px rgb(0 0 0 / 0.4); }
 article[data-minutes] .prose :is(th, td):not(.gist *) { padding: 0.7rem 1.1rem; }
 article[data-minutes] .prose th:not(.gist *) { border-bottom: 2px solid var(--accent); }
 article[data-minutes] .prose tbody tr:nth-child(even):not(.gist *) { background: color-mix(in srgb, var(--code-bg) 55%, transparent); }
@@ -608,7 +612,7 @@ article[data-minutes] .prose tbody tr:nth-child(even):not(.gist *) { background:
 .status.s5 { --tone: var(--red); }
 
 /* Tables */
-.prose table:not(.gist *) { display: block; width: fit-content; max-width: 100%; margin: 1.5rem 0; overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; border-spacing: 0; font: 0.875rem/1.5 var(--sans); }
+.prose table:not(.gist *) { display: block; width: fit-content; max-width: 100%; margin: 1.5rem auto; overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; border-spacing: 0; font: 0.875rem/1.5 var(--sans); }
 .prose :is(th, td):not(.gist *) { padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 .prose th:not(.gist *) { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
 .prose tbody tr:not(.gist *):hover { background: color-mix(in srgb, var(--code-bg) 60%, transparent); }
@@ -619,7 +623,15 @@ article[data-minutes] .prose tbody tr:nth-child(even):not(.gist *) { background:
 .prose :is(h1, h2, h3, h4, h5, h6) { scroll-margin-top: calc(var(--header) + 1rem); }
 .content { min-width: 0; }
 .toc { margin-bottom: 2rem; font: 0.875rem/1.45 var(--sans); }
-.toc summary { color: var(--muted); font-weight: 600; cursor: pointer; }
+.toc summary { display: flex; align-items: center; gap: 0.35rem; width: fit-content; padding: 0.25rem 0; color: var(--muted); font-weight: 600; list-style: none; cursor: pointer; }
+.toc summary::-webkit-details-marker { display: none; }
+.toc summary:hover { color: var(--text); }
+.toc summary span { display: flex; }
+.toc summary .toc-fold, .toc summary .toc-unfold { display: none; }
+.toc-chevron { transform: rotate(-90deg); transition: transform 0.2s; }
+.toc details[open] .toc-chevron { transform: none; }
+.toc summary svg { width: 1rem; height: 1rem; }
+@media (prefers-reduced-motion: reduce) { .toc-chevron, .toc .toc-label, .toc details::details-content { transition: none; } }
 .toc ul { list-style: none; margin: 0.75rem 0 0; padding: 0; }
 .toc a { display: block; padding: 0.3rem 0 0.3rem 0.75rem; border-left: 2px solid var(--rule); color: var(--muted); text-decoration: none; }
 .toc .sub a { padding-left: 1.5rem; }
@@ -630,9 +642,16 @@ article[data-minutes] .prose tbody tr:nth-child(even):not(.gist *) { background:
   .has-sidebar main { display: grid; grid-template-columns: 15rem minmax(0, 1fr); column-gap: 3rem; }
   .banner { grid-column: 1 / -1; }
   .toc { position: sticky; top: calc(var(--header) + 1.5rem); align-self: start; max-height: calc(100vh - var(--header) - 3rem); overflow-y: auto; margin: 0; }
-  .toc summary { list-style: none; pointer-events: none; }
-  .toc summary::-webkit-details-marker { display: none; }
   .has-sidebar main > .content { grid-column: 2; }
+  /* The sidebar folds away to the left, leaving its icon where it was. Nothing else on the page moves. */
+  .toc summary { gap: 0.5rem; }
+  .toc summary .toc-chevron { display: none; }
+  .toc details[open] .toc-fold, .toc details:not([open]) .toc-unfold { display: flex; }
+  .toc summary svg { width: 1.125rem; height: 1.125rem; }
+  .toc-label { transition: opacity 0.25s, translate 0.25s; }
+  .toc details:not([open]) .toc-label { opacity: 0; translate: -0.75rem; }
+  .toc details::details-content { transition: opacity 0.25s, translate 0.25s, content-visibility 0.25s allow-discrete; }
+  .toc details:not([open])::details-content { opacity: 0; translate: -2rem; }
 }
 
 /* Articles: a blank right column as wide as the contents list, so the text sits in the centre */
