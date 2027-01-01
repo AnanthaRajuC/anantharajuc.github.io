@@ -825,6 +825,7 @@ body:has(.tag-view:not([data-view='list'])) .rail.right, body:has(.tag-view[data
 .project .body { display: grid; gap: 1.25rem 2.5rem; }
 .project .about > p { margin: 0 0 1rem; }
 .project .about > :last-child { margin-bottom: 0; }
+.project > .chips { margin-top: 2rem; }
 .project .install code { display: inline-block; max-width: 100%; overflow-x: auto; padding: 0.5rem 0.9rem; border-radius: 6px; background: #0d1117; color: #e6edf3; font: 0.8125rem var(--mono); white-space: nowrap; }
 .project .install code::before { content: '$ '; color: #8b949e; }
 .project .points { margin: 0; padding: 0; list-style: none; font: 0.9375rem/1.55 var(--sans); }
@@ -841,6 +842,11 @@ body:has(.tag-view:not([data-view='list'])) .rail.right, body:has(.tag-view[data
 .tabbed .projects { display: grid; }
 .tabbed .project { grid-area: 1 / 1; min-width: 0; padding: 2.5rem 0 0; border: 0; }
 .tabbed .project.away { visibility: hidden; }
+/* What each is built with sits just above the footer, in the same place on every tab. */
+main:has(> .tabbed), .tabbed, .tabbed .project { display: flex; flex-direction: column; }
+.tabbed, .tabbed .projects { flex: 1; }
+.tabbed .project > .chips { margin-top: auto; padding-top: 2rem; }
+body:has(.tabbed) .site-footer { margin-top: 1.25rem; }
 .tabbed .project h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
 .tabbed .project .about > p:first-child { font-size: 1.15em; line-height: 1.6; }
 .tabbed .project .points { font-size: 1rem; }

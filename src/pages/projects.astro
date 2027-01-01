@@ -62,13 +62,6 @@ const external = (url: string) => url.startsWith('http');
           <div class="about">
             <p>{project.text}</p>
             {project.install && <p class="install"><code>{project.install}</code></p>}
-            {project.stack && (
-              <ul class="chips" aria-label="Built with">
-                {project.stack.map((item) => (
-                  <li>{topicLink(item, tags) ? <a href={topicLink(item, tags)}>{item}</a> : <span>{item}</span>}</li>
-                ))}
-              </ul>
-            )}
           </div>
           {project.points && (
             <ul class="points">
@@ -76,6 +69,14 @@ const external = (url: string) => url.startsWith('http');
             </ul>
           )}
         </div>
+
+        {project.stack && (
+          <ul class="chips" aria-label="Built with">
+            {project.stack.map((item) => (
+              <li>{topicLink(item, tags) ? <a href={topicLink(item, tags)}>{item}</a> : <span>{item}</span>}</li>
+            ))}
+          </ul>
+        )}
       </article>
     ))}
     </div>
