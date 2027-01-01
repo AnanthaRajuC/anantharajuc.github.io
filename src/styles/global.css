@@ -797,8 +797,15 @@ body:has(.tag-view:not([data-view='list'])) .rail.right, body:has(.tag-view[data
   .with-rail .back { display: none; }
 }
 
-/* Projects: one below the other, parted by a line, in a centred column */
-.projects-page { max-width: 64rem; margin-inline: auto; }
+/* Projects: a tab each, or one below the other without scripts */
+.project-tabs { display: flex; gap: 0 2rem; border-bottom: 1px solid var(--rule); }
+.project-tabs[hidden] { display: none; }
+.project-tabs button { display: flex; align-items: center; gap: 0.55rem; margin-bottom: -1px; padding: 0.75rem 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font: 600 1rem/1.3 var(--sans); text-align: left; cursor: pointer; }
+.project-tabs button:hover { color: var(--text); }
+.project-tabs button[aria-selected='true'] { border-bottom-color: var(--accent); color: var(--text); }
+.project-tabs span { display: flex; flex: none; color: var(--accent); }
+.project-tabs svg { width: 1.15rem; height: 1.15rem; }
+@media (max-width: 40rem) { .project-tabs { gap: 0 1.25rem; } .project-tabs button { gap: 0.4rem; font-size: 0.875rem; } }
 .project { padding: 3rem 0; border-top: 1px solid var(--rule); }
 .project:last-child { padding-bottom: 0; }
 .project > header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
@@ -827,6 +834,14 @@ body:has(.tag-view:not([data-view='list'])) .rail.right, body:has(.tag-view[data
 .project-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 0; }
 .project-links a { display: flex; align-items: center; gap: 0.4rem; }
 .project-links a.primary:hover { color: var(--bg); }
+
+/* The projects share one place, as tall as the tallest, so the footer stays put between tabs. */
+.tabbed .projects { display: grid; }
+.tabbed .project { grid-area: 1 / 1; min-width: 0; padding: 2.5rem 0 0; border: 0; }
+.tabbed .project.away { visibility: hidden; }
+.tabbed .project h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.tabbed .project .about > p:first-child { font-size: 1.15em; line-height: 1.6; }
+.tabbed .project .points { font-size: 1rem; }
 
 /* A project's case study: what it is at a glance, above the article */
 .case-header { margin-bottom: 3.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--rule); }

@@ -4,7 +4,7 @@ import checkIcon from 'lucide-static/icons/check.svg?raw';
 import outIcon from 'lucide-static/icons/arrow-up-right.svg?raw';
 import Base from '../layouts/Base.astro';
 import { projectIcons } from '../lib/projectIcons';
-import { getTags, SITE, topicLink } from '../lib/site';
+import { getTags, SITE, tagSlug, topicLink } from '../lib/site';
 
 // Everything on this page is written in src/content/pages/projects.md.
 const { description, projects = [] } = (await getEntry('pages', 'projects'))!.data;
@@ -21,8 +21,18 @@ const external = (url: string) => url.startsWith('http');
       <p>Open-source tools and experiments. More on <a href={SITE.links[0][1]}>GitHub</a>.</p>
     </header>
 
+    {/* One project at a time. Without the script below there are no tabs, and every project shows. */}
+    <div class="project-tabs" role="tablist" aria-label="Projects" hidden>
+      {projects.map(({ name, icon }) => (
+        <button type="button" role="tab" id={`tab-${tagSlug(name)}`} aria-controls={tagSlug(name)}>
+          {icon && <span aria-hidden="true" set:html={projectIcons[icon]} />}{name}
+        </button>
+      ))}
+    </div>
+
+    <div class="projects">
     {projects.map((project) => (
-      <article class="project">
+      <article class="project" id={tagSlug(project.name)}>
         <header>
           {project.icon && <span class="project-icon" aria-hidden="true" set:html={projectIcons[project.icon]} />}
           <div>
@@ -69,6 +79,47 @@ const external = (url: string) => url.startsWith('http');
         )}
       </article>
     ))}
+    </div>
 
+    <script is:inline>
+      {
+        const page = document.querySelector('.projects-page');
+        const list = page.querySelector('.project-tabs');
+        const tabs = [...list.children];
+        const panel = (tab) => document.getElementById(tab.getAttribute('aria-controls'));
+        const show = (tab) => {
+          for (const other of tabs) {
+            other.setAttribute('aria-selected', String(other === tab));
+            other.tabIndex = other === tab ? 0 : -1;
+            panel(other).classList.toggle('away', other !== tab);
+          }
+        };
+        const pick = (tab) => {
+          show(tab);
+          const url = new URL(location.href);
+          url.searchParams.set('project', panel(tab).id);
+          history.replaceState(history.state, '', url);
+        };
+        for (const tab of tabs) {
+          panel(tab).setAttribute('role', 'tabpanel');
+          panel(tab).setAttribute('aria-labelledby', tab.id);
+          tab.addEventListener('click', () => pick(tab));
+        }
+        list.addEventListener('keydown', (event) => {
+          const at = tabs.indexOf(document.activeElement);
+          const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: tabs.length - 1 }[event.key];
+          if (to === undefined) return;
+          event.preventDefault();
+          const tab = tabs[(to + tabs.length) % tabs.length];
+          tab.focus();
+          pick(tab);
+        });
+        // ?project= opens a project's tab, so each can be linked to.
+        const wanted = new URLSearchParams(location.search).get('project');
+        show(tabs.find((tab) => panel(tab).id === wanted) ?? tabs[0]);
+        page.classList.add('tabbed');
+        list.hidden = false;
+      }
+    </script>
   </div>
 </Base>
