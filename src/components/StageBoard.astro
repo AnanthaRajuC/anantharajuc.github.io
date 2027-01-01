@@ -1,5 +1,5 @@
 ---
-import PostList from './PostList.astro';
+import PostViews from './PostViews.astro';
 import type { Board } from '../lib/boards';
 import { formatDate, getTags, inWords, readingMinutes, summary, tagSlug, type Post } from '../lib/site';
 
@@ -65,7 +65,8 @@ const related = board.related.flatMap((wanted) => tags.find((tag) => tag.slug ==
       };
       let saved;
       try { saved = localStorage.getItem('board-view'); } catch {}
-      show(saved === 'list' ? 'list' : 'stages');
+      // A link to sorted posts is a link to the list.
+      show(saved === 'list' || new URLSearchParams(location.search).has('sort') ? 'list' : 'stages');
       for (const button of views) {
         button.addEventListener('click', () => {
           show(button.dataset.view);
@@ -127,7 +128,7 @@ const related = board.related.flatMap((wanted) => tags.find((tag) => tag.slug ==
     )}
   </div>
   <div class="tag-list-view">
-    <PostList posts={posts} />
+    <PostViews posts={posts} />
   </div>
 
   <nav class="related-topics" aria-labelledby="related-topics">

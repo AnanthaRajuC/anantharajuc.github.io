@@ -1,0 +1,147 @@
+---
+import PostList from './PostList.astro';
+import type { Post } from '../lib/site';
+
+interface Props {
+  /** Newest first. */
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+{/* Posts as cards, a list or a compact list, in the reader's choice of order. Anything inside goes beside the
+    controls; an element there with the class "order" is kept saying how the posts are sorted. */}
+<div class="post-views" data-view="list">
+  <header class="page-header">
+    <slot />
+    {/* Shown by the script below, so there are no dead buttons without it. */}
+    <div class="list-tools" hidden>
+      <label class="sort">
+        Sort by
+        <select autocomplete="off">
+          <option value="newest">Newest</option>
+          <option value="oldest">Oldest</option>
+          <option value="longest">Longest read</option>
+          <option value="shortest">Shortest read</option>
+          <option value="title">Title, A to Z</option>
+        </select>
+      </label>
+      <div class="segmented" role="group" aria-label="Show posts as">
+        <button type="button" data-view="cards" aria-pressed="false">Cards</button>
+        <button type="button" data-view="list" aria-pressed="true">List</button>
+        <button type="button" data-view="compact" aria-pressed="false">Compact</button>
+      </div>
+    </div>
+  </header>
+
+  {/* One list, styled three ways. Runs before the posts are drawn, so a reader's choice is there from the start. */}
+  <script is:inline>
+    {
+      const list = document.querySelector('.post-views');
+      const tools = list.querySelector('.list-tools');
+      const buttons = [...tools.querySelectorAll('button')];
+      // Covers are wider on the cards, so they need a larger picture.
+      const resize = () => {
+        const sizes = list.dataset.view === 'cards' ? '(max-width: 40rem) 90vw, 22rem' : '(max-width: 40rem) 6rem, 15rem';
+        for (const img of list.querySelectorAll('.thumb img')) img.sizes = sizes;
+      };
+      const show = (name) => {
+        list.dataset.view = name;
+        for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.view === name));
+      };
+      let saved;
+      try { saved = localStorage.getItem('writing-view'); } catch {}
+      if (buttons.some((button) => button.dataset.view === saved)) show(saved);
+      document.addEventListener('DOMContentLoaded', resize);
+      for (const button of buttons) {
+        button.addEventListener('click', () => {
+          show(button.dataset.view);
+          resize();
+          // The year rail works out afresh where each year now is.
+          dispatchEvent(new Event('resize'));
+          try { localStorage.setItem('writing-view', button.dataset.view); } catch {}
+        });
+      }
+      tools.hidden = false;
+    }
+  </script>
+
+  <div class="posts">
+    <PostList posts={posts} thumbnails />
+    {/* Holds every post when the order has nothing to do with years. */}
+    <section class="year all-years" hidden><ul></ul></section>
+  </div>
+
+  {/* Straight after the list, so a page opened at ?sort=longest is never seen in the usual order. */}
+  <script is:inline>
+    {
+      const list = document.querySelector('.post-views');
+      const box = list.querySelector('.posts');
+      const all = box.querySelector('.all-years');
+      const select = list.querySelector('.sort select');
+      const years = [...box.querySelectorAll('.year:not(.all-years)')].map((section) => {
+        const items = [...section.querySelectorAll('li')];
+        return { section, items, id: items[0].id };
+      });
+      const posts = years.flatMap(({ items }) => items).map((item) => ({
+        item,
+        minutes: parseInt(item.querySelector('.minutes').textContent, 10),
+        title: item.querySelector('div > a').textContent,
+      }));
+      const names = new Intl.Collator('en', { numeric: true, ignorePunctuation: true });
+      const orders = { newest: 'newest first', oldest: 'oldest first', longest: 'longest read first', shortest: 'shortest read first', title: 'by title, A to Z' };
+      // Posts that tie stay newest first.
+      const compare = {
+        longest: (a, b) => b.minutes - a.minutes,
+        shortest: (a, b) => a.minutes - b.minutes,
+        title: (a, b) => names.compare(a.title, b.title),
+      };
+      const turn = (order, items) => (order === 'oldest' ? [...items].reverse() : items);
+      // Puts the year rail in step. A page with posts from only one year has none.
+      const turnRail = (order) => {
+        const rail = document.querySelector('.rail:not(.tag-rail)');
+        if (!rail) return;
+        const links = turn(order, years).map(({ id }) => rail.querySelector(`a[href="#${id}"]`));
+        rail.querySelector('a').after(...links);
+        rail.hidden = !!compare[order];
+        rail.dispatchEvent(new Event('reorder'));
+      };
+      const sort = (order) => {
+        const byYear = !compare[order];
+        if (byYear) {
+          for (const { section, items, id } of years) {
+            for (const item of items) item.removeAttribute('id');
+            const sorted = turn(order, items);
+            sorted[0].id = id;
+            section.querySelector('ul').append(...sorted);
+          }
+          box.prepend(...turn(order, years).map(({ section }) => section));
+        } else {
+          all.querySelector('ul').append(...[...posts].sort(compare[order]).map(({ item }) => item));
+        }
+        // Empty ones are hidden. So are those whose posts are all filtered out, on a topic's page.
+        for (const section of box.querySelectorAll('.year')) section.hidden = !section.querySelector('li:not([hidden])');
+        list.toggleAttribute('data-mixed-years', !byYear);
+        const words = list.querySelector('.order');
+        if (words) words.textContent = orders[order];
+        turnRail(order);
+      };
+      // Kept in the address, so it survives going back from a post and can be shared.
+      const wanted = new URLSearchParams(location.search).get('sort');
+      if (wanted !== 'newest' && Object.hasOwn(orders, wanted)) {
+        select.value = wanted;
+        sort(wanted);
+        // The rail may come later in the page than this.
+        document.addEventListener('DOMContentLoaded', () => turnRail(wanted));
+      }
+      select.addEventListener('change', () => {
+        sort(select.value);
+        const url = new URL(location.href);
+        if (select.value === 'newest') url.searchParams.delete('sort');
+        else url.searchParams.set('sort', select.value);
+        history.replaceState(history.state, '', url);
+      });
+    }
+  </script>
+</div>
