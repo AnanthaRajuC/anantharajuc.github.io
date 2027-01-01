@@ -1,4 +1,9 @@
 ---
+import tick from 'lucide-static/icons/check.svg?raw';
+import chevron from 'lucide-static/icons/chevron-down.svg?raw';
+import moonIcon from 'lucide-static/icons/moon.svg?raw';
+import starsIcon from 'lucide-static/icons/moon-star.svg?raw';
+import sunIcon from 'lucide-static/icons/sun.svg?raw';
 import { linkedinPath } from '../lib/icons';
 import { SITE } from '../lib/site';
 
@@ -10,6 +15,12 @@ const nav = [
   { label: 'Projects', href: '/projects/', current: path.startsWith('/projects/') },
   { label: 'About', href: '/about/', current: path === '/about/' },
   { label: 'Contact', href: '/contact/', current: path === '/contact/' },
+];
+// Their colours are at the top of src/styles/global.css.
+const themes = [
+  { id: 'light', name: 'Light', icon: sunIcon },
+  { id: 'dark', name: 'Dark', icon: moonIcon },
+  { id: 'black', name: 'Black', icon: starsIcon },
 ];
 const link = (name: string) => SITE.links.find(([label]) => label === name)![1];
 ---
@@ -40,35 +51,62 @@ const link = (name: string) => SITE.links.find(([label]) => label === name)![1];
         <path d={linkedinPath} />
       </svg>
     </a>
-    <button class="icon-button" id="theme-toggle" type="button" aria-label="Change theme" title="Change theme">
-      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.500 8.500 0 1 0 10.500 10.500z" /></svg>
-      <svg class="stars" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5zM18.500 2.500v6M15.500 5.500h6" /></svg>
-      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M19.100 4.900l-1.400 1.400M6.300 17.700l-1.400 1.400" />
-      </svg>
+    <button class="icon-button" id="theme-button" type="button" popovertarget="theme-menu" aria-haspopup="menu" aria-expanded="false" aria-label="Theme" title="Theme">
+      {themes.map(({ id, icon }) => <Fragment set:html={icon.replace('<svg', `<svg data-for="${id}" aria-hidden="true"`)} />)}
+      <span class="chevron" aria-hidden="true" set:html={chevron} />
     </button>
   </div>
   <span class="progress" aria-hidden="true"></span>
 </header>
 
+{/* Outside the header, whose colours change over a cover image. */}
+<div id="theme-menu" popover role="menu" aria-label="Theme">
+  {themes.map(({ id, name, icon }) => (
+    <button type="button" role="menuitemradio" aria-checked="false" data-theme-name={id}>
+      <Fragment set:html={icon} />{name}<span class="tick" aria-hidden="true" set:html={tick} />
+    </button>
+  ))}
+</div>
+
 <script>
-  // Each press moves to the next theme, and the button says which that is.
-  const THEMES = ['light', 'dark', 'black'];
   const root = document.documentElement;
-  const toggle = document.getElementById('theme-toggle')!;
-  const following = () => THEMES[(THEMES.indexOf(root.dataset.theme!) + 1) % THEMES.length];
-  const label = () => {
-    toggle.title = `Switch to ${following()} theme`;
-    toggle.setAttribute('aria-label', toggle.title);
+  const button = document.getElementById('theme-button')!;
+  const menu = document.getElementById('theme-menu')!;
+  const choices = [...menu.querySelectorAll<HTMLButtonElement>('button')];
+  const mark = () => {
+    for (const choice of choices) choice.setAttribute('aria-checked', String(choice.dataset.themeName === root.dataset.theme));
   };
-  toggle.addEventListener('click', () => {
-    const next = following();
-    root.dataset.theme = next;
-    label();
-    try { localStorage.setItem('theme', next); } catch {}
+  menu.addEventListener('toggle', (event) => {
+    const open = (event as ToggleEvent).newState === 'open';
+    button.setAttribute('aria-expanded', String(open));
+    if (open) (choices.find((choice) => choice.dataset.themeName === root.dataset.theme) ?? choices[0]).focus();
   });
-  label();
+  // Under the button, with their right edges in line.
+  const place = () => {
+    const { right, bottom } = button.getBoundingClientRect();
+    menu.style.top = `${bottom + 8}px`;
+    menu.style.right = `${root.clientWidth - right}px`;
+  };
+  menu.addEventListener('beforetoggle', place);
+  addEventListener('resize', place);
+  for (const choice of choices) {
+    choice.addEventListener('click', () => {
+      root.dataset.theme = choice.dataset.themeName;
+      mark();
+      try { localStorage.setItem('theme', choice.dataset.themeName!); } catch {}
+      menu.hidePopover();
+      button.focus();
+    });
+  }
+  menu.addEventListener('keydown', (event) => {
+    const at = choices.indexOf(document.activeElement as HTMLButtonElement);
+    const to = ({ ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: choices.length - 1 } as Record<string, number>)[event.key];
+    if (event.key === 'Tab') menu.hidePopover();
+    if (to === undefined) return;
+    event.preventDefault();
+    choices[(to + choices.length) % choices.length].focus();
+  });
+  mark();
 
   // Show the Mac form of the search shortcut on a Mac.
   if (/Mac|iPhone|iPad/.test(navigator.userAgent)) document.querySelector('.nav-search kbd')!.textContent = '⌘ K';

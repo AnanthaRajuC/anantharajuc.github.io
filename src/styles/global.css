@@ -96,9 +96,21 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .icon-button:hover { background: var(--code-bg); color: var(--text); }
 .icon-button svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .icon-button svg.filled { fill: currentColor; stroke: none; }
-/* The theme button shows the theme it switches to. */
-#theme-toggle svg { display: none; }
-[data-theme='light'] #theme-toggle .moon, [data-theme='dark'] #theme-toggle .stars, [data-theme='black'] #theme-toggle .sun { display: block; }
+/* The theme button shows the current theme, and an arrow for the menu it opens. */
+#theme-button { display: flex; align-items: center; justify-content: center; gap: 0.15rem; width: auto; padding: 0 0.4rem; }
+#theme-button > svg { display: none; }
+[data-theme='light'] #theme-button [data-for='light'], [data-theme='dark'] #theme-button [data-for='dark'], [data-theme='black'] #theme-button [data-for='black'] { display: block; }
+#theme-button .chevron { display: flex; transition: rotate 0.2s; }
+#theme-button .chevron svg { width: 0.85rem; height: 0.85rem; }
+#theme-button[aria-expanded='true'] .chevron { rotate: 180deg; }
+#theme-menu { inset: auto; min-width: 9.5rem; margin: 0; padding: 0.35rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--bg); color: var(--text); box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.35); }
+#theme-menu button { display: flex; align-items: center; gap: 0.65rem; width: 100%; padding: 0.5rem 0.6rem; border: 0; border-radius: 6px; background: none; color: inherit; font: 0.9375rem var(--sans); text-align: left; cursor: pointer; }
+#theme-menu button:hover, #theme-menu button:focus-visible { background: var(--code-bg); }
+#theme-menu svg { width: 1.05rem; height: 1.05rem; color: var(--muted); }
+#theme-menu .tick { display: flex; margin-left: auto; visibility: hidden; }
+#theme-menu .tick svg { color: var(--accent); }
+#theme-menu [aria-checked='true'] { font-weight: 600; }
+#theme-menu [aria-checked='true'] .tick { visibility: visible; }
 .site-header .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
 
 /* Narrower windows: drop the shortcut hint, then shrink the box to its icon. */
