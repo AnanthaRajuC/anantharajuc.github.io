@@ -1,7 +1,7 @@
 ---
 title: "Documentation as an engineering deliverable, not an afterthought"
 date: 2027-01-01
-description: "If it has no acceptance criteria, no review and no owner, it isn’t a deliverable — and that is why it doesn’t exist."
+description: "What it takes to make it one: the artifact set, the conventions, and what it cost on an estate with a bus factor of one."
 tags: ["Tools"]
 image: "https://images.unsplash.com/photo-1769147339214-076740872485?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=2000"
 imageCredit: {"name": "EnCata PD", "url": "https://unsplash.com/@encatapd"}
@@ -35,7 +35,7 @@ Three framings that worked better than appeals to good practice:
 | **Datasheets** | "What is this machine, and what runs on it" | Living; one per host or service |
 | **Registers** | "What exists across the estate" — capacity, software, addressing | Living, and **stale fast** |
 | **Dated records** | "What happened on this date, and what it proved" | Permanent; never goes stale |
-| **Diagrams** | "How do the pieces connect" | Generated from config, not drawn |
+| **[Diagrams](/diagrams-that-stay-true/)** | "How do the pieces connect" | Generated from config, not drawn |
 | **Backlog of the unmeasured** | "What do we still not know" | Living; shrinks |
 | **Orientation brief** | "What must I know before I read anything else" | Living; short by design |
 | **Decision log** | "Why is it like this, and what else was considered" | Permanent; append-only |
@@ -87,7 +87,7 @@ Any of these is cheap on its own. Together they're the difference between a corp
 
 ## 4. How it gets produced without a dedicated project
 
-The reason documentation loses to features is that it is imagined as a project. It works better as a by-product with a convention attached.
+The reason documentation loses to features is that it is imagined as a project. It works better as a by-product with a convention attached. Much of the collection here was done with an AI agent, which I cover in [Documenting an inherited estate with an AI agent](/documenting-with-an-ai-agent/).
 
 **Collect in batches, read-only, with an explicit scope.** "These commands, on these hosts, this afternoon" produces a dated record and updates several registers at once. Batching is what makes it affordable; the alternative — documenting whatever you happened to touch — leaves exactly the gaps you'd expect.
 

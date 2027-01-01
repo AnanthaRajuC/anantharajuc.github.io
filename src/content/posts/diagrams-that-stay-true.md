@@ -13,6 +13,8 @@ Then a service moves, a route is added, a node is retired. The PNG doesn't chang
 
 Here's the approach I've settled on: **derive the diagram from configuration, keep it as text in the repo, and make every box carry its evidence.**
 
+Diagrams are one artifact in a larger set. For the rest of it, and the case for treating it all as real work, see [Documentation as an engineering deliverable](/documentation-as-a-deliverable/).
+
 ## Keep it as text, next to the docs
 
 Mermaid in a Markdown file renders on GitHub and GitLab, in VS Code with an extension, and in most static site generators. That single property changes the economics:
