@@ -5,19 +5,22 @@ import type { Post } from '../lib/site';
 interface Props {
   /** Newest first. */
   posts: Post[];
+  /** How they are shown until the reader chooses. */
+  view?: 'cards' | 'list' | 'compact';
 }
 
-const { posts } = Astro.props;
+const { posts, view = 'list' } = Astro.props;
+const views = [['cards', 'Cards'], ['list', 'List'], ['compact', 'Compact']];
 ---
 
 {/* Posts as cards, a list or a compact list, in the reader's choice of order. Anything inside goes beside the
-    controls; an element there with the class "order" is kept saying how the posts are sorted. */}
-<div class="post-views" data-view="list">
+    controls. An element on the page with the class "order" is kept saying how the posts are sorted. */}
+<div class="post-views" data-view={view}>
   <header class="page-header">
     <slot />
     {/* Shown by the script below, so there are no dead buttons without it. */}
     <div class="list-tools" hidden>
-      <label class="sort">
+      <label class="sort" hidden={posts.length < 2}>
         Sort by
         <select autocomplete="off">
           <option value="newest">Newest</option>
@@ -28,9 +31,7 @@ const { posts } = Astro.props;
         </select>
       </label>
       <div class="segmented" role="group" aria-label="Show posts as">
-        <button type="button" data-view="cards" aria-pressed="false">Cards</button>
-        <button type="button" data-view="list" aria-pressed="true">List</button>
-        <button type="button" data-view="compact" aria-pressed="false">Compact</button>
+        {views.map(([id, label]) => <button type="button" data-view={id} aria-pressed={String(id === view)}>{label}</button>)}
       </div>
     </div>
   </header>
@@ -123,7 +124,7 @@ const { posts } = Astro.props;
         // Empty ones are hidden. So are those whose posts are all filtered out, on a topic's page.
         for (const section of box.querySelectorAll('.year')) section.hidden = !section.querySelector('li:not([hidden])');
         list.toggleAttribute('data-mixed-years', !byYear);
-        const words = list.querySelector('.order');
+        const words = document.querySelector('.order');
         if (words) words.textContent = orders[order];
         turnRail(order);
       };
