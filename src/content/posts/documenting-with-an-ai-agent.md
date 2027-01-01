@@ -13,6 +13,8 @@ That job has a particular shape. There is no source of truth to copy from. The s
 
 It turns out that shape maps unusually well onto what an agent is good at, and unusually badly onto one specific thing it is bad at. Both halves are worth being precise about.
 
+This post is about how the documents got produced. For why they were worth producing, and what the set should contain, see [Documentation as an engineering deliverable](/documentation-as-a-deliverable/).
+
 ## What it's genuinely good at
 
 **Exhaustive collection.** The task "run these fourteen read-only commands on each of these hosts, and write the results up per host" is one humans do badly. By host nine you are skipping the commands whose output looked boring the first eight times. An agent doesn't get bored, doesn't skip, and doesn't quietly decide a host is probably the same as the last one. Batched collection passes — with an explicit host list and an explicit command list — are the single highest-value use of an agent in this work.
