@@ -25,6 +25,31 @@ which went out on 15 December 2026. You can open each pull request and see what 
 | Release | `release/0.60.0` | [#299](https://github.com/AnanthaRajuC/QueryAPIGate/pull/299) | 13 files: the version number, the changelog and the backlog |
 | Follow-up | `ci/fixtures-0.60.0` | [#300](https://github.com/AnanthaRajuC/QueryAPIGate/pull/300) | 8 files: test data made with 0.60.0 |
 
+This is how the three branches fit together:
+
+<figure class="branch-map">
+<div tabindex="0" role="group" aria-label="Diagram of the branches, scrolls sideways on a small screen">
+<svg viewBox="0 0 780 610" role="img" aria-labelledby="branch-map-title"><title id="branch-map-title">Time runs from top to bottom, with one lane for each branch. The feature, release and follow-up branches leave main one after another, and each comes back as a single squash-merged commit: #293, #299 and #300. Each is merged on GitHub, then pulled into the local main. The tag v0.60.0 goes on the release commit, and the follow-up branch starts from it.</title>
+<defs><marker id="branch-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<path class="lane" d="M92 68V600"/><text class="step" x="92" y="28">1. Feature</text><text class="name" x="92" y="50">feat/steps-column-types</text>
+<path class="lane" d="M252 68V600"/><text class="step" x="252" y="28">2. Release</text><text class="name" x="252" y="50">release/0.60.0</text>
+<path class="lane" d="M394 68V600"/><text class="step" x="394" y="28">3. Follow-up</text><text class="name" x="394" y="50">ci/fixtures-0.60.0</text>
+<path class="lane" d="M512 68V600"/><text class="step" x="512" y="28">main</text>
+<path class="line" marker-end="url(#branch-arrow)" d="M512.0 106.0L512.0 292.0"/><path class="line" marker-end="url(#branch-arrow)" d="M512.0 316.0L512.0 402.0"/><path class="line" marker-end="url(#branch-arrow)" d="M512.0 426.0L512.0 547.0"/><path class="line" marker-end="url(#branch-arrow)" d="M512.0 571.0L512.0 600.0"/><path class="line" marker-end="url(#branch-arrow)" d="M92.0 146.0L92.0 162.0"/><path class="line" marker-end="url(#branch-arrow)" d="M92.0 186.0L92.0 202.0"/><path class="line" marker-end="url(#branch-arrow)" d="M92.0 226.0L92.0 242.0"/><path class="line" marker-end="url(#branch-arrow)" d="M501.0 96.0L104.9 133.8"/><path class="line squash" marker-end="url(#branch-arrow)" d="M102.9 256.3L499.1 303.5"/><path class="line" marker-end="url(#branch-arrow)" d="M501.2 307.3L264.7 357.3"/><path class="line squash" marker-end="url(#branch-arrow)" d="M262.8 362.3L499.3 412.3"/><path class="line" marker-end="url(#branch-arrow)" d="M502.7 420.9L405.0 483.0"/><path class="line squash" marker-end="url(#branch-arrow)" d="M403.5 495.6L500.8 553.4"/>
+<circle class="commit feature" cx="92" cy="135" r="9"/><circle class="commit feature" cx="92" cy="175" r="9"/><circle class="commit feature" cx="92" cy="215" r="9"/><circle class="commit feature" cx="92" cy="255" r="9"/>
+<circle class="commit release" cx="252" cy="360" r="9"/>
+<circle class="commit follow" cx="394" cy="490" r="9"/>
+<circle class="commit main" cx="512" cy="95" r="9"/><circle class="commit main" cx="512" cy="305" r="9"/><circle class="commit main" cx="512" cy="415" r="9"/><circle class="commit main" cx="512" cy="560" r="9"/>
+<rect class="note" x="132" y="172" width="166" height="46" rx="8"/><path class="note" d="M133 188L105 195L133 202"/><text x="215" y="191">as many commits</text><text x="215" y="209">as the feature needs</text>
+<rect class="note" x="20" y="337" width="188" height="46" rx="8"/><path class="note" d="M207 353L239 360L207 367"/><text x="114" y="356">version number,</text><text x="114" y="374">changelog and backlog</text>
+<rect class="note" x="160" y="467" width="184" height="46" rx="8"/><path class="note" d="M343 483L381 490L343 497"/><text x="252" y="486">test data made</text><text x="252" y="504">with the new version</text>
+<rect class="note" x="552" y="277" width="222" height="56" rx="8"/><path class="note" d="M553 298L525 305L553 312"/><text class="pr" x="663" y="299">#293 merged on GitHub</text><text class="name" x="663" y="319">git pull</text>
+<rect class="note" x="552" y="387" width="222" height="112" rx="8"/><path class="note" d="M553 408L525 415L553 422"/><text class="pr" x="663" y="409">#299 merged on GitHub</text><text class="name" x="663" y="429">git pull</text><rect class="tag" x="619" y="439" width="88" height="25" rx="12.5"/><text class="tag-name" x="663" y="456">v0.60.0</text><text x="663" y="485">pushing this tag publishes it</text>
+<rect class="note" x="552" y="532" width="222" height="56" rx="8"/><path class="note" d="M553 553L525 560L553 567"/><text class="pr" x="663" y="554">#300 merged on GitHub</text><text class="name" x="663" y="574">git pull</text></svg>
+</div>
+<figcaption>Time runs from top to bottom. A dashed line is a squash merge: however many commits the branch has, <code>main</code> gets one. The merge happens on GitHub, so <code>git pull</code> brings it into your local <code>main</code> before the next step.</figcaption>
+</figure>
+
 A release usually collects several features. This was the last one to go into 0.60.0. To use the commands in your own
 project, change the branch names, the messages and the version.
 

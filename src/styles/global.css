@@ -932,6 +932,28 @@ body:has(.tag-view:not([data-view='list'])) .rail.right { display: none; }
   .with-rail .back { display: none; }
 }
 
+/* The branches of a release, drawn in the page so that they follow the theme */
+.branch-map { margin: 1.75rem 0; }
+.branch-map > div { overflow-x: auto; }
+.branch-map svg { display: block; width: 100%; min-width: 40rem; height: auto; }
+.branch-map .lane { stroke: var(--rule); stroke-width: 3; }
+.branch-map .line { fill: none; stroke: var(--text); stroke-width: 2; }
+.branch-map .head { fill: var(--text); }
+.branch-map .squash { stroke-dasharray: 5 5; }
+.branch-map .commit { stroke: var(--text); stroke-width: 2; }
+.branch-map .feature { fill: #e0559b; }
+.branch-map .release { fill: #4caf50; }
+.branch-map .follow { fill: #f0b429; }
+.branch-map .main { fill: #35a7d8; }
+.branch-map .note { fill: color-mix(in srgb, var(--text) 6%, var(--bg)); stroke: var(--muted); }
+.branch-map text { fill: var(--text); font: 13px var(--sans); text-anchor: middle; }
+.branch-map .step { font-size: 15px; font-weight: 700; }
+.branch-map .name { font: 12.5px var(--mono); }
+.branch-map .pr { font-weight: 600; }
+.branch-map .tag { fill: var(--fill); }
+.branch-map .tag-name { fill: var(--on-fill); font: 600 12.5px var(--mono); }
+.branch-map figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; text-align: center; }
+
 /* Projects: a tab each, or one below the other without scripts */
 .project-tabs { display: flex; gap: 0 2rem; border-bottom: 1px solid var(--rule); }
 .project-tabs[hidden] { display: none; }
