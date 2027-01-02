@@ -11,6 +11,7 @@ export async function GET({ site }: APIContext) {
     entry('/'),
     entry('/writing/'),
     entry('/about/'),
+    entry('/works-with/'),
     entry('/contact/'),
     entry('/projects/'),
     ...(await getCollection('projects')).map(({ id }) => entry(`/projects/${id}/`)),

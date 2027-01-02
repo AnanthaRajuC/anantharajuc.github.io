@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { toolIcon } from '../lib/toolIcons';
+
+// Everything on this page is written in src/content/pages/works-with.md.
+const { title, description, tools = [] } = (await getEntry('pages', 'works-with'))!.data;
+---
+
+<Base title={title} description={description}>
+  <div class="works-with">
+    <header class="page-header">
+      <h1>{title}</h1>
+      <p>The tools behind my projects and posts. A linked name leads to where I have used or written about it.</p>
+    </header>
+    {tools.map(({ name, about, items }) => (
+      <section>
+        <header>
+          <h2>{name}</h2>
+          <p>{about}</p>
+        </header>
+        <ul>
+          {items.map(({ icon, name, text, link }) => {
+            const { svg, colour } = toolIcon(icon);
+            return (
+              <li>
+                <span class="tag-icon" style={colour && `--brand: #${colour}`} aria-hidden="true" set:html={svg} />
+                <div>
+                  <h3>{link ? <a href={link}>{name}</a> : name}</h3>
+                  <p>{text}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

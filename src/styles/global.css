@@ -133,17 +133,17 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .site-header .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
 
 /* Narrower windows: drop the shortcut hint, then shrink the box to its icon. */
-@media (max-width: 68rem) {
+@media (max-width: 76rem) {
   .nav-search { flex-basis: 11rem; }
   .nav-search kbd { display: none; }
 }
-@media (min-width: 52.01rem) and (max-width: 60rem) {
+@media (min-width: 58.01rem) and (max-width: 66rem) {
   .site-header nav a { padding-inline: 0.55rem; }
   .nav-search { flex: 0 0 2.25rem; justify-content: center; padding: 0; cursor: pointer; }
   .nav-search span { display: none; }
 }
 /* Too narrow for one row: the menu moves under the name. */
-@media (max-width: 52rem) {
+@media (max-width: 58rem) {
   :root { --header: 6.25rem; }
   .site-header { flex-wrap: wrap; align-content: center; gap: 0.25rem 0.5rem; }
   .site-header .tools { margin-left: auto; padding-left: 0; border: 0; }
@@ -155,13 +155,13 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 @media (max-width: 30rem) {
   .icon-button.profile { display: none; }
   .site-header nav { justify-content: space-between; gap: 0; margin: 0; }
-  /* Semi-bold is too wide for a phone, so the links are a size smaller and medium there. */
-  .site-header nav a { padding: 0.35rem 0.3rem; font-size: 0.875rem; font-weight: 500; }
+  /* Semi-bold is too wide for a phone, so the links are smaller and medium there. */
+  .site-header nav a { padding: 0.35rem 0.3rem; font-size: 0.8125rem; font-weight: 500; }
 }
 @media (max-width: 22.5rem) {
-  /* Six links only just fit, so they reach a little into the page margins. */
+  /* Seven links only just fit, so they reach a little into the page margins. */
   .site-header nav { width: calc(100% + 1rem); margin-inline: -0.5rem; }
-  .site-header nav a { padding-inline: 0.15rem; font-size: 0.8125rem; }
+  .site-header nav a { padding-inline: 0.15rem; font-size: 0.75rem; }
   .nav-search { justify-content: center; padding: 0; }
   .nav-search span { display: none; }
 }
@@ -814,6 +814,19 @@ article[data-minutes] .prose p > img:only-child[src^='/content/images/'] { borde
 
 /* Contact */
 .content.page { max-width: 44rem; margin-inline: auto; }
+/* The tools I work with: a group's name on the left, its tools beside it */
+.works-with { max-width: 64rem; margin-inline: auto; }
+.works-with section { display: grid; gap: 1.25rem 2.5rem; padding: 1.75rem 0; border-top: 1px solid var(--rule); }
+.works-with h2 { margin: 0; font-size: 1.2rem; line-height: 1.3; }
+.works-with section p { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+.works-with ul { display: grid; gap: 1.5rem 2.5rem; margin: 0; padding: 0; list-style: none; }
+.works-with li { display: flex; gap: 0.9rem; }
+.works-with h3 { margin: 0; font-size: 1.0625rem; line-height: 1.35; }
+.works-with h3 a:hover { color: var(--accent); }
+.works-with .tag-icon { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 8px; background: color-mix(in srgb, var(--ink) 13%, transparent); }
+.works-with .tag-icon svg { width: 1.3rem; height: 1.3rem; }
+@media (min-width: 40rem) { .works-with ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 56rem) { .works-with section { grid-template-columns: 13rem minmax(0, 1fr); } }
 .contact { max-width: 64rem; margin-inline: auto; }
 .email-card { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 1.25rem 1.5rem; margin-bottom: 1.25rem; padding: clamp(1.25rem, 3vw, 2rem); border-top: 3px solid var(--accent); border-radius: 12px; }
 .email-card .who { flex: 1 1 16rem; }

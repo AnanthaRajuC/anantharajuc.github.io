@@ -19,6 +19,8 @@ export default defineConfig({
     '/author/anantha/': '/about/',
     ...Object.fromEntries([2, 3, 4, 5, 6].map((n) => [`/page/${n}/`, '/'])),
     ...Object.fromEntries([2, 3, 4, 5].map((n) => [`/author/anantha/page/${n}/`, '/about/'])),
+    // The usual address for a page like this.
+    '/uses/': '/works-with/',
     '/tag/': '/tags/',
     '/tag/lists/page/2/': '/tag/lists/',
     '/tag/spring-boot/page/2/': '/tag/spring-boot/',
