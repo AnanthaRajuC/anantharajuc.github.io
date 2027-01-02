@@ -1,8 +1,82 @@
 ---
 import Base from '../layouts/Base.astro';
+import { formatDate, getAllPosts, getSubjects, getTags, isArchived, tagLink } from '../lib/site';
+
+const all = await getAllPosts();
+const latest = new Set(all.filter((post) => !isArchived(post)).slice(0, 4));
+const count = (posts: unknown[]) => `${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`;
+
+// Every page the address may have meant. The latest posts show until the script finds something closer.
+const pages = [
+  ...(await getSubjects()).map(({ name, slug, posts }) => ({ url: `/tag/${slug}/`, title: name, note: count(posts), words: slug, tags: '', shown: false })),
+  ...(await getTags()).map(({ name, slug, posts }) => ({ url: tagLink(name), title: name, note: count(posts), words: slug, tags: '', shown: false })),
+  ...all.map((post) => ({
+    url: `/${post.id}/`,
+    title: post.data.title,
+    note: formatDate(post.data.date, { month: 'short', year: 'numeric' }),
+    words: `${post.id} ${post.data.title}`,
+    tags: post.data.tags.join(' '),
+    shown: latest.has(post),
+  })),
+];
 ---
 
 <Base title="Page not found">
-  <h1>Page not found</h1>
-  <p>That page has moved or no longer exists. <a href="/writing/">See all writing</a>.</p>
+  <div class="not-found">
+    <p class="status" aria-hidden="true">404</p>
+    <h1>Page not found</h1>
+    <p class="tried">There is nothing at <span>this address</span>. It may have moved, or been taken down.</p>
+    <p class="actions">
+      <a class="button primary" data-search href="/writing/">Search the site</a>
+      <a class="button" href="/writing/">All posts</a>
+      <a class="button" href="/">Home</a>
+    </p>
+
+    <h2>Latest posts</h2>
+    <ul>
+      {pages.map(({ url, title, note, words, tags, shown }) => (
+        <li data-words={words} data-tags={tags} hidden={!shown}><a href={url}>{title}</a> <span>{note}</span></li>
+      ))}
+    </ul>
+    <p class="report">Followed a link on this site? <a href="/contact/">Let me know</a> and I will fix it.</p>
+  </div>
 </Base>
+
+{/* Runs before the page is drawn, so the list never changes in front of the reader. */}
+<script is:inline>
+  {
+    const page = document.querySelector('.not-found');
+    let path = location.pathname;
+    try { path = decodeURIComponent(path); } catch {}
+    page.querySelector('.tried span').textContent = path.length > 80 ? `${path.slice(0, 80)}…` : path;
+
+    const split = (text) => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    const skip = new Set('a an and are as at by for from how in is it my of on or the to use using with your html php index tag tags post posts page amp'.split(' '));
+    const wanted = [...new Set(split(path))].filter((word) => word.length > 1 && !skip.has(word));
+
+    const list = page.querySelector('ul');
+    const items = [...list.children].map((item) => ({ item, words: new Set(split(item.dataset.words)), tags: new Set(split(item.dataset.tags)), score: 0 }));
+    // The same word, or one that begins with the other, as in "command" and "commands".
+    const near = (word, other) => Math.min(word.length, other.length) > 3 && (word.startsWith(other) || other.startsWith(word));
+    for (const word of wanted) {
+      const points = items.map(({ words, tags }) =>
+        words.has(word) ? 3 : [...words].some((other) => near(word, other)) ? 2 : tags.has(word) ? 1 : 0);
+      // A word found on few pages says more than one found on many.
+      const weight = Math.log(1 + items.length / (points.filter(Boolean).length || 1));
+      points.forEach((value, i) => {
+        // A topic's name is short, so matching all of it counts for more.
+        const whole = value === 3 && items[i].words.size === 1 ? 1.5 : 1;
+        items[i].score += value * whole * weight;
+      });
+    }
+    const best = items.filter(({ score }) => score).sort((a, b) => b.score - a.score);
+    // Pages sharing only a lesser word with the address are left out.
+    const close = best.filter(({ score }) => score >= best[0].score * 0.3).slice(0, 5);
+    if (close.length) {
+      page.querySelector('h2').textContent = 'Were you looking for one of these?';
+      for (const { item } of items) item.hidden = true;
+      for (const { item } of close) item.hidden = false;
+      list.prepend(...close.map(({ item }) => item));
+    }
+  }
+</script>

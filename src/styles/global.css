@@ -510,6 +510,20 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
   .post-views[data-view='compact'][data-mixed-years] .year time span + span { margin: 0; }
 }
 
+/* Page not found */
+.not-found { max-width: 44rem; margin: 0 auto; padding-top: clamp(0rem, 4vh, 3rem); }
+.not-found .status { margin: 0 0 0.25rem; color: var(--accent); font: 600 1rem var(--mono); letter-spacing: 0.1em; }
+.not-found h1 { margin-bottom: 0.75rem; font-size: clamp(2rem, 5vw, 2.75rem); }
+.not-found .tried { margin: 0; color: var(--muted); }
+.not-found .tried span { color: var(--text); font-family: var(--mono); font-size: 0.9375em; overflow-wrap: anywhere; }
+.not-found h2 { margin: 2.75rem 0 0.5rem; font-size: 1.125rem; }
+.not-found ul { margin: 0; padding: 0; border-top: 1px solid var(--rule); list-style: none; }
+.not-found li:not([hidden]) { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; margin: 0; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
+.not-found li a { text-decoration: none; }
+.not-found li a:hover { color: var(--accent); }
+.not-found li span { flex: none; color: var(--muted); font-size: 0.875rem; }
+.not-found .report { margin: 1.5rem 0 0; color: var(--muted); font-size: 0.9375rem; }
+
 /* Floating back-to-top button */
 .up-button { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 10; display: flex; align-items: center; gap: 0.7rem; padding: 0.3rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--code-bg); color: var(--muted); box-shadow: 0 2px 10px rgb(0 0 0 / 0.14); font: 0.875rem var(--sans); font-variant-numeric: tabular-nums; text-decoration: none; }
 .up-button:hover { border-color: var(--accent); color: var(--text); }
