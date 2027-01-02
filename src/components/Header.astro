@@ -21,8 +21,8 @@ const nav = [
 // Their colours are at the top of src/styles/global.css.
 const themes = [
   { id: 'light', name: 'Light', icon: sunIcon },
-  { id: 'white', name: 'White', icon: whiteIcon },
   { id: 'dark', name: 'Dark', icon: moonIcon },
+  { id: 'white', name: 'White', icon: whiteIcon },
   { id: 'black', name: 'Black', icon: starsIcon },
 ];
 const link = (name: string) => SITE.links.find(([label]) => label === name)![1];
@@ -66,9 +66,12 @@ const link = (name: string) => SITE.links.find(([label]) => label === name)![1];
 {/* Outside the header, whose colours change over a cover image. */}
 <div id="theme-menu" popover role="menu" aria-label="Theme">
   {themes.map(({ id, name, icon }) => (
-    <button type="button" role="menuitemradio" aria-checked="false" data-theme-name={id}>
-      <Fragment set:html={icon} />{name}<span class="tick" aria-hidden="true" set:html={tick} />
-    </button>
+    <>
+      {id === 'white' && <hr />}
+      <button type="button" role="menuitemradio" aria-checked="false" data-theme-name={id}>
+        <Fragment set:html={icon} />{name}<span class="tick" aria-hidden="true" set:html={tick} />
+      </button>
+    </>
   ))}
 </div>
 
