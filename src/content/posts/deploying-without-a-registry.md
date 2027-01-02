@@ -58,9 +58,9 @@ for ip in <old-registry-ip> <new-registry-ip> 1.1.1.1; do
 done
 
 # Is it this host's own firewall?
-iptables -S OUTPUT        # -P OUTPUT ACCEPT
-nft list ruleset          # empty
-ufw status                # inactive
+iptables -S OUTPUT        # default policy, and any REJECT/DROP on egress
+nft list ruleset          # any table that could drop outbound traffic
+ufw status                # active or inactive
 
 # Is it a port policy, or everything?
 dig +short @8.8.8.8 example.com     # UDP/53 out: timed out
@@ -72,7 +72,7 @@ traceroute -n -T -p 443 -m 8 <registry-ip>
 
 The old registry's address failed too, which killed the allowlist theory outright. UDP to a public resolver failed as well as TCP/443, which killed the port-policy theory. Packets reached the first hop and died there.
 
-Conclusion: outbound filtering at or beyond the gateway, the host's own firewall wide open, no proxy anywhere, internal networking healthy. And since the same host had pulled images two months earlier, this was a **regression** somebody introduced, not a design.
+Conclusion: outbound filtering at or beyond the gateway, nothing on the host itself dropping the traffic, no proxy anywhere, internal networking healthy. And since the same host had pulled images two months earlier, this was a **regression** somebody introduced, not a design.
 
 That distinction is worth stating explicitly in whatever you write up, because it changes who owns the fix.
 
