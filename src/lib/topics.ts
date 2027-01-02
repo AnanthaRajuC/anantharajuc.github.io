@@ -9,6 +9,7 @@ export const CATEGORIES: { name: string; tags: string[]; merged?: boolean }[] = 
   { name: 'Version Control', merged: true, tags: ['Git', 'GitHub'] },
   { name: 'Backend Development', merged: true, tags: ['Java', 'Spring Boot', 'Apache Maven', 'Rust'] },
   { name: 'DevOps & Cloud', merged: true, tags: ['Docker', 'CI/CD', 'AWS', 'Heroku'] },
-  { name: 'Developer Productivity', merged: true, tags: ['Linux', 'Windows', 'Windows Subsystem for Linux', 'CLI', 'Tools', 'Documentation', 'Lists'] },
+  { name: 'Developer Productivity', merged: true, tags: ['Linux', 'Windows', 'Windows Subsystem for Linux', 'CLI', 'Tools', 'Lists'] },
+  { name: 'Documentation', tags: ['Documentation'] },
   { name: 'Personal', tags: ['Personal'] },
 ];
