@@ -7,7 +7,7 @@ I'm Anantha Raju C, a technical lead and program manager based in Bangalore, Ind
 
 ## What I do
 
-I'm a Technical Lead at Platform Commons Foundation, deployed as Project Manager, ICT to the Andhra Pradesh Community Managed Natural Farming programme run by [Rythu Sadhikara Samstha](https://apcnf.in/about-us/). I lead a team of about six on Urvi, the Android, web, backend and data platform that 13,000 field staff use to record the farming activity of 3.5 million farmers.
+I'm a Technical Lead at [commons.inc](https://www.commons.inc/), deployed as Project Manager, ICT to the Andhra Pradesh Community Managed Natural Farming programme run by [Rythu Sadhikara Samstha](https://apcnf.in/about-us/). I lead a cross-functional team on Urvi, the Android, web, backend and data platform that 13,000 field staff use to record the farming activity of 3.5 million farmers.
 
 My time is split between planning releases with government stakeholders and hands-on engineering.
 
