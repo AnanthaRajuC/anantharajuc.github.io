@@ -31,6 +31,8 @@ New technologies and tools I've been working with:
 - **Local models:** vision, speech and search with Ollama, Qwen2.5-VL, Whisper and CLIP.
 - **Analytics:** real-time pipelines with ClickHouse, Dagster and dbt.
 
+[Everything I work with →](/works-with/)
+
 ## Life beyond work
 
 Away from the keyboard, I like listening to music and going to concerts.

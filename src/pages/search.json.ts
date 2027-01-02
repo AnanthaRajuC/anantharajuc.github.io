@@ -57,6 +57,7 @@ function sections(post: Post): Section[] {
 export async function GET() {
   const { description, projects } = await getProjects();
   const about = (await getEntry('pages', 'about'))!;
+  const { title: toolsTitle, tools = [] } = (await getEntry('pages', 'works-with'))!.data;
   const page = (t: string, u: string, x: string): Section => ({ k: 'page', t, h: '', u, c: 'Page', x });
 
   return Response.json([
@@ -73,6 +74,7 @@ export async function GET() {
     ...(await getCollection('projects')).flatMap(({ id, data, rendered }) =>
       split({ k: 'page', t: data.title, u: `/projects/${id}/`, c: 'Case study' }, rendered?.html, data.description)),
     page('About', '/about/', plainText(about)),
+    page(toolsTitle, '/works-with/', tools.flatMap(({ name, items }) => [`${name}.`, ...items.map((tool) => `${tool.name}: ${tool.text}`)]).join(' ')),
     page('Contact', '/contact/', 'Email, report a problem with a project, or a mistake in a post.'),
     page('Writing', '/writing/', 'Every post, newest first.'),
     page('Tags', '/tags/', 'Every topic on the blog.'),

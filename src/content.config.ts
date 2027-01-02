@@ -82,6 +82,16 @@ const pages = defineCollection({
         }),
       )
       .optional(),
+    // Used by the page of tools I work with (src/pages/works-with.astro).
+    tools: z
+      .array(
+        z.object({
+          name: z.string(),
+          about: z.string(),
+          items: z.array(z.object({ icon: z.string(), name: z.string(), text: z.string(), link: z.string().optional() })),
+        }),
+      )
+      .optional(),
     // Used by the Contact page (src/pages/contact.astro).
     ways: z
       .array(
