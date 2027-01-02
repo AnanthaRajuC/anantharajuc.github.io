@@ -688,7 +688,15 @@ body:has(.share-dialog[open]) { overflow: hidden; }
 .prose a code { color: inherit; }
 
 /* Posts: give a long read some landmarks. Pages such as About are left plain. */
-article[data-minutes] .prose > p:first-child:not([class]) { font-size: 1.3em; line-height: 1.55; }
+/* The introduction: named, a little larger than the text, and closed off by a line. */
+article[data-minutes] .prose > p:first-child:not([class]) { --name: 'Introduction'; --name-width: 7.5rem; position: relative; margin-bottom: 2rem; padding-bottom: 1.75rem; border-bottom: 1px solid var(--rule); font-size: 1.15em; line-height: 1.7; text-wrap: pretty; }
+article[data-minutes] .prose > p:first-child:not([class])::before { content: var(--name); display: block; margin-bottom: 0.9rem; color: var(--accent); font: 700 0.75rem/1.5 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+/* Some posts have a section called Introduction further down. */
+article[data-minutes] .prose > p:first-child:not([class]):has(~ [id='introduction']) { --name: 'About this post'; --name-width: 9.1rem; }
+/* One that leads straight into a picture is not cut off from it. */
+article[data-minutes] .prose > p:first-child:not([class]):has(+ p > img:only-child) { margin-bottom: 0; padding-bottom: 0; border: 0; }
+/* A line from the name to the edge of the column. */
+article[data-minutes] .prose > p:first-child:not([class])::after { content: ''; position: absolute; top: 0.5625rem; right: 0; left: var(--name-width); height: 1px; background: var(--rule); }
 article[data-minutes] .prose h2 { margin: 4rem 0 1.1rem; font-size: 1.75rem; }
 article[data-minutes] .prose h2::before { content: ''; display: block; width: 2.5rem; height: 3px; margin-bottom: 1rem; border-radius: 2px; background: var(--accent); }
 article[data-minutes] .prose > h2:first-child { margin-top: 0; }
