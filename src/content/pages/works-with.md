@@ -25,7 +25,7 @@ tools:
     about: "Moving and reporting on it"
     items:
       - { icon: kafka, name: "Apache Kafka and Debezium", text: "Streaming database changes as they happen.", link: "/change-data-capture-cdc-mysql/" }
-      - { icon: dbt, name: "dbt", text: "Transforming data with SQL models.", link: "/dbt-core/" }
+      - { icon: dbt, name: "dbt-core", text: "Transforming data with SQL models.", link: "/dbt-core/" }
       - { icon: dagster, name: "Dagster", text: "Running the steps of a pipeline in order.", link: "/dbt-core/" }
       - { icon: superset, name: "Apache Superset", text: "Charts, dashboards and emailed reports.", link: "/superset-reports-from-a-rest-api/" }
   - name: "Editors"
@@ -47,8 +47,15 @@ tools:
       - { icon: docker, name: "Docker", text: "Packaging applications, and running databases locally.", link: "/tag/docker/" }
       - { icon: actions, name: "GitHub Actions", text: "Tests, releases and publishing this site.", link: "/releases-people-can-verify/" }
       - { icon: nginx, name: "NGINX", text: "Web server and reverse proxy in front of applications." }
+  - name: "Monitoring"
+    about: "Knowing what is going on"
+    items:
       - { icon: prometheus, name: "Prometheus", text: "Collecting metrics.", link: "/prometheus-wal-retention-loop/" }
-      - { icon: grafana, name: "Grafana", text: "Dashboards for those metrics." }
+      - { icon: grafana, name: "Grafana", text: "Dashboards for metrics and logs." }
+      - { icon: loki, name: "Loki", text: "Storing and searching logs." }
+      - { icon: promtail, name: "Promtail", text: "Sending log files to Loki." }
+      - { icon: nodeexporter, name: "node_exporter", text: "Metrics from the host: CPU, memory, disk and network." }
+      - { icon: cadvisor, name: "cAdvisor", text: "Metrics from each running container." }
   - name: "AI"
     about: "Helpers, with a leash"
     items:
