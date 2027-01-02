@@ -463,9 +463,7 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
   .post-views[data-view='list'] .year p { font-size: 0.975rem; }
 }
 /* The tags of the posts in a list, above it. One row to swipe along on a phone. */
-.tag-filter { gap: 0.4rem; margin: 0 0 0.5rem; }
-.tag-filter a { padding: 0.25rem 0.7rem; font-size: 0.8125rem; white-space: nowrap; }
-.tag-filter a[aria-current] { border-color: var(--fill); background: var(--fill); color: var(--on-fill); }
+.tag-filter { margin: 0 0 0.5rem; }
 @media (max-width: 40rem) {
   .tag-filter { flex-wrap: nowrap; margin-inline: calc(-1 * var(--pad)); padding: 3px var(--pad); overflow-x: auto; scrollbar-width: none; }
   .tag-filter li { flex: none; }
@@ -636,9 +634,9 @@ body:has(.share-dialog[open]) { overflow: hidden; }
 .tag-row { margin-bottom: 1.5rem; }
 .tag-row ul { position: relative; flex: 1; flex-wrap: nowrap; overflow-x: auto; padding: 3px; scrollbar-width: none; }
 .tag-row li { flex: none; }
-.tag-row a { white-space: nowrap; }
+.tag-row a, .tag-filter a { white-space: nowrap; }
 /* A stroke looks bold without widening the chip and shifting its neighbours. */
-.tag-row a[aria-current] { border-color: var(--accent); background: var(--code-bg); color: var(--accent); -webkit-text-stroke: 0.35px currentColor; }
+:is(.tag-row, .tag-filter) a[aria-current] { border-color: var(--accent); background: var(--code-bg); color: var(--accent); -webkit-text-stroke: 0.35px currentColor; }
 .scroll-row .icon-button { flex: none; font-size: 1.4rem; line-height: 1; }
 .scroll-row .icon-button:disabled { opacity: 0.3; background: none; cursor: default; }
 /* Takes no room, so showing the link moves nothing below it. */
@@ -756,6 +754,8 @@ article[data-minutes] .prose p > img:only-child[src^='/content/images/'] { borde
 .code button:hover { border-color: #8b949e; background: #21262d; }
 .prose pre { margin: 0; padding: 1rem 1.15rem; overflow-x: auto; font-size: 0.875rem; line-height: 1.6; }
 .prose pre code { font-size: inherit; background: none; border: 0; padding: 0; overflow-wrap: normal; }
+/* Comments explain the commands, and the code theme's own grey is hard to read. */
+.prose pre span[style*='#6A737D'] { color: #9aa4af !important; }
 .astro-code { background-color: #0d1117 !important; }
 /* Code is blue-black elsewhere, which looks tinted beside near black. */
 [data-theme='black'] :is(.code, .astro-code, .install code) { background-color: #111113 !important; }

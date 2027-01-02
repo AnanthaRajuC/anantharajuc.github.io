@@ -50,7 +50,7 @@ const page = Astro.url.pathname;
           if (kind === 'tag') link.parentElement.hidden = !posts.some((post) => has(post, { year: chosen.year, tag: value }));
         }
       }
-      const tag = chosen.tag && links.tag.find((link) => link.dataset.tag === chosen.tag).textContent;
+      const tag = chosen.tag && links.tag.find((link) => link.dataset.tag === chosen.tag).textContent.trim();
       count.textContent = chosen.year || tag
         ? `${found} ${found === 1 ? 'post' : 'posts'}${tag ? ` tagged ${tag}` : ''}${chosen.year ? ` from ${chosen.year}` : ''}`
         : all;
