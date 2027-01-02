@@ -693,12 +693,15 @@ article[data-minutes] .prose > p:first-child:not([class]) { --name: 'Introductio
 article[data-minutes] .prose > p:first-child:not([class])::before { content: var(--name); display: block; margin-bottom: 0.9rem; color: var(--accent); font: 700 0.75rem/1.5 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
 /* Some posts have a section called Introduction further down. */
 article[data-minutes] .prose > p:first-child:not([class]):has(~ [id='introduction']) { --name: 'About this post'; --name-width: 9.1rem; }
-/* One that leads straight into a picture is not cut off from it. */
-article[data-minutes] .prose > p:first-child:not([class]):has(+ p > img:only-child) { margin-bottom: 0; padding-bottom: 0; border: 0; }
+/* One that leads straight into a picture is not cut off from it, and a section brings its own line. */
+article[data-minutes] .prose > p:first-child:not([class]):has(+ p > img:only-child, + h2) { margin-bottom: 0; padding-bottom: 0; border: 0; }
 /* A line from the name to the edge of the column. */
 article[data-minutes] .prose > p:first-child:not([class])::after { content: ''; position: absolute; top: 0.5625rem; right: 0; left: var(--name-width); height: 1px; background: var(--rule); }
 article[data-minutes] .prose h2 { margin: 4rem 0 1.1rem; font-size: 1.75rem; }
-article[data-minutes] .prose h2::before { content: ''; display: block; width: 2.5rem; height: 3px; margin-bottom: 1rem; border-radius: 2px; background: var(--accent); }
+article[data-minutes] .prose h2::before { content: ''; display: block; height: 1px; margin-bottom: 1.5rem; background: var(--rule); }
+/* One line is enough after a rule, and none is needed at the top of the post. */
+article[data-minutes] .prose hr + h2 { margin-top: 0; }
+article[data-minutes] .prose :is(hr + h2, h2:first-child)::before { display: none; }
 article[data-minutes] .prose > h2:first-child { margin-top: 0; }
 article[data-minutes] .prose li::marker { color: var(--accent); }
 
