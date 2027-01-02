@@ -2,7 +2,7 @@
 title: "What load testing taught me, mostly that my first numbers were wrong"
 date: 2026-12-04
 description: "Battery power, closed loops, a fast path that never ran: how my load test numbers were wrong, and a checklist to run before you believe yours."
-tags: ["PostgreSQL", "MySQL", "Python"]
+tags: ["Reliability", "PostgreSQL", "MySQL", "Python"]
 image: "https://images.unsplash.com/photo-1589484771154-d663e839d0be?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&q=80&w=2000"
 imageCredit: {"name": "hidde schalm", "url": "https://unsplash.com/@hdsfotografie95"}
 ---

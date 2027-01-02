@@ -2,7 +2,7 @@
 title: "One corrupt WAL segment can delete your entire Prometheus history"
 date: 2026-11-06
 description: "The process is up, scraping is fine, compaction succeeds — and nothing is being retained."
-tags: ["Docker", "Linux"]
+tags: ["Reliability", "Docker", "Linux"]
 image: "https://images.unsplash.com/photo-1644365977963-e96e883a8e74?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=2000"
 imageCredit: {"name": "Etienne Girardet", "url": "https://unsplash.com/@etiennegirardet"}
 ---

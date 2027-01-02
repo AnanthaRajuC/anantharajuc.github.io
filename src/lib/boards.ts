@@ -59,8 +59,9 @@ export const BOARDS: Record<string, Board> = {
       },
       {
         name: 'Report',
-        about: 'Dashboards and exploration',
+        about: 'Dashboards, APIs and exploration',
         posts: {
+          'python-to-rust-hot-path': 'A Rust data plane in front of a Python server, with the same answers as before.',
           'superset-reports-from-a-rest-api':
             'Charts, dashboards and emailed reports from published APIs only, plus the traps that give wrong totals.',
           metabase: 'A basic setup with MySQL, running from the JAR.',
@@ -248,10 +249,10 @@ export const BOARDS: Record<string, Board> = {
   'developer-productivity': {
     lead: 'posts on setting up a machine, working at the command line and the tools that save time.',
     start: {
-      id: 'useful-softwares-services-tools-plugins-list',
-      before: 'Not sure where to look? Start with',
-      link: 'the living list',
-      after: 'of free and open-source tools and services.',
+      id: 'ubuntu-post-install-script',
+      before: 'Setting up a new machine? Start with',
+      link: 'the post-install script',
+      after: 'for Ubuntu.',
     },
     stages: [
       {
@@ -276,27 +277,16 @@ export const BOARDS: Record<string, Board> = {
       },
       {
         name: 'Software',
-        about: 'Apps, plugins and bots',
+        about: 'Apps, plugins and websites',
         posts: {
           list: 'One long list of extensions, plugins, online IDEs, API tools and websites.',
           'intellij-idea-plugins': 'Six IntelliJ IDEA plugins and what each one adds.',
           'useful-web-browser-plugins': 'Browser plugins for general use and for developers.',
-          'developer-softwares': 'Version control, virtualization, Java, IDEs and databases, in tables.',
           'api-tools': 'Uptime checks, API consoles, testing and more.',
           'essential-github-bots': 'Free GitHub bots that take some of the work off.',
+          'useful-websites-for-development': 'Free-tier hosting, data, design, graphics and utilities.',
           airbyte: 'From install to a first sync, MySQL to a local JSON file.',
           metabase: 'A basic setup with MySQL, running from the JAR.',
-        },
-      },
-      {
-        name: 'Read and write',
-        about: 'Websites and references',
-        posts: {
-          'learning-resources': 'Semantic versioning, Java design patterns and REST API tutorials.',
-          'software-development-read-publish': 'Comics, presentation sites, communities and documentation tools.',
-          'online-coding-environments': 'Online IDEs, compilers and code fiddles.',
-          'useful-websites-for-development': 'Free-tier hosting, data, design, graphics and utilities.',
-          'useful-softwares-services-tools-plugins-list': 'A living list of free and open-source software and services.',
         },
       },
       {
@@ -310,7 +300,38 @@ export const BOARDS: Record<string, Board> = {
       },
     ],
     tools: ['Linux', 'Windows', 'Ubuntu', 'IntelliJ', 'GNOME', 'API'],
-    related: ['Documentation', 'Docker', 'Git', 'CI/CD'],
+    related: ['Resources', 'Documentation', 'Docker', 'Git'],
+  },
+  reliability: {
+    lead: 'posts on keeping systems running: testing them, getting releases onto them and watching them.',
+    start: {
+      id: 'load-testing-lessons',
+      before: 'About to measure something? Start with',
+      link: 'the load testing lessons',
+      after: 'and their checklist.',
+    },
+    stages: [
+      {
+        name: 'Test',
+        about: 'Before it matters',
+        posts: { 'load-testing-lessons': 'How the first load test numbers were wrong, and a checklist.' },
+      },
+      {
+        name: 'Deploy',
+        about: 'Getting a release there',
+        posts: { 'deploying-without-a-registry': 'Getting container images onto hosts that cannot reach the internet.' },
+      },
+      {
+        name: 'Run',
+        about: 'Capacity and monitoring',
+        posts: {
+          'seaweedfs-capacity': 'Why df tells you almost nothing about whether your object store can still accept a write.',
+          'prometheus-wal-retention-loop': 'The process is up, scraping is fine, and nothing is being retained.',
+        },
+      },
+    ],
+    tools: ['Docker', 'Linux', 'Prometheus', 'SeaweedFS', 'PostgreSQL'],
+    related: ['Docker', 'Linux', 'Data', 'CI/CD'],
   },
   documentation: {
     lead: 'posts on documentation that people can rely on: what to write, how to draw it and where AI helps.',
@@ -344,10 +365,10 @@ export const BOARDS: Record<string, Board> = {
       },
     ],
     tools: [],
-    related: ['CI/CD', 'Git', 'Tools', 'Lists'],
+    related: ['CI/CD', 'Git', 'Tools', 'Resources'],
   },
-  lists: {
-    lead: 'lists of software, plugins, services and reading that are worth keeping.',
+  resources: {
+    lead: 'lists of software, plugins, websites, reading and podcasts that are worth keeping.',
     start: {
       id: 'useful-softwares-services-tools-plugins-list',
       before: 'Not sure where to look? Start with',
@@ -383,16 +404,18 @@ export const BOARDS: Record<string, Board> = {
         },
       },
       {
-        name: 'Reading',
-        about: 'To learn from and publish with',
+        name: 'Read and listen',
+        about: 'Books, podcasts and references',
         posts: {
+          'essential-reading-software-engineering': 'Books and articles on building software.',
+          podcasts: 'Engineering podcasts, and a few on business.',
           'learning-resources': 'Semantic versioning, Java design patterns and REST API tutorials.',
           'software-development-read-publish': 'Comics, presentation sites, communities and documentation tools.',
         },
       },
     ],
     tools: ['IntelliJ', 'GNOME', 'Browser', 'API', 'GitHub'],
-    related: ['Tools', 'Linux', 'GitHub'],
+    related: ['Tools', 'Linux', 'Personal'],
   },
   linux: {
     lead: 'posts on setting up Linux, working at its command line and keeping servers running.',
@@ -476,7 +499,7 @@ export const BOARDS: Record<string, Board> = {
       },
     ],
     tools: ['IntelliJ', 'GNOME', 'GitHub', 'API', 'Ubuntu'],
-    related: ['Lists', 'Linux', 'CI/CD', 'GitHub'],
+    related: ['Resources', 'Linux', 'CI/CD', 'GitHub'],
   },
   'spring-boot': {
     flow: true,
@@ -565,6 +588,8 @@ export const BOARDS: Record<string, Board> = {
         posts: {
           'deploying-without-a-registry': 'Getting container images onto hosts that cannot reach the internet.',
           'releases-people-can-verify': 'Signatures, provenance and pinned builds that users can check.',
+          'pushing-docker-image-from-local-machine-to-amazon-elastic-container-registry-repositories':
+            'From a local machine to a private registry on AWS.',
         },
       },
       {
@@ -669,6 +694,7 @@ export const BOARDS: Record<string, Board> = {
         name: 'Use',
         about: 'Inside the database',
         posts: {
+          'mysql-relational-database-management-system-commands': 'Everyday commands for databases, tables and users.',
           'mysql-event-scheduler': 'One-time, delayed and recurring events.',
           'mysql-aes': 'AES_ENCRYPT() in MySQL, and decrypting in SQL and in Java.',
         },

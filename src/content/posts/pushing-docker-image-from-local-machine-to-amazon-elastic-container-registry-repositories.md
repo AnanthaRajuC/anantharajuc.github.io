@@ -3,7 +3,7 @@ title: "Pushing Docker Image from local machine to Amazon Elastic Container Regi
 date: 2021-09-21
 updated: 2022-03-10
 description: "Pushing a Docker Image from local machine to AWS ECR."
-tags: ["AWS"]
+tags: ["AWS", "Docker"]
 image: "https://images.unsplash.com/photo-1567708415513-6ba3822eaec1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDExfHxsb2FkaW5nfGVufDB8fHx8MTY0Njg3OTk1OQ&ixlib=rb-1.2.1&q=80&w=2000"
 imageCredit: {"name": "Massimo Adami", "url": "https://unsplash.com/@massimo_adami?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---

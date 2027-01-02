@@ -22,11 +22,13 @@ export default defineConfig({
     // The usual address for a page like this.
     '/uses/': '/works-with/',
     '/tag/': '/tags/',
-    '/tag/lists/page/2/': '/tag/lists/',
+    '/tag/lists/page/2/': '/tag/resources/',
     '/tag/spring-boot/page/2/': '/tag/spring-boot/',
     // Tags that have been renamed, or whose posts are all archived.
     '/tag/amazon-web-services/': '/tag/aws/',
     '/tag/softwares/': '/tag/tools/',
+    '/tag/lists/': '/tag/resources/',
+    '/tag/database/': '/tag/databases/',
     '/tag/windows-subsystem-for-linux/': '/archive/',
   },
   markdown: {

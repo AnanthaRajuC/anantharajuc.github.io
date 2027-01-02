@@ -3,7 +3,7 @@ title: "Useful Websites/Services for Software Development"
 date: 2022-10-22
 updated: 2024-05-26
 description: "Websites and services for software development: free-tier hosting, data, design, Java, graphics, productivity and utilities."
-tags: ["Tools", "Lists"]
+tags: ["Tools", "Resources"]
 image: "https://images.unsplash.com/photo-1648652678596-d3873bd0c157?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDE0fHxoZWxwZXJ8ZW58MHx8fHwxNjY2NDE5ODg0&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "Astrid Schaffner", "url": "https://unsplash.com/@familyschaffner?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---

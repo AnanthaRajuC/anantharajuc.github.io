@@ -3,7 +3,7 @@ title: "Streamlining Software Development with Essential GitHub Bots"
 date: 2021-09-06
 updated: 2024-05-26
 description: "This post is a compilation of a few open source and free to use GitHub bots i rely on to ease certain aspects of my software development flow."
-tags: ["Lists", "GitHub", "Tools"]
+tags: ["Resources", "GitHub", "Tools"]
 image: "https://images.unsplash.com/photo-1495055154266-57bbdeada43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDV8fGJvdHN8ZW58MHx8fHwxNjQ2OTY0Nzc4&ixlib=rb-1.2.1&q=80&w=2000"
 imageCredit: {"name": "NeONBRAND", "url": "https://unsplash.com/@neonbrand?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---

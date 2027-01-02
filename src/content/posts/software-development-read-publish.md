@@ -3,7 +3,7 @@ title: "Software Development - Read & Publish"
 date: 2022-10-30
 updated: 2024-05-26
 description: "Resources for developers to read and publish with: comics, presentation sites, community platforms and documentation tools."
-tags: ["Lists"]
+tags: ["Resources"]
 image: "https://images.unsplash.com/photo-1546422904-90eab23c3d7e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDR8fG5ld3N8ZW58MHx8fHwxNjY3MDczMDQ0&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "Filip Mishevski", "url": "https://unsplash.com/@filipthedesigner?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---

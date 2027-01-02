@@ -3,7 +3,7 @@ title: "Podcasts - Select compilation of Engineering and few Business Podcasts"
 date: 2018-07-29
 updated: 2026-12-31
 description: "Select compilation of Engineering and few Business Podcasts."
-tags: ["Personal"]
+tags: ["Resources"]
 image: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDEyfHxwb2RjYXN0fGVufDB8fHx8MTY0NjU3MTQ2NQ&ixlib=rb-1.2.1&q=80&w=2000"
 imageCredit: {"name": "Mohammad Metri", "url": "https://unsplash.com/@mohammadmetri?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---
