@@ -284,6 +284,8 @@ export const BOARDS: Record<string, Board> = {
           'developer-softwares': 'Version control, virtualization, Java, IDEs and databases, in tables.',
           'api-tools': 'Uptime checks, API consoles, testing and more.',
           'essential-github-bots': 'Free GitHub bots that take some of the work off.',
+          airbyte: 'From install to a first sync, MySQL to a local JSON file.',
+          metabase: 'A basic setup with MySQL, running from the JAR.',
         },
       },
       {
@@ -439,6 +441,15 @@ export const BOARDS: Record<string, Board> = {
           list: 'One long list of extensions, plugins, online IDEs, API tools and websites.',
           'useful-websites-for-development': 'Free-tier hosting, data, design, graphics and utilities.',
           'essential-github-bots': 'Free GitHub bots that take some of the work off.',
+        },
+      },
+      {
+        name: 'Data',
+        about: 'Moving, storing and reporting',
+        posts: {
+          'seaweedfs-capacity': 'Why df tells you almost nothing about whether your object store can still accept a write.',
+          airbyte: 'From install to a first sync, MySQL to a local JSON file.',
+          metabase: 'A basic setup with MySQL, running from the JAR.',
         },
       },
     ],
