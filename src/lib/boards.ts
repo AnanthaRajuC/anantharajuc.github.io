@@ -406,17 +406,8 @@ export const BOARDS: Record<string, Board> = {
     related: ['CLI', 'Docker', 'Windows', 'Tools'],
   },
   tools: {
-    lead: 'posts on the tools around the code: documentation, plugins, utilities and services.',
+    lead: 'posts on the tools around the code: plugins, utilities, services and data.',
     stages: [
-      {
-        name: 'Documentation',
-        about: 'Diagrams and write-ups',
-        posts: {
-          'documentation-as-a-deliverable': 'Documentation that is scoped, reviewed, owned and tested, and what it returns.',
-          'documenting-with-an-ai-agent': 'What an AI agent is good at, and where it needs a leash.',
-          'diagrams-that-stay-true': 'Keeping diagrams as text, derived from sources and dated.',
-        },
-      },
       {
         name: 'Plugins',
         about: 'Desktop, editor and browser',

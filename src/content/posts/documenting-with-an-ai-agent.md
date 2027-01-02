@@ -2,7 +2,7 @@
 title: "Documenting an inherited estate with an AI agent"
 date: 2026-12-30
 description: "What it’s genuinely good at, and where it needs a leash."
-tags: ["Tools"]
+tags: ["Documentation"]
 image: "https://images.unsplash.com/photo-1702753390015-d4abffb87306?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=2000"
 imageCredit: {"name": "Afonso Azevedo Neves", "url": "https://unsplash.com/@ofotografoportugues"}
 ---
