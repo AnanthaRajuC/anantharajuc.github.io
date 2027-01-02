@@ -3,7 +3,7 @@ title: "Useful Software's, Services, Tools, Plugins list"
 date: 2020-10-02
 updated: 2022-10-31
 description: "Living document containing a list of free and Open-source software's, Tools, Plugins, Utilities and services (Online/Offline)."
-tags: ["Lists"]
+tags: ["Resources"]
 image: "https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDN8fGxpc3R8ZW58MHx8fHwxNjQ2NTc4MDY4&ixlib=rb-1.2.1&q=80&w=2000"
 imageCredit: {"name": "Kelly Sikkema", "url": "https://unsplash.com/@kellysikkema?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---

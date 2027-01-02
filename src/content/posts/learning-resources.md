@@ -3,7 +3,7 @@ title: "Learning & Reference Resources for Developers"
 date: 2022-10-31
 updated: 2024-05-26
 description: "Reference and learning links for developers: semantic versioning, Java design patterns, REST API tutorials and other web resources."
-tags: ["Lists"]
+tags: ["Resources"]
 image: "https://images.unsplash.com/photo-1588769655209-422ea26a0398?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDZ8fGphcnxlbnwwfHx8fDE2NjcxODYzMjU&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "Keszthelyi Timi", "url": "https://unsplash.com/@keszthelyit?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---

@@ -3,7 +3,7 @@ title: "List: Gnome Shell Extensions, IntelliJ IDEA Plugins, Web Browser Plugins
 date: 2022-11-27
 updated: 2024-06-15
 description: "A list of useful GNOME Shell extensions, IntelliJ IDEA plugins and web browser plugins, with what each one does."
-tags: ["Tools", "Linux", "Lists"]
+tags: ["Tools", "Linux", "Resources"]
 image: "https://images.unsplash.com/photo-1584974414562-cc750a809485?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDEwfHxFeHRlbnNpb258ZW58MHx8fHwxNjY5NTI0NjAx&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "Natálie Viklická", "url": "https://unsplash.com/@natyvikla?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---

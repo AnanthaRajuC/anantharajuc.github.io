@@ -3,7 +3,7 @@ title: "Useful Software Tool's for Software Development"
 date: 2022-08-06
 updated: 2024-05-26
 description: "Software for development work, in tables: version control, virtualization, Java, IDEs, project management and SQL and NoSQL databases."
-tags: ["Lists"]
+tags: ["Resources"]
 image: "https://images.unsplash.com/photo-1581166397057-235af2b3c6dd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDd8fHRvb2xzfGVufDB8fHx8MTY1OTc5MDUwNQ&ixlib=rb-1.2.1&q=80&w=2000"
 imageCredit: {"name": "Elena Rouame", "url": "https://unsplash.com/@roum?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---

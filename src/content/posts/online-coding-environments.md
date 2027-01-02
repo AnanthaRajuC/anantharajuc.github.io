@@ -3,7 +3,7 @@ title: "Online Coding Environments"
 date: 2022-10-30
 updated: 2024-05-26
 description: "Online IDEs, compilers and code fiddles for writing and running code in the browser."
-tags: ["Lists"]
+tags: ["Resources"]
 image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDEzfHxvbmxpbmV8ZW58MHx8fHwxNjY3MTM5OTg2&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "Markus Spiske", "url": "https://unsplash.com/@markusspiske?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---

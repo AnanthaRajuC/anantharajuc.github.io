@@ -11,26 +11,26 @@ const { current } = Astro.props;
 const tags = (await getTags()).sort((a, b) => a.name.localeCompare(b.name));
 const bySlug = new Map(tags.map((tag) => [tag.slug, tag]));
 const subjects = await getSubjects();
-const groups = CATEGORIES.filter((category) => !category.merged)
-  .map((category) => ({
-    name: category.name,
-    tags: category.tags.flatMap((name) => bySlug.get(tagSlug(name)) ?? []),
-  }))
-  .filter((group) => group.tags.length > 0);
-const listed = new Set([...groups.flatMap((group) => group.tags.map((tag) => tag.slug)), ...subjects.flatMap((subject) => subject.members)]);
+// In the order of topics.ts.
+const groups = CATEGORIES.map((category) => ({
+  name: category.name,
+  subject: category.merged ? subjects.find((subject) => subject.name === category.name) : undefined,
+  tags: category.tags.flatMap((name) => bySlug.get(tagSlug(name)) ?? []),
+})).filter((group) => group.tags.length > 0);
+const listed = new Set(groups.flatMap((group) => group.tags.map((tag) => tag.slug)));
 const rest = tags.filter((tag) => !listed.has(tag.slug));
-if (rest.length) groups.push({ name: 'Other', tags: rest });
+if (rest.length) groups.push({ name: 'Other', subject: undefined, tags: rest });
 ---
 
 <nav class="rail tag-rail" aria-label="Topics">
   <a href="/tags/" aria-current={current ? undefined : 'page'}><span>All tags</span></a>
-  {subjects.map((subject) => (
-    // A tag inside the subject marks it too, so the rail still says where you are.
-    <a class="subject" href={`/tag/${subject.slug}/`} aria-current={current === subject.slug ? 'page' : current && subject.members.includes(current) ? 'true' : undefined}>
-      <span>{subject.name}</span>
-    </a>
-  ))}
   {groups.map((group) =>
+    // A tag inside a subject marks it too, so the rail still says where you are.
+    group.subject ? (
+      <a class="subject" href={`/tag/${group.subject.slug}/`} aria-current={current === group.subject.slug ? 'page' : current && group.subject.members.includes(current) ? 'true' : undefined}>
+        <span>{group.name}</span>
+      </a>
+    ) :
     // A heading over one tag of the same name would say it twice.
     group.tags.length === 1 && group.tags[0].name === group.name ? (
       <a class="subject" href={`/tag/${group.tags[0].slug}/`} aria-current={group.tags[0].slug === current ? 'page' : undefined}><span>{group.name}</span></a>

@@ -3,7 +3,7 @@ title: "MySQL Relational Database Management System Commands"
 date: 2020-10-17
 updated: 2022-03-06
 description: "MySQL Relational Database Management System Commands"
-tags: ["Database"]
+tags: ["MySQL"]
 image: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDF8fGRhdGFiYXNlfGVufDB8fHx8MTY0NjU3Nzc3OQ&ixlib=rb-1.2.1&q=80&w=2000"
 imageCredit: {"name": "Jan Antonin Kolar", "url": "https://unsplash.com/@jankolar?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---

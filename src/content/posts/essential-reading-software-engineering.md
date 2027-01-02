@@ -3,7 +3,7 @@ title: "Essential Reading - Software Engineering"
 date: 2018-07-29
 updated: 2022-03-07
 description: "Select compilation of articles and books on Software Development and its related aspects."
-tags: ["Personal"]
+tags: ["Resources"]
 image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDJ8fHJlYWRpbmd8ZW58MHx8fHwxNjQ2NjIzODQy&ixlib=rb-1.2.1&q=80&w=2000"
 imageCredit: {"name": "Christin Hume", "url": "https://unsplash.com/@christinhumephoto?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---

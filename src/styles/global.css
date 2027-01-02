@@ -893,7 +893,7 @@ body:has(.tag-view:not([data-view='list'])) .rail.right { display: none; }
 
 /* On the tag screens the rail has a column kept clear for it, and sits half way down the
    window like the other rails. It scrolls by itself only if the window is very short. */
-.tag-rail { --row: 1.45rem; width: 12rem; max-height: calc(100dvh - var(--header) - 3rem); overflow-y: auto; scrollbar-width: thin; align-content: start; gap: 0; padding: 0.25rem 0; letter-spacing: 0.08em; }
+.tag-rail { --row: 1.45rem; width: 13.25rem; max-height: calc(100dvh - var(--header) - 3rem); overflow-y: auto; scrollbar-width: thin; align-content: start; gap: 0; padding: 0.25rem 0; letter-spacing: 0.08em; white-space: nowrap; }
 .tag-rail a, .tag-rail p { line-height: var(--row); }
 /* A merged subject stands for a whole run of tags, so it is set as strongly as their headings. */
 .tag-rail .subject { margin-top: calc(var(--row) * 0.35); color: var(--text); font-weight: 700; }

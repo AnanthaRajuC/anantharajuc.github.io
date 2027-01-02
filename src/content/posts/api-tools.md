@@ -3,7 +3,7 @@ title: "Enhancing Your API Workflow: Essential Tools for Developers"
 date: 2022-10-30
 updated: 2024-05-26
 description: "A table of handy tools for working with APIs and web services, covering uptime checks, API consoles, testing and more."
-tags: ["Lists", "Tools"]
+tags: ["Resources", "Tools"]
 image: "https://images.unsplash.com/photo-1659153196652-7bc7de1ff602?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDE2fHxBUEl8ZW58MHx8fHwxNjY3MTMyNjky&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "Subulu Salam", "url": "https://unsplash.com/@subulus_salam?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---

@@ -3,7 +3,7 @@ title: "Maximizing Productivity with Essential IntelliJ IDEA Plugins"
 date: 2022-11-05
 updated: 2024-05-26
 description: "Six IntelliJ IDEA plugins, including Rainbow CSV, SonarLint, Key Promoter X and Maven Helper, and what each one adds."
-tags: ["Tools", "Lists"]
+tags: ["Tools", "Resources"]
 image: "https://images.unsplash.com/photo-1621717731333-7f7fa49fc86d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDEyfHxwbHVnaW5zfGVufDB8fHx8MTY2NzYxOTM0NA&ixlib=rb-4.0.3&q=80&w=2000"
 imageCredit: {"name": "Kier... in Sight", "url": "https://unsplash.com/@kierinsight?utm_source=ghost&utm_medium=referral&utm_campaign=api-credit"}
 ---
