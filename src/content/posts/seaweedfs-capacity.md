@@ -2,7 +2,7 @@
 title: "SeaweedFS capacity is not a disk-usage problem"
 date: 2026-12-18
 description: "Why df tells you almost nothing about whether your object store can still accept a write."
-tags: ["Data", "Linux"]
+tags: ["Data", "Linux", "Tools"]
 image: "https://images.unsplash.com/photo-1745917784526-fbad88531db1?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=2000"
 imageCredit: {"name": "Erick Morales Oyola", "url": "https://unsplash.com/@ejmoralesoyola"}
 ---
