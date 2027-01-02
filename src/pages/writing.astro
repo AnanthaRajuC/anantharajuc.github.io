@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostViews from '../components/PostViews.astro';
-import WritingFilter from '../components/WritingFilter.astro';
-import { getPosts, getTags } from '../lib/site';
+import PostFilter from '../components/PostFilter.astro';
+import TagFilter from '../components/TagFilter.astro';
+import { getPosts } from '../lib/site';
 
 const posts = await getPosts();
-const tags = await getTags();
 const years = [...new Set(posts.map((post) => post.data.date.getUTCFullYear()))];
 ---
 
@@ -15,10 +15,7 @@ const years = [...new Set(posts.map((post) => post.data.date.getUTCFullYear()))]
       <h1>Writing</h1>
       <p role="status"><span class="count">All {posts.length} posts</span>, <span class="order">newest first</span>.</p>
     </div>
-    <ul class="chips writing-tags" slot="filters" aria-label="Show posts tagged">
-      <li><a href="/writing/" data-tag="" aria-current="true">All tags</a></li>
-      {tags.map((tag) => <li><a href={`/writing/?tag=${tag.slug}`} data-tag={tag.slug}>{tag.name}</a></li>)}
-    </ul>
+    <TagFilter posts={posts} slot="filters" />
   </PostViews>
-  <WritingFilter years={years} />
+  <PostFilter years={years} />
 </Base>

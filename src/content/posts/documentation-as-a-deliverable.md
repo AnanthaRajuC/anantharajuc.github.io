@@ -2,7 +2,7 @@
 title: "Documentation as an engineering deliverable, not an afterthought"
 date: 2027-01-01
 description: "What it takes to make it one: the artifact set, the conventions, and what it cost on an estate with a bus factor of one."
-tags: ["Tools"]
+tags: ["Documentation"]
 image: "https://images.unsplash.com/photo-1769147339214-076740872485?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=2000"
 imageCredit: {"name": "EnCata PD", "url": "https://unsplash.com/@encatapd"}
 ---

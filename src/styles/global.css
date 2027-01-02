@@ -272,6 +272,10 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .tool-filter button { min-height: 2.5rem; padding: 0 0.9rem; border: 1px solid var(--rule); border-radius: 6px; background: none; color: var(--text); font: 700 0.875rem var(--sans); cursor: pointer; }
 .tool-filter button:hover { border-color: var(--accent); }
 .tool-filter button[aria-pressed='true'] { border-color: var(--fill); background: var(--fill); color: var(--on-fill); }
+/* The columns are searched by tool. The list has its tags instead, and says what it shows. */
+.board[data-view='list'] .tool-filter, .board[data-view='stages'] .list-status { display: none; }
+.list-status { margin: 0; color: var(--muted); font-size: 1rem; }
+.board-views { margin-left: auto; }
 .board-views { gap: 1.25rem; }
 .board-views button { min-height: 2.75rem; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font: 0.9375rem var(--sans); cursor: pointer; }
 .board-views button[aria-pressed='true'] { border-bottom-color: var(--accent); color: var(--text); font-weight: 700; }
@@ -328,8 +332,10 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .open-source h2 { margin: 0; font-size: 1.6rem; line-height: 1.3; }
 .open-source :is(header, .links) a { color: var(--accent); font: 600 0.875rem var(--sans); text-decoration: none; }
 .open-source :is(header, .links) a:hover { text-decoration: underline; }
-.open-source ul { display: grid; gap: 2rem 2.5rem; margin: 0; padding: 0; list-style: none; }
-.open-source li { display: flex; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+/* One line under the heading, across the columns. In a single column the projects have one between them too. */
+.open-source ul { display: grid; gap: 2rem 2.5rem; margin: 0; padding: 1.25rem 0 0; border-top: 1px solid var(--rule); list-style: none; }
+.open-source li { display: flex; gap: 1rem; }
+@media (max-width: 51.99rem) { .open-source li + li { padding-top: 1.25rem; border-top: 1px solid var(--rule); } }
 .open-source h3 { margin: 0; font-size: 1.2rem; line-height: 1.3; }
 .open-source h3 a { text-decoration: none; }
 .open-source h3 a:hover { color: var(--accent); }
@@ -343,8 +349,9 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 /* The in-depth posts in three columns, by kind. The rows line up across them. */
 .selected-work { margin-top: 3rem; }
 .selected-work h2 { margin: 0 0 1.25rem; font-size: 1.6rem; line-height: 1.3; }
-.selected-work > div { display: grid; gap: 2.5rem; }
-.selected-work section { border-top: 1px solid var(--rule); padding-top: 0.9rem; }
+.selected-work > div { display: grid; gap: 2.5rem; border-top: 1px solid var(--rule); }
+.selected-work section { padding-top: 0.9rem; }
+@media (max-width: 55.99rem) { .selected-work section + section { border-top: 1px solid var(--rule); } }
 .selected-work h3 { margin: 0; color: var(--accent); font-size: 1.2rem; line-height: 1.3; }
 .selected-work p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
 .selected-work .about { font: 0.875rem/1.5 var(--sans); }
@@ -453,13 +460,13 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
   .post-views[data-view='list'] .year div > a { font-size: 1.2rem; }
   .post-views[data-view='list'] .year p { font-size: 0.975rem; }
 }
-/* The Writing page's tags, under the line. One row to swipe along on a phone. */
-.writing-tags { gap: 0.4rem; margin: 0 0 0.5rem; }
-.writing-tags a { padding: 0.25rem 0.7rem; font-size: 0.8125rem; white-space: nowrap; }
-.writing-tags a[aria-current] { border-color: var(--fill); background: var(--fill); color: var(--on-fill); }
+/* The tags of the posts in a list, above it. One row to swipe along on a phone. */
+.tag-filter { gap: 0.4rem; margin: 0 0 0.5rem; }
+.tag-filter a { padding: 0.25rem 0.7rem; font-size: 0.8125rem; white-space: nowrap; }
+.tag-filter a[aria-current] { border-color: var(--fill); background: var(--fill); color: var(--on-fill); }
 @media (max-width: 40rem) {
-  .writing-tags { flex-wrap: nowrap; margin-inline: calc(-1 * var(--pad)); padding: 3px var(--pad); overflow-x: auto; scrollbar-width: none; }
-  .writing-tags li { flex: none; }
+  .tag-filter { flex-wrap: nowrap; margin-inline: calc(-1 * var(--pad)); padding: 3px var(--pad); overflow-x: auto; scrollbar-width: none; }
+  .tag-filter li { flex: none; }
 }
 .list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
 .sort { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); font: 0.875rem var(--sans); }
@@ -475,6 +482,8 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 @media (min-width: 79rem) { .tag-view .post-views { --across: 3; } }
 @media (min-width: 110rem) { .tag-view .post-views { --across: 4; } }
 .tag-view .post-views .page-header { min-height: 2.75rem; margin-bottom: 0; padding-bottom: 0; border: 0; }
+/* The line above the tags, as on the Writing page. */
+.tag-view .page-header:has(+ .tag-filter) { margin-bottom: 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--rule); }
 .tag-view .post-views .list-tools { flex: 1; justify-content: space-between; }
 .post-views[data-view='cards'] .year, .post-views[data-view='cards'] .year ul { display: contents; }
 .post-views[data-view='cards'] .year li { display: flex; flex-direction: column; gap: 0; padding: 0; border: 0; }
@@ -682,9 +691,20 @@ body:has(.share-dialog[open]) { overflow: hidden; }
 .prose a code { color: inherit; }
 
 /* Posts: give a long read some landmarks. Pages such as About are left plain. */
-article[data-minutes] .prose > p:first-child:not([class]) { font-size: 1.3em; line-height: 1.55; }
+/* The introduction: named, a little larger than the text, and closed off by a line. */
+article[data-minutes] .prose > p:first-child:not([class]) { --name: 'Introduction'; --name-width: 7.5rem; position: relative; margin-bottom: 2rem; padding-bottom: 1.75rem; border-bottom: 1px solid var(--rule); font-size: 1.15em; line-height: 1.7; text-wrap: pretty; }
+article[data-minutes] .prose > p:first-child:not([class])::before { content: var(--name); display: block; margin-bottom: 0.9rem; color: var(--accent); font: 700 0.75rem/1.5 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+/* Some posts have a section called Introduction further down. */
+article[data-minutes] .prose > p:first-child:not([class]):has(~ [id='introduction']) { --name: 'About this post'; --name-width: 9.1rem; }
+/* One that leads straight into a picture is not cut off from it, and a section brings its own line. */
+article[data-minutes] .prose > p:first-child:not([class]):has(+ p > img:only-child, + h2) { margin-bottom: 0; padding-bottom: 0; border: 0; }
+/* A line from the name to the edge of the column. */
+article[data-minutes] .prose > p:first-child:not([class])::after { content: ''; position: absolute; top: 0.5625rem; right: 0; left: var(--name-width); height: 1px; background: var(--rule); }
 article[data-minutes] .prose h2 { margin: 4rem 0 1.1rem; font-size: 1.75rem; }
-article[data-minutes] .prose h2::before { content: ''; display: block; width: 2.5rem; height: 3px; margin-bottom: 1rem; border-radius: 2px; background: var(--accent); }
+article[data-minutes] .prose h2::before { content: ''; display: block; height: 1px; margin-bottom: 1.5rem; background: var(--rule); }
+/* One line is enough after a rule, and none is needed at the top of the post. */
+article[data-minutes] .prose hr + h2 { margin-top: 0; }
+article[data-minutes] .prose :is(hr + h2, h2:first-child)::before { display: none; }
 article[data-minutes] .prose > h2:first-child { margin-top: 0; }
 article[data-minutes] .prose li::marker { color: var(--accent); }
 
@@ -849,11 +869,12 @@ html:has(.search[open]) { overflow: hidden; }
 @media (min-width: 72rem) { .rail { display: grid; } }
 /* On the right the marks sit on the outer side, as they do on the left. */
 /* A year with few posts needs no scrollbar. Its space is kept, so the page doesn't shift. */
-html:has(.year-filter) { scrollbar-gutter: stable; }
-.rail.right { left: auto; right: 1.75rem; }
+html:has(.year-filter, .tag-rail) { scrollbar-gutter: stable; }
+/* Half way down the window like the others, but in a short one never so high that it covers "By date". */
+.rail.right { left: auto; right: 1.75rem; transform: translateY(max(-50%, 22rem - 50vh)); }
 .rail.right a { flex-direction: row-reverse; }
 /* A tag's years belong to its list, which leaves room for them. */
-body:has(.tag-view:not([data-view='list'])) .rail.right, body:has(.tag-view[data-filtered]) .rail.right { display: none; }
+body:has(.tag-view:not([data-view='list'])) .rail.right { display: none; }
 @media (min-width: 72rem) { .tag-list-view:has(.year:not(.all-years) + .year:not(.all-years)) { padding-right: 7rem; } }
 @media (prefers-reduced-motion: reduce) { .rail a::before { transition: none; } }
 

@@ -290,11 +290,8 @@ export const BOARDS: Record<string, Board> = {
       },
       {
         name: 'Read and write',
-        about: 'Websites and documentation',
+        about: 'Websites and references',
         posts: {
-          'documentation-as-a-deliverable': 'Documentation that is scoped, reviewed, owned and tested, and what it returns.',
-          'documenting-with-an-ai-agent': 'What an AI agent is good at, and where it needs a leash.',
-          'diagrams-that-stay-true': 'Keeping diagrams as text, derived from sources and dated.',
           'learning-resources': 'Semantic versioning, Java design patterns and REST API tutorials.',
           'software-development-read-publish': 'Comics, presentation sites, communities and documentation tools.',
           'online-coding-environments': 'Online IDEs, compilers and code fiddles.',
@@ -313,7 +310,41 @@ export const BOARDS: Record<string, Board> = {
       },
     ],
     tools: ['Linux', 'Windows', 'Ubuntu', 'IntelliJ', 'GNOME', 'API'],
-    related: ['Docker', 'Git', 'CI/CD', 'Personal'],
+    related: ['Documentation', 'Docker', 'Git', 'CI/CD'],
+  },
+  documentation: {
+    lead: 'posts on documentation that people can rely on: what to write, how to draw it and where AI helps.',
+    start: {
+      id: 'documentation-as-a-deliverable',
+      before: 'New to the subject? Start with',
+      link: 'documentation as a deliverable',
+      after: 'for what to write and what it costs.',
+    },
+    stages: [
+      {
+        name: 'Plan',
+        about: 'What to write, and why',
+        posts: {
+          'documentation-as-a-deliverable': 'Documentation that is scoped, reviewed, owned and tested, and what it returns.',
+        },
+      },
+      {
+        name: 'Draw',
+        about: 'Diagrams kept as text',
+        posts: {
+          'diagrams-that-stay-true': 'Keeping diagrams as text, derived from sources and dated.',
+        },
+      },
+      {
+        name: 'Write with AI',
+        about: 'Working with an agent',
+        posts: {
+          'documenting-with-an-ai-agent': 'What an AI agent is good at, and where it needs a leash.',
+        },
+      },
+    ],
+    tools: [],
+    related: ['CI/CD', 'Git', 'Tools', 'Lists'],
   },
   lists: {
     lead: 'lists of software, plugins, services and reading that are worth keeping.',
@@ -406,17 +437,8 @@ export const BOARDS: Record<string, Board> = {
     related: ['CLI', 'Docker', 'Windows', 'Tools'],
   },
   tools: {
-    lead: 'posts on the tools around the code: documentation, plugins, utilities and services.',
+    lead: 'posts on the tools around the code: plugins, utilities, services and data.',
     stages: [
-      {
-        name: 'Documentation',
-        about: 'Diagrams and write-ups',
-        posts: {
-          'documentation-as-a-deliverable': 'Documentation that is scoped, reviewed, owned and tested, and what it returns.',
-          'documenting-with-an-ai-agent': 'What an AI agent is good at, and where it needs a leash.',
-          'diagrams-that-stay-true': 'Keeping diagrams as text, derived from sources and dated.',
-        },
-      },
       {
         name: 'Plugins',
         about: 'Desktop, editor and browser',

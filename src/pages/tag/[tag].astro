@@ -1,8 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PostFilter from '../../components/PostFilter.astro';
 import PostViews from '../../components/PostViews.astro';
-import Rail from '../../components/Rail.astro';
 import StageBoard from '../../components/StageBoard.astro';
+import TagFilter from '../../components/TagFilter.astro';
 import TagRail from '../../components/TagRail.astro';
 import { BOARDS } from '../../lib/boards';
 import { getSubjects, getTags, inWords } from '../../lib/site';
@@ -30,17 +31,18 @@ const years = [...new Set(tag.posts.map((post) => post.data.date.getUTCFullYear(
             <h1>{tag.name}</h1>
             <div>
               <p class="board-lead" role="status">
-                {inWords(tag.posts.length)} {tag.posts.length === 1 ? 'post' : <>posts, <span class="order">newest first</span></>}.
+                <span class="count">{inWords(tag.posts.length)} {tag.posts.length === 1 ? 'post' : 'posts'}</span>{tag.posts.length > 1 && <>, <span class="order">newest first</span></>}.
               </p>
             </div>
           </header>
           <div class="tag-list-view">
-            <PostViews posts={tag.posts} view="cards" />
+            <PostViews posts={tag.posts} view="cards">
+              <TagFilter posts={tag.posts} except={tag.slug} slot="filters" />
+            </PostViews>
           </div>
         </div>
       )}
     </div>
   </div>
-  {/* One year needs no finding. */}
-  {years.length > 1 && <Rail label="Years" items={years.map((year) => ({ id: `y${year}`, name: String(year) }))} right />}
+  <PostFilter years={years} right />
 </Base>

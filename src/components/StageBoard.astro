@@ -1,7 +1,7 @@
 ---
 import PostViews from './PostViews.astro';
+import TagFilter from './TagFilter.astro';
 import type { Board } from '../lib/boards';
-import { CATEGORIES } from '../lib/topics';
 import { aliasSlug, formatDate, getTags, inWords, readingMinutes, summary, tagSlug, type Post } from '../lib/site';
 
 interface Props {
@@ -26,11 +26,13 @@ const names = (post: Post) => [post.data.title, ...post.data.tags, summary(post)
 const tools = board.tools
   .map((tool) => ({ tool, slug: aliasSlug(tool), paths: posts.filter((post) => names(post).includes(tool.toLowerCase())).map((post) => `/${post.id}/`) }))
   .filter(({ paths }) => paths.length > 0);
-// The subject's other tags. Each gets a button only when a link asks for it, as in ?tag=java.
-const members = CATEGORIES.find((category) => category.merged && category.name === name)?.tags ?? [];
-const extras = members
+// The posts' other tags. Each gets a button only when it is asked for, by a link as in ?tag=java or in the list.
+const own = tagSlug(name);
+const used = [...new Map(posts.flatMap((post) => post.data.tags).map((tag) => [tagSlug(tag), tag])).values()].filter((tag) => tagSlug(tag) !== own);
+const listed = new Set(used.map(tagSlug));
+const extras = used
   .map((tag) => ({ tool: tag, slug: tagSlug(tag), paths: posts.filter((post) => post.data.tags.includes(tag)).map((post) => `/${post.id}/`) }))
-  .filter(({ slug, paths }) => paths.length > 0 && !tools.some((tool) => tool.slug === slug));
+  .filter(({ slug }) => !tools.some((tool) => tool.slug === slug));
 const related = board.related.flatMap((wanted) => tags.find((tag) => tag.slug === tagSlug(wanted)) ?? []);
 ---
 
@@ -50,15 +52,16 @@ const related = board.related.flatMap((wanted) => tags.find((tag) => tag.slug ==
   <div class="board-tools" hidden>
     <div class="tool-filter" role="group" aria-label="Find a tool">
       {tools.length > 0 && <span aria-hidden="true">Find a tool</span>}
-      {tools.map(({ tool, slug, paths }) => <button type="button" data-tag={slug} data-paths={paths.join(' ')} aria-pressed="false">{tool}</button>)}
-      {extras.map(({ tool, slug, paths }) => <button type="button" data-tag={slug} data-paths={paths.join(' ')} aria-pressed="false" hidden>{tool}</button>)}
+      {tools.map(({ tool, slug, paths }) => <button type="button" data-tag={slug} data-listed={listed.has(slug) ? '' : undefined} data-paths={paths.join(' ')} aria-pressed="false">{tool}</button>)}
+      {extras.map(({ tool, slug, paths }) => <button type="button" data-tag={slug} data-listed data-extra data-paths={paths.join(' ')} aria-pressed="false" hidden>{tool}</button>)}
     </div>
+    <p class="list-status" role="status"><span class="count">All {posts.length} posts</span>, <span class="order">newest first</span>.</p>
     <div class="board-views" role="group" aria-label="Arrange posts">
       <button type="button" data-view="stages" aria-pressed="true">{board.flow ? 'By stage' : 'By topic'}</button>
       <button type="button" data-view="list" aria-pressed="false">By date</button>
     </div>
   </div>
-  <p class="visually-hidden" role="status"></p>
+  <p class="visually-hidden tool-status" role="status"></p>
 
   <script is:inline>
     {
@@ -72,31 +75,40 @@ const related = board.related.flatMap((wanted) => tags.find((tag) => tag.slug ==
       };
       let saved;
       try { saved = localStorage.getItem('board-view'); } catch {}
-      // A link to sorted posts is a link to the list.
-      show(saved === 'list' || new URLSearchParams(location.search).has('sort') ? 'list' : 'stages');
+      // A link to sorted posts, or to a year's, is a link to the list.
+      const asked = new URLSearchParams(location.search);
+      // One to a tool that is not a tag is a link to the columns, as the list cannot show it.
+      const tool = [...chips].find((chip) => chip.dataset.tag === asked.get('tag'));
+      show((saved === 'list' || asked.has('sort') || asked.has('year')) && !(tool && !('listed' in tool.dataset)) ? 'list' : 'stages');
       for (const button of views) {
         button.addEventListener('click', () => {
           show(button.dataset.view);
-          // The year rail works out afresh where each year now is.
+          const pressed = [...chips].find((chip) => chip.getAttribute('aria-pressed') === 'true');
+          if (button.dataset.view === 'list' && pressed && !('listed' in pressed.dataset)) pressed.click();
+          // The page is now another length.
           dispatchEvent(new Event('resize'));
           try { localStorage.setItem('board-view', button.dataset.view); } catch {}
         });
       }
-      // One tool at a time; pressing it again shows everything.
+      // One tool at a time.
+      const pick = (chosen) => {
+        for (const chip of chips) chip.setAttribute('aria-pressed', String(chip === chosen));
+        const paths = chosen && new Set(chosen.dataset.paths.split(' '));
+        for (const item of board.querySelectorAll('.stage-posts > li, .also li')) {
+          item.hidden = !!paths && !paths.has(item.querySelector('a').getAttribute('href'));
+        }
+        for (const part of board.querySelectorAll('.also')) part.hidden = !part.querySelector('li:not([hidden])');
+        for (const stage of board.querySelectorAll('.stage')) stage.querySelector('.none').hidden = !!stage.querySelector('li:not([hidden])');
+        const found = paths?.size;
+        board.querySelector('.tool-status').textContent = paths ? `${found} ${found === 1 ? 'post' : 'posts'} with ${chosen.textContent}` : '';
+      };
       for (const chip of chips) {
         chip.addEventListener('click', () => {
+          // Pressing it again shows everything.
           const on = chip.getAttribute('aria-pressed') !== 'true';
-          for (const other of chips) other.setAttribute('aria-pressed', String(other === chip && on));
-          const paths = on ? new Set(chip.dataset.paths.split(' ')) : null;
-          for (const item of board.querySelectorAll('.stage-posts > li, .also li, .tag-list-view li')) {
-            item.hidden = !!paths && !paths.has(item.querySelector('a').getAttribute('href'));
-          }
-          for (const part of board.querySelectorAll('.tag-list-view .year, .also')) part.hidden = !part.querySelector('li:not([hidden])');
-          for (const stage of board.querySelectorAll('.stage')) stage.querySelector('.none').hidden = !!stage.querySelector('li:not([hidden])');
-          board.toggleAttribute('data-filtered', on);
-          const found = paths ? paths.size : 0;
-          board.querySelector('[role=status]').textContent = on ? `${found} ${found === 1 ? 'post' : 'posts'} with ${chip.textContent}` : '';
+          pick(on ? chip : undefined);
           // Kept in the address, so it survives going back from a post and can be shared.
+          document.dispatchEvent(new CustomEvent('tool', { detail: on ? chip.dataset.tag : '' }));
           const url = new URL(location.href);
           if (on) url.searchParams.set('tag', chip.dataset.tag);
           else url.searchParams.delete('tag');
@@ -104,6 +116,12 @@ const related = board.related.flatMap((wanted) => tags.find((tag) => tag.slug ==
           dispatchEvent(new Event('resize'));
         });
       }
+      // A tag has been chosen in the list.
+      document.addEventListener('tag', ({ detail }) => {
+        const chosen = [...chips].find((chip) => chip.dataset.tag === detail);
+        for (const chip of chips) if ('extra' in chip.dataset) chip.hidden = chip !== chosen;
+        pick(chosen);
+      });
       tools.hidden = false;
     }
   </script>
@@ -140,7 +158,9 @@ const related = board.related.flatMap((wanted) => tags.find((tag) => tag.slug ==
     )}
   </div>
   <div class="tag-list-view">
-    <PostViews posts={posts} />
+    <PostViews posts={posts}>
+      <TagFilter posts={posts} except={own} slot="filters" />
+    </PostViews>
   </div>
   {/* Straight after the posts, so a page opened at ?tag=clickhouse is never seen with all of them. */}
   <script is:inline>

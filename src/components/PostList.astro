@@ -21,11 +21,10 @@ for (const post of all) {
   <section class="year">
     <h2>{year}</h2>
     <ul>
-      {posts.map((post, index) => {
+      {posts.map((post) => {
         const text = summary(post);
         return (
-          // The year rail jumps to a year's first post: on the cards, the years have no box of their own.
-          <li id={index === 0 ? `y${year}` : undefined} data-tags={post.data.tags.map(tagSlug).join(' ')}>
+          <li data-tags={post.data.tags.map(tagSlug).join(' ')}>
             <span class="when">
               <time datetime={post.data.date.toISOString().slice(0, 10)}>
                 <span>{post.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' })}</span>

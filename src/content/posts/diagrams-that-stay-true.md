@@ -2,7 +2,7 @@
 title: "Diagrams that stay true"
 date: 2026-09-17
 description: "A diagram with no provenance is a rumour with arrows."
-tags: ["CI/CD", "Tools"]
+tags: ["CI/CD", "Documentation"]
 image: "https://images.unsplash.com/photo-1721244654392-9c912a6eb236?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=2000"
 imageCredit: {"name": "Amsterdam City Archives", "url": "https://unsplash.com/@amsterdamcityarchives"}
 ---

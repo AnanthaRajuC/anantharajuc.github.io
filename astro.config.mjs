@@ -18,6 +18,14 @@ export default defineConfig({
   redirects: {
     '/author/anantha/': '/about/',
     ...Object.fromEntries([2, 3, 4, 5, 6].map((n) => [`/page/${n}/`, '/'])),
+    ...Object.fromEntries([2, 3, 4, 5].map((n) => [`/author/anantha/page/${n}/`, '/about/'])),
+    '/tag/': '/tags/',
+    '/tag/lists/page/2/': '/tag/lists/',
+    '/tag/spring-boot/page/2/': '/tag/spring-boot/',
+    // Tags that have been renamed, or whose posts are all archived.
+    '/tag/amazon-web-services/': '/tag/aws/',
+    '/tag/softwares/': '/tag/tools/',
+    '/tag/windows-subsystem-for-linux/': '/archive/',
   },
   markdown: {
     processor: satteri({ hastPlugins: [lazyImages, httpBadges, podcastCards, emphasis] }),
