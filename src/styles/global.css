@@ -492,15 +492,17 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .post-views[data-view='cards'] .when { margin-top: 0.75rem; }
 .post-views[data-view='cards'] .year time { font-size: 0.8125rem; line-height: 1.5; }
 /* The date, the time to read and the tags sit on the foot of the cover. The fade behind them is dark
-   enough for white text on a white photo, and grows if the tags need a second line. The first row
+   enough for white text on a white photo, blurs the detail that would show through the letters, and
+   grows if the tags need a second line. The first row
    takes up the rest of the cover. A post without a cover keeps them around its title. */
 .post-views[data-view='cards'] .year li:has(.thumb) { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr repeat(4, auto); align-self: start; }
 .post-views[data-view='cards'] li:has(.thumb) > div { display: contents; }
 .post-views[data-view='cards'] .thumb { grid-area: 1 / 1 / 4; }
-.post-views[data-view='cards'] li:has(.thumb)::before { content: ''; grid-area: 2 / 1 / 4; z-index: 1; margin-top: -1.75rem; border-radius: 0 0 6px 6px; background: linear-gradient(to top, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.62) calc(100% - 1.75rem), transparent); pointer-events: none; }
+.post-views[data-view='cards'] li:has(.thumb)::before { content: ''; grid-area: 2 / 1 / 4; z-index: 1; margin-top: -3.25rem; border-radius: 0 0 6px 6px; background: linear-gradient(to top, rgb(0 0 0 / 0.74), rgb(0 0 0 / 0.56)); backdrop-filter: blur(4px); mask-image: linear-gradient(to top, #000 calc(100% - 3.25rem), rgb(0 0 0 / 0.78) calc(100% - 2.4rem), rgb(0 0 0 / 0.4) calc(100% - 1.4rem), rgb(0 0 0 / 0.12) calc(100% - 0.6rem), transparent); pointer-events: none; }
 .post-views[data-view='cards'] li:has(.thumb) .when { grid-area: 2 / 1; z-index: 2; margin: 0; padding: 0 0.75rem; pointer-events: none; }
 .post-views[data-view='cards'] .year li:has(.thumb) .tags { grid-area: 3 / 1; z-index: 2; margin: 0; padding: 0 0.75rem 0.5rem; }
 .post-views[data-view='cards'] .year li:has(.thumb) :is(.when > *, .tags, .tags a) { color: #fff; }
+.post-views[data-view='cards'] li:has(.thumb) time { font-weight: 700; }
 .post-views[data-view='cards'] .year li:has(.thumb) > div > a { grid-row: 4; margin-top: 0.75rem; }
 .post-views[data-view='cards'] .year li:has(.thumb) p { grid-row: 5; }
 .post-views[data-view='cards'] .minutes::before { content: '·'; margin: 0 0.4em; }
