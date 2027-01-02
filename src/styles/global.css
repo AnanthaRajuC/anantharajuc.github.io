@@ -849,11 +849,11 @@ html:has(.search[open]) { overflow: hidden; }
 @media (min-width: 72rem) { .rail { display: grid; } }
 /* On the right the marks sit on the outer side, as they do on the left. */
 /* A year with few posts needs no scrollbar. Its space is kept, so the page doesn't shift. */
-html:has(.year-filter) { scrollbar-gutter: stable; }
+html:has(.year-filter, .tag-rail) { scrollbar-gutter: stable; }
 .rail.right { left: auto; right: 1.75rem; }
 .rail.right a { flex-direction: row-reverse; }
 /* A tag's years belong to its list, which leaves room for them. */
-body:has(.tag-view:not([data-view='list'])) .rail.right, body:has(.tag-view[data-filtered]) .rail.right { display: none; }
+body:has(.tag-view:not([data-view='list'])) .rail.right { display: none; }
 @media (min-width: 72rem) { .tag-list-view:has(.year:not(.all-years) + .year:not(.all-years)) { padding-right: 7rem; } }
 @media (prefers-reduced-motion: reduce) { .rail a::before { transition: none; } }
 

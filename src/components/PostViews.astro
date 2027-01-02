@@ -60,7 +60,7 @@ const views = [['cards', 'Cards'], ['list', 'List'], ['compact', 'Compact']];
         button.addEventListener('click', () => {
           show(button.dataset.view);
           resize();
-          // The year rail works out afresh where each year now is.
+          // The page is now another length.
           dispatchEvent(new Event('resize'));
           try { localStorage.setItem('writing-view', button.dataset.view); } catch {}
         });
@@ -84,7 +84,7 @@ const views = [['cards', 'Cards'], ['list', 'List'], ['compact', 'Compact']];
       const select = list.querySelector('.sort select');
       const years = [...box.querySelectorAll('.year:not(.all-years)')].map((section) => {
         const items = [...section.querySelectorAll('li')];
-        return { section, items, id: items[0].id };
+        return { section, items };
       });
       const posts = years.flatMap(({ items }) => items).map((item) => ({
         item,
@@ -100,42 +100,25 @@ const views = [['cards', 'Cards'], ['list', 'List'], ['compact', 'Compact']];
         title: (a, b) => names.compare(a.title, b.title),
       };
       const turn = (order, items) => (order === 'oldest' ? [...items].reverse() : items);
-      // Puts the year rail in step. A page with posts from only one year has none.
-      const turnRail = (order) => {
-        const rail = document.querySelector('.rail:not(.tag-rail, .year-filter)');
-        if (!rail) return;
-        const links = turn(order, years).map(({ id }) => rail.querySelector(`a[href="#${id}"]`));
-        rail.querySelector('a').after(...links);
-        rail.hidden = !!compare[order];
-        rail.dispatchEvent(new Event('reorder'));
-      };
       const sort = (order) => {
         const byYear = !compare[order];
         if (byYear) {
-          for (const { section, items, id } of years) {
-            for (const item of items) item.removeAttribute('id');
-            const sorted = turn(order, items);
-            sorted[0].id = id;
-            section.querySelector('ul').append(...sorted);
-          }
+          for (const { section, items } of years) section.querySelector('ul').append(...turn(order, items));
           box.prepend(...turn(order, years).map(({ section }) => section));
         } else {
           all.querySelector('ul').append(...[...posts].sort(compare[order]).map(({ item }) => item));
         }
-        // Empty ones are hidden. So are those whose posts are all filtered out, on a topic's page.
+        // Empty ones are hidden. So are those whose posts are all filtered out.
         for (const section of box.querySelectorAll('.year')) section.hidden = !section.querySelector('li:not([hidden])');
         list.toggleAttribute('data-mixed-years', !byYear);
         const words = document.querySelector('.order');
         if (words) words.textContent = orders[order];
-        turnRail(order);
       };
       // Kept in the address, so it survives going back from a post and can be shared.
       const wanted = new URLSearchParams(location.search).get('sort');
       if (wanted !== 'newest' && Object.hasOwn(orders, wanted)) {
         select.value = wanted;
         sort(wanted);
-        // The rail may come later in the page than this.
-        document.addEventListener('DOMContentLoaded', () => turnRail(wanted));
       }
       select.addEventListener('change', () => {
         sort(select.value);

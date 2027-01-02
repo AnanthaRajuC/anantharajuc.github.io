@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostViews from '../components/PostViews.astro';
-import WritingFilter from '../components/WritingFilter.astro';
+import PostFilter from '../components/PostFilter.astro';
 import { getPosts, getTags } from '../lib/site';
 
 const posts = await getPosts();
@@ -20,5 +20,5 @@ const years = [...new Set(posts.map((post) => post.data.date.getUTCFullYear()))]
       {tags.map((tag) => <li><a href={`/writing/?tag=${tag.slug}`} data-tag={tag.slug}>{tag.name}</a></li>)}
     </ul>
   </PostViews>
-  <WritingFilter years={years} />
+  <PostFilter years={years} />
 </Base>

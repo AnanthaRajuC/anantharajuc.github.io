@@ -72,12 +72,13 @@ const related = board.related.flatMap((wanted) => tags.find((tag) => tag.slug ==
       };
       let saved;
       try { saved = localStorage.getItem('board-view'); } catch {}
-      // A link to sorted posts is a link to the list.
-      show(saved === 'list' || new URLSearchParams(location.search).has('sort') ? 'list' : 'stages');
+      // A link to sorted posts, or to a year's, is a link to the list.
+      const asked = new URLSearchParams(location.search);
+      show(saved === 'list' || asked.has('sort') || asked.has('year') ? 'list' : 'stages');
       for (const button of views) {
         button.addEventListener('click', () => {
           show(button.dataset.view);
-          // The year rail works out afresh where each year now is.
+          // The page is now another length.
           dispatchEvent(new Event('resize'));
           try { localStorage.setItem('board-view', button.dataset.view); } catch {}
         });
@@ -90,10 +91,10 @@ const related = board.related.flatMap((wanted) => tags.find((tag) => tag.slug ==
           const paths = on ? new Set(chip.dataset.paths.split(' ')) : null;
           for (const item of board.querySelectorAll('.stage-posts > li, .also li, .tag-list-view li')) {
             item.hidden = !!paths && !paths.has(item.querySelector('a').getAttribute('href'));
+            item.toggleAttribute('data-out', item.hidden);
           }
           for (const part of board.querySelectorAll('.tag-list-view .year, .also')) part.hidden = !part.querySelector('li:not([hidden])');
           for (const stage of board.querySelectorAll('.stage')) stage.querySelector('.none').hidden = !!stage.querySelector('li:not([hidden])');
-          board.toggleAttribute('data-filtered', on);
           const found = paths ? paths.size : 0;
           board.querySelector('[role=status]').textContent = on ? `${found} ${found === 1 ? 'post' : 'posts'} with ${chip.textContent}` : '';
           // Kept in the address, so it survives going back from a post and can be shared.
@@ -101,6 +102,8 @@ const related = board.related.flatMap((wanted) => tags.find((tag) => tag.slug ==
           if (on) url.searchParams.set('tag', chip.dataset.tag);
           else url.searchParams.delete('tag');
           history.replaceState(history.state, '', url);
+          // The list may also be down to one year.
+          board.querySelector('.posts')?.dispatchEvent(new Event('filter'));
           dispatchEvent(new Event('resize'));
         });
       }

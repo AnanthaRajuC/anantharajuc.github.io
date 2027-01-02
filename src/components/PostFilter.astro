@@ -1,0 +1,103 @@
+---
+interface Props {
+  /** Newest first. */
+  years: number[];
+  /** For a page whose left side is taken. */
+  right?: boolean;
+}
+
+const { years, right = false } = Astro.props;
+const page = Astro.url.pathname;
+---
+
+{/* A rail of years, each showing only its own posts. On the Writing page it works together with the tags above the posts,
+    and on a topic's page with the tool picked there. All are real links, so each can be opened in a new tab or shared.
+    Goes after the PostViews it filters. */}
+<nav class:list={['rail', 'year-filter', { right }]} aria-label="Show posts from">
+  <a href={page} data-year="" aria-current="true"><span>All</span></a>
+  {years.map((year) => <a href={`${page}?year=${year}`} data-year={year}><span>{year}</span></a>)}
+</nav>
+
+{/* Runs before the page is drawn, so a page opened at ?year=2024 is never seen with every post. */}
+<script is:inline>
+  {
+    const links = { year: [...document.querySelectorAll('.year-filter a')], tag: [...document.querySelectorAll('.writing-tags a')] };
+    const kinds = Object.keys(links).filter((kind) => links[kind].length);
+    const box = document.querySelector('.post-views .posts');
+    const posts = [...box.querySelectorAll('li')].map((item) => ({
+      item,
+      year: [item.querySelector('time').dateTime.slice(0, 4)],
+      tag: item.dataset.tags.split(' '),
+    }));
+    // Says what is shown. A topic's page with columns has no such line, so there it is only read out.
+    const count = document.querySelector('.count');
+    const all = count?.textContent;
+    const chosen = { year: '', tag: '' };
+    // `data-out` is set on posts without the tool picked on a topic's page.
+    const has = (post, { year, tag }) => !('out' in post.item.dataset) && (!year || post.year.includes(year)) && (!tag || post.tag.includes(tag));
+
+    const show = () => {
+      let found = 0;
+      for (const post of posts) {
+        post.item.hidden = !has(post, chosen);
+        if (!post.item.hidden) found++;
+      }
+      for (const section of box.querySelectorAll('.year')) section.hidden = !section.querySelector('li:not([hidden])');
+      for (const kind of kinds) {
+        for (const link of links[kind]) {
+          const value = link.dataset[kind];
+          if (value === chosen[kind]) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+          // Only the chosen year's tags are offered, and only the picked tool's years.
+          if (kind === 'tag') link.parentElement.hidden = !posts.some((post) => has(post, { year: chosen.year, tag: value }));
+          else link.hidden = !posts.some((post) => has(post, { year: value }));
+        }
+      }
+      const tag = chosen.tag && links.tag.find((link) => link.dataset.tag === chosen.tag).textContent;
+      const words = `${found} ${found === 1 ? 'post' : 'posts'}${tag ? ` tagged ${tag}` : ''}${chosen.year ? ` from ${chosen.year}` : ''}`;
+      if (count) count.textContent = chosen.year || tag ? words : all;
+      return words;
+    };
+    // Kept in the address beside the sort order, so it survives going back from a post.
+    const keep = () => {
+      const url = new URL(location.href);
+      for (const kind of kinds) {
+        if (chosen[kind]) url.searchParams.set(kind, chosen[kind]);
+        else url.searchParams.delete(kind);
+      }
+      history.replaceState(history.state, '', url);
+    };
+
+    const wanted = new URLSearchParams(location.search);
+    for (const kind of kinds) {
+      const value = wanted.get(kind);
+      if (value && posts.some((post) => has(post, { ...chosen, [kind]: value }))) chosen[kind] = value;
+    }
+    show();
+    // Another tool has been picked. If it has nothing in the chosen year, every year is shown.
+    box.addEventListener('filter', () => {
+      if (!posts.some((post) => has(post, chosen))) chosen.year = '';
+      show();
+      keep();
+    });
+
+    for (const kind of kinds) {
+      for (const link of links[kind]) {
+        link.addEventListener('click', (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+          event.preventDefault();
+          const value = link.dataset[kind];
+          // Pressing the chosen tag again lets it go.
+          chosen[kind] = kind === 'tag' && value === chosen.tag ? '' : value;
+          // A year without the chosen tag shows all its posts.
+          if (!posts.some((post) => has(post, chosen))) chosen.tag = '';
+          const words = show();
+          if (!count) document.querySelector('.board > [role=status]').textContent = words;
+          scrollTo({ top: 0, behavior: 'instant' });
+          keep();
+          dispatchEvent(new Event('resize'));
+        });
+      }
+    }
+  }
+</script>

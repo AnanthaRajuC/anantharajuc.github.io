@@ -4,14 +4,12 @@ interface Props {
   label: string;
   /** The parts of the page, in order: the id to jump to and the word shown. */
   items: { id: string; name: string }[];
-  /** For a page whose left side is taken. */
-  right?: boolean;
 }
 
-const { label, items, right = false } = Astro.props;
+const { label, items } = Astro.props;
 ---
 
-<nav class:list={['rail', { right }]} aria-label={label}>
+<nav class="rail" aria-label={label}>
   <a href="#top"><span>Start</span></a>
   {items.map((item) => <a href={`#${item.id}`}><span>{item.name}</span></a>)}
 </nav>
@@ -19,13 +17,8 @@ const { label, items, right = false } = Astro.props;
 <script>
   // Marks the part of the page you are reading.
   const rail = document.querySelector<HTMLElement>('.rail:not(.tag-rail)')!;
-  let links: HTMLAnchorElement[];
-  let parts: HTMLElement[];
-  const read = () => {
-    links = [...rail.querySelectorAll('a')];
-    parts = links.slice(1).map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))!);
-  };
-  read();
+  const links = [...rail.querySelectorAll('a')];
+  const parts = links.slice(1).map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))!);
   let chosen: HTMLAnchorElement | undefined;
 
   const update = () => {
@@ -64,11 +57,5 @@ const { label, items, right = false } = Astro.props;
   }
   addEventListener('scroll', update, { passive: true });
   addEventListener('resize', update);
-  // Sent when the page has put its parts, and the rail's links, in another order.
-  rail.addEventListener('reorder', () => {
-    chosen = undefined;
-    read();
-    update();
-  });
   update();
 </script>

@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PostFilter from '../../components/PostFilter.astro';
 import PostViews from '../../components/PostViews.astro';
-import Rail from '../../components/Rail.astro';
 import StageBoard from '../../components/StageBoard.astro';
 import TagRail from '../../components/TagRail.astro';
 import { BOARDS } from '../../lib/boards';
@@ -30,7 +30,7 @@ const years = [...new Set(tag.posts.map((post) => post.data.date.getUTCFullYear(
             <h1>{tag.name}</h1>
             <div>
               <p class="board-lead" role="status">
-                {inWords(tag.posts.length)} {tag.posts.length === 1 ? 'post' : <>posts, <span class="order">newest first</span></>}.
+                <span class="count">{inWords(tag.posts.length)} {tag.posts.length === 1 ? 'post' : 'posts'}</span>{tag.posts.length > 1 && <>, <span class="order">newest first</span></>}.
               </p>
             </div>
           </header>
@@ -42,5 +42,5 @@ const years = [...new Set(tag.posts.map((post) => post.data.date.getUTCFullYear(
     </div>
   </div>
   {/* One year needs no finding. */}
-  {years.length > 1 && <Rail label="Years" items={years.map((year) => ({ id: `y${year}`, name: String(year) }))} right />}
+  {years.length > 1 && <PostFilter years={years} right />}
 </Base>
