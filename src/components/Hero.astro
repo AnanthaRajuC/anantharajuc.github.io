@@ -1,5 +1,5 @@
 ---
-import { responsiveImage, summary, type Post } from '../lib/site';
+import { responsiveImage, summary, tagLink, type Post } from '../lib/site';
 
 interface Props {
   /** The highlighted posts, in the order to show them. */
@@ -26,7 +26,7 @@ const { posts: slides } = Astro.props;
         )}
         <div class="slide-text">
           <p class="slide-label">
-            {post.data.tags[0] && <span class="slide-tag">{post.data.tags[0]}</span>}
+            {post.data.tags[0] && <a class="slide-tag" href={tagLink(post.data.tags[0])}>{post.data.tags[0]}</a>}
             <span>Start here</span>
           </p>
           <h2><a href={`/${post.id}/`}>{post.data.title}</a></h2>

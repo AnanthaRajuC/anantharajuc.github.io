@@ -1,4 +1,5 @@
 ---
+import TagIcon from './TagIcon.astro';
 import { tagSlug, type Post } from '../lib/site';
 
 interface Props {
@@ -18,6 +19,6 @@ const tags = [...new Map(posts.flatMap((post) => post.data.tags).map((tag) => [t
 {posts.length > 1 && tags.length > 0 && (
   <ul class="chips tag-filter" aria-label="Show posts tagged">
     <li><a href={page} data-tag="" aria-current="true">All tags</a></li>
-    {tags.map(([slug, tag]) => <li><a href={`${page}?tag=${slug}`} data-tag={slug}>{tag}</a></li>)}
+    {tags.map(([slug, tag]) => <li><a href={`${page}?tag=${slug}`} data-tag={slug}><TagIcon tag={tag} />{tag}</a></li>)}
   </ul>
 )}

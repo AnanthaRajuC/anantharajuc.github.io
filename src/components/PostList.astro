@@ -1,5 +1,5 @@
 ---
-import { getTags, readingMinutes, responsiveImage, summary, tagLink, tagSlug, type Post } from '../lib/site';
+import { formatDate, getTags, readingMinutes, responsiveImage, summary, tagLink, tagSlug, type Post } from '../lib/site';
 
 interface Props {
   posts: Post[];
@@ -27,7 +27,7 @@ for (const post of all) {
           <li data-tags={post.data.tags.map(tagSlug).join(' ')}>
             <span class="when">
               <time datetime={post.data.date.toISOString().slice(0, 10)}>
-                <span>{post.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' })}</span>
+                <span>{formatDate(post.data.date, { day: 'numeric', month: 'short' })}</span>
                 <span>{year}</span>
               </time>
               <span class="minutes">{readingMinutes(post)} min<span> read</span></span>

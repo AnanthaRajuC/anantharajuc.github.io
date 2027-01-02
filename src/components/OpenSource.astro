@@ -9,6 +9,7 @@ const entries = projects.map((project) => ({
   ...project,
   study: project.links?.find(({ url }) => url.startsWith('/projects/'))?.url ?? '/projects/',
   code: project.links?.find(({ url }) => url.startsWith('https://github.com/'))?.url,
+  site: project.links?.find(({ label }) => label === 'Website')?.url,
 }));
 ---
 
@@ -18,7 +19,7 @@ const entries = projects.map((project) => ({
     <a href="/projects/">View projects →</a>
   </header>
   <ul>
-    {entries.map(({ name, kind, icon, stats, text, study, code }) => (
+    {entries.map(({ name, kind, icon, stats, text, study, code, site }) => (
       <li>
         {icon && <span class="project-icon" aria-hidden="true" set:html={projectIcons[icon]} />}
         <div>
@@ -28,6 +29,7 @@ const entries = projects.map((project) => ({
           <p class="links">
             <a href={study} aria-label={`${name} case study`}>Case study →</a>
             {code && <a href={code} aria-label={`${name} on GitHub`}>GitHub<Fragment set:html={outIcon} /></a>}
+            {site && <a href={site} aria-label={`${name} website`}>Website<Fragment set:html={outIcon} /></a>}
           </p>
         </div>
       </li>
