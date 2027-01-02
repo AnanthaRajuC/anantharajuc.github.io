@@ -325,6 +325,7 @@ export const BOARDS: Record<string, Board> = {
         name: 'Run',
         about: 'Capacity and monitoring',
         posts: {
+          'five-layers-of-observability': 'What each monitoring layer answers, what it cannot, and where the joins leak.',
           'seaweedfs-capacity': 'Why df tells you almost nothing about whether your object store can still accept a write.',
           'prometheus-wal-retention-loop': 'The process is up, scraping is fine, and nothing is being retained.',
         },
