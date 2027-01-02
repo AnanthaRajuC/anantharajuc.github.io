@@ -1,0 +1,23 @@
+---
+import { tagSlug, type Post } from '../lib/site';
+
+interface Props {
+  posts: Post[];
+  /** A tag every post here has, so it is not worth offering. */
+  except?: string;
+}
+
+const { posts, except } = Astro.props;
+const page = Astro.url.pathname;
+const tags = [...new Map(posts.flatMap((post) => post.data.tags).map((tag) => [tagSlug(tag), tag]))]
+  .filter(([slug]) => slug !== except)
+  .sort(([, a], [, b]) => a.localeCompare(b));
+---
+
+{/* The posts' tags in a row, each showing only its own posts. PostFilter makes them work. */}
+{posts.length > 1 && tags.length > 0 && (
+  <ul class="chips tag-filter" aria-label="Show posts tagged">
+    <li><a href={page} data-tag="" aria-current="true">All tags</a></li>
+    {tags.map(([slug, tag]) => <li><a href={`${page}?tag=${slug}`} data-tag={slug}>{tag}</a></li>)}
+  </ul>
+)}

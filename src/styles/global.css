@@ -272,6 +272,10 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .tool-filter button { min-height: 2.5rem; padding: 0 0.9rem; border: 1px solid var(--rule); border-radius: 6px; background: none; color: var(--text); font: 700 0.875rem var(--sans); cursor: pointer; }
 .tool-filter button:hover { border-color: var(--accent); }
 .tool-filter button[aria-pressed='true'] { border-color: var(--fill); background: var(--fill); color: var(--on-fill); }
+/* The columns are searched by tool. The list has its tags instead, and says what it shows. */
+.board[data-view='list'] .tool-filter, .board[data-view='stages'] .list-status { display: none; }
+.list-status { margin: 0; color: var(--muted); font-size: 1rem; }
+.board-views { margin-left: auto; }
 .board-views { gap: 1.25rem; }
 .board-views button { min-height: 2.75rem; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font: 0.9375rem var(--sans); cursor: pointer; }
 .board-views button[aria-pressed='true'] { border-bottom-color: var(--accent); color: var(--text); font-weight: 700; }
@@ -453,13 +457,13 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
   .post-views[data-view='list'] .year div > a { font-size: 1.2rem; }
   .post-views[data-view='list'] .year p { font-size: 0.975rem; }
 }
-/* The Writing page's tags, under the line. One row to swipe along on a phone. */
-.writing-tags { gap: 0.4rem; margin: 0 0 0.5rem; }
-.writing-tags a { padding: 0.25rem 0.7rem; font-size: 0.8125rem; white-space: nowrap; }
-.writing-tags a[aria-current] { border-color: var(--fill); background: var(--fill); color: var(--on-fill); }
+/* The tags of the posts in a list, above it. One row to swipe along on a phone. */
+.tag-filter { gap: 0.4rem; margin: 0 0 0.5rem; }
+.tag-filter a { padding: 0.25rem 0.7rem; font-size: 0.8125rem; white-space: nowrap; }
+.tag-filter a[aria-current] { border-color: var(--fill); background: var(--fill); color: var(--on-fill); }
 @media (max-width: 40rem) {
-  .writing-tags { flex-wrap: nowrap; margin-inline: calc(-1 * var(--pad)); padding: 3px var(--pad); overflow-x: auto; scrollbar-width: none; }
-  .writing-tags li { flex: none; }
+  .tag-filter { flex-wrap: nowrap; margin-inline: calc(-1 * var(--pad)); padding: 3px var(--pad); overflow-x: auto; scrollbar-width: none; }
+  .tag-filter li { flex: none; }
 }
 .list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
 .sort { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); font: 0.875rem var(--sans); }
@@ -475,6 +479,8 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 @media (min-width: 79rem) { .tag-view .post-views { --across: 3; } }
 @media (min-width: 110rem) { .tag-view .post-views { --across: 4; } }
 .tag-view .post-views .page-header { min-height: 2.75rem; margin-bottom: 0; padding-bottom: 0; border: 0; }
+/* The line above the tags, as on the Writing page. */
+.tag-view .page-header:has(+ .tag-filter) { margin-bottom: 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--rule); }
 .tag-view .post-views .list-tools { flex: 1; justify-content: space-between; }
 .post-views[data-view='cards'] .year, .post-views[data-view='cards'] .year ul { display: contents; }
 .post-views[data-view='cards'] .year li { display: flex; flex-direction: column; gap: 0; padding: 0; border: 0; }
@@ -850,7 +856,8 @@ html:has(.search[open]) { overflow: hidden; }
 /* On the right the marks sit on the outer side, as they do on the left. */
 /* A year with few posts needs no scrollbar. Its space is kept, so the page doesn't shift. */
 html:has(.year-filter, .tag-rail) { scrollbar-gutter: stable; }
-.rail.right { left: auto; right: 1.75rem; }
+/* Half way down the window like the others, but in a short one never so high that it covers "By date". */
+.rail.right { left: auto; right: 1.75rem; transform: translateY(max(-50%, 22rem - 50vh)); }
 .rail.right a { flex-direction: row-reverse; }
 /* A tag's years belong to its list, which leaves room for them. */
 body:has(.tag-view:not([data-view='list'])) .rail.right { display: none; }

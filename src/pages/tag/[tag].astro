@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PostFilter from '../../components/PostFilter.astro';
 import PostViews from '../../components/PostViews.astro';
 import StageBoard from '../../components/StageBoard.astro';
+import TagFilter from '../../components/TagFilter.astro';
 import TagRail from '../../components/TagRail.astro';
 import { BOARDS } from '../../lib/boards';
 import { getSubjects, getTags, inWords } from '../../lib/site';
@@ -35,12 +36,13 @@ const years = [...new Set(tag.posts.map((post) => post.data.date.getUTCFullYear(
             </div>
           </header>
           <div class="tag-list-view">
-            <PostViews posts={tag.posts} view="cards" />
+            <PostViews posts={tag.posts} view="cards">
+              <TagFilter posts={tag.posts} except={tag.slug} slot="filters" />
+            </PostViews>
           </div>
         </div>
       )}
     </div>
   </div>
-  {/* One year needs no finding. */}
-  {years.length > 1 && <PostFilter years={years} right />}
+  <PostFilter years={years} right />
 </Base>
