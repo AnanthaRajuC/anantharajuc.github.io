@@ -293,6 +293,7 @@ export const BOARDS: Record<string, Board> = {
         name: 'In production',
         about: 'Servers and what goes wrong',
         posts: {
+          'observability-reference-build': 'Every component, how data moves between them, and the order to build it in.',
           'seaweedfs-capacity': 'Why df tells you almost nothing about whether your object store can still accept a write.',
           'deploying-without-a-registry': 'Getting container images onto hosts that cannot reach the internet.',
           'prometheus-wal-retention-loop': 'The process is up, scraping is fine, and nothing is being retained.',
@@ -326,6 +327,7 @@ export const BOARDS: Record<string, Board> = {
         about: 'Capacity and monitoring',
         posts: {
           'five-layers-of-observability': 'What each monitoring layer answers, what it cannot, and where the joins leak.',
+          'observability-reference-build': 'Every component, how data moves between them, and the order to build it in.',
           'seaweedfs-capacity': 'Why df tells you almost nothing about whether your object store can still accept a write.',
           'prometheus-wal-retention-loop': 'The process is up, scraping is fine, and nothing is being retained.',
         },
@@ -490,9 +492,10 @@ export const BOARDS: Record<string, Board> = {
         },
       },
       {
-        name: 'Data',
-        about: 'Moving, storing and reporting',
+        name: 'Platform',
+        about: 'Data, storage and monitoring',
         posts: {
+          'observability-reference-build': 'Every component, how data moves between them, and the order to build it in.',
           'seaweedfs-capacity': 'Why df tells you almost nothing about whether your object store can still accept a write.',
           airbyte: 'From install to a first sync, MySQL to a local JSON file.',
           metabase: 'A basic setup with MySQL, running from the JAR.',
